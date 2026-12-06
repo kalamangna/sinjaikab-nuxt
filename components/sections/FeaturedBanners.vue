@@ -6,9 +6,9 @@
         <div
           class="bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300 p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between gap-6"
         >
-          <!-- Background decorative blur -->
+          <!-- Background decorative gradient -->
           <div
-            class="absolute -right-16 -top-16 w-48 h-48 bg-red-700/5 rounded-full blur-2xl pointer-events-none"
+            class="absolute -right-16 -top-16 w-48 h-48 bg-gradient-to-bl from-red-700/5 to-transparent rounded-full pointer-events-none"
           ></div>
 
           <div class="flex items-center gap-4 sm:gap-5 relative z-10">
@@ -47,9 +47,9 @@
         <div
           class="bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300 p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between gap-6"
         >
-          <!-- Background decorative blur -->
+          <!-- Background decorative gradient -->
           <div
-            class="absolute -right-16 -top-16 w-48 h-48 bg-red-700/5 rounded-full blur-2xl pointer-events-none"
+            class="absolute -right-16 -top-16 w-48 h-48 bg-gradient-to-bl from-red-700/5 to-transparent rounded-full pointer-events-none"
           ></div>
 
           <div class="flex items-center gap-4 sm:gap-5 relative z-10">

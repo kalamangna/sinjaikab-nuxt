@@ -7,7 +7,7 @@
       class="absolute top-0 right-0 w-1/2 h-full bg-red-700/5 -skew-x-12 translate-x-1/4 pointer-events-none"
     ></div>
     <div
-      class="absolute -top-24 -left-24 w-96 h-96 bg-red-600/5 rounded-full blur-3xl pointer-events-none"
+      class="absolute -top-24 -left-24 w-96 h-96 bg-gradient-to-br from-red-600/5 to-transparent rounded-full pointer-events-none"
     ></div>
 
     <div class="container mx-auto px-4 md:px-6 xl:px-8 max-w-7xl relative z-10">
