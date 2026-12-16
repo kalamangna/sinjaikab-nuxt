@@ -1,44 +1,37 @@
-# Official Website Pemerintah Kabupaten Sinjai
+# Portal Resmi Pemerintah Kabupaten Sinjai
 
 Website resmi Pemerintah Kabupaten Sinjai berbasis Nuxt 3 dan Tailwind CSS untuk menyajikan informasi publik, program prioritas daerah, dan layanan digital terpadu.
 
-- **URL Produksi**: [https://sinjaikab.go.id](https://sinjaikab.go.id)
-- **Preview (Vercel)**: [https://sinjaikab-nuxt.vercel.app](https://sinjaikab-nuxt.vercel.app)
-
 ## Fitur Utama
 
-- **Portal Berita & Layanan Digital**: Akses langsung ke Humas Sinjai, PPID, JDIH, INAPROC/LPSE, Satu Data, Portal ASN, DPRD, dan Bapenda.
-- **SP4N LAPOR & Potensi Investasi**: Akses layanan aspirasi pengaduan daring rakyat serta peta peluang investasi daerah Sinjai.
-- **Visi & Misi dan Program Prioritas**: Publikasi arah kebijakan dan 5 pilar program prioritas daerah.
-- **Aksesibilitas & SEO**: Standar WCAG 2.1 AA (Skip to Content, Kontras Tinggi AAA, Semantik Penuh, a11y-sinjaikab), Schema.org JSON-LD, Open Graph, dan HTTP Security Headers.
+- Portal berita daerah dan direktori layanan digital terpadu Pemerintah Kabupaten Sinjai
+- Publikasi visi, misi, serta lima pilar program prioritas daerah
+- Integrasi widget aksesibilitas web, tautan pengaduan SP4N LAPOR, dan peta peluang investasi
+- Optimasi SEO dengan JSON-LD, Open Graph, serta sinkronisasi sitemap otomatis
 
-## Teknologi
+## Prasyarat Sistem
 
-- [Nuxt 3](https://nuxt.com/) (Vue 3)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Font Awesome Free](https://fontawesome.com/)
-- [Vercel](https://vercel.com/)
+- Node.js 20 atau lebih baru dan npm
 
-## Pengembangan Lokal
+## Langkah Instalasi
 
 ```bash
-# Instal dependensi
 npm install
-
-# Jalankan server development
-npm run dev
-
-# Build untuk production
-npm run build
-
-# Generate static site
-npm run generate
+cp .env.example .env
 ```
 
-## Deployment
+## Perintah Operasional Utama
 
-Proyek terhubung dan dideploy otomatis via **Vercel** pada branch `main`:
-- HTTP Security Headers diatur pada [`vercel.json`](./vercel.json).
+```bash
+# Jalankan server pengembangan lokal
+npm run dev
 
+# Sinkronkan data sitemap lalu kompilasi produksi
+npm run build
 
+# Hasilkan situs statis
+npm run generate
 
+# Pratinjau hasil build produksi
+npm run preview
+```

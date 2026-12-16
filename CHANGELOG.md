@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Diubah
+- **Standarisasi Dokumentasi (`README.md`)**: Menyelaraskan struktur `README.md` menjadi empat bagian baku yaitu `Fitur Utama`, `Prasyarat Sistem`, `Langkah Instalasi`, dan `Perintah Operasional Utama`.
+
 ### Added
 - Penambahan migrasi tabel `public.ppid_documents` ([`supabase/migrations/20261124000000_create_ppid_documents_table.sql`](./supabase/migrations/20261124000000_create_ppid_documents_table.sql)) beserta helper `getPpidDocumentMetaFromSupabase` dan `getPpidDocumentsForSitemapFromSupabase` di [`server/utils/supabase.ts`](./server/utils/supabase.ts) untuk cache metadata dokumen PPID dan sitemap.
 - Penambahan endpoint metadata SSR ([`server/api/document-meta/[slug].get.ts`](./server/api/document-meta/[slug].get.ts)) dengan cache SWR 10 menit dan fallback dataset lokal ([`server/data/fallback-documents.json`](./server/data/fallback-documents.json)) agar metadata dokumen tetap tersedia saat API PPID tidak dapat dijangkau dari server.
