@@ -40,7 +40,7 @@
               href="https://www.facebook.com/FP.KabupatenSinjai"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-700 transition-colors duration-300"
+              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-700 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
             >
               <span class="sr-only">Facebook</span>
               <AppIcon name="facebook-f" class="text-lg" />
@@ -49,7 +49,7 @@
               href="https://www.instagram.com/sinjaikab"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-700 transition-colors duration-300"
+              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-700 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
             >
               <span class="sr-only">Instagram</span>
               <AppIcon name="instagram" class="text-lg" />
@@ -58,7 +58,7 @@
               href="https://www.tiktok.com/@pemkabsinjai"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-700 transition-colors duration-300"
+              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-700 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
             >
               <span class="sr-only">TikTok</span>
               <AppIcon name="tiktok" class="text-lg" />
@@ -67,7 +67,7 @@
               href="https://www.youtube.com/@SINJAITV"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-700 transition-colors duration-300"
+              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-700 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
             >
               <span class="sr-only">YouTube</span>
               <AppIcon name="youtube" class="text-lg" />
@@ -76,7 +76,7 @@
               href="https://x.com/sinjaikab"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-700 transition-colors duration-300"
+              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-700 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
             >
               <span class="sr-only">X (Twitter)</span>
               <AppIcon name="x-twitter" class="text-lg" />
@@ -86,15 +86,15 @@
 
         <!-- Quick Links -->
         <div>
-          <h3 class="text-sm font-bold mb-5 uppercase tracking-wider text-white">
+          <h2 class="text-sm font-bold mb-5 uppercase tracking-wider text-white">
             Tautan Cepat
-          </h3>
+          </h2>
           <ul class="space-y-3">
             <li>
               <NuxtLink
                 :to="route.path === '/' ? '#visi-misi' : '/#visi-misi'"
                 @click.prevent="handleNavClick('#visi-misi')"
-                class="text-slate-400 hover:text-white transition-colors duration-200 cursor-pointer flex items-center gap-2 text-sm"
+                class="text-slate-400 hover:text-white transition-colors duration-200 cursor-pointer flex items-center gap-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded"
               >
                 <AppIcon name="flag" class="text-xs text-red-500" />
                 Visi &amp; Misi
@@ -104,7 +104,7 @@
               <NuxtLink
                 :to="route.path === '/' ? '#program-prioritas' : '/#program-prioritas'"
                 @click.prevent="handleNavClick('#program-prioritas')"
-                class="text-slate-400 hover:text-white transition-colors duration-200 cursor-pointer flex items-center gap-2 text-sm"
+                class="text-slate-400 hover:text-white transition-colors duration-200 cursor-pointer flex items-center gap-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded"
               >
                 <AppIcon name="star" class="text-xs text-red-500" />
                 Program Prioritas
@@ -114,7 +114,7 @@
               <NuxtLink
                 :to="route.path === '/' ? '#layanan' : '/#layanan'"
                 @click.prevent="handleNavClick('#layanan')"
-                class="text-slate-400 hover:text-white transition-colors duration-200 cursor-pointer flex items-center gap-2 text-sm"
+                class="text-slate-400 hover:text-white transition-colors duration-200 cursor-pointer flex items-center gap-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded"
               >
                 <AppIcon name="rocket" class="text-xs text-red-500" />
                 Layanan Digital
@@ -124,7 +124,7 @@
               <NuxtLink
                 :to="route.path === '/' ? '#kontak-darurat' : '/#kontak-darurat'"
                 @click.prevent="handleNavClick('#kontak-darurat')"
-                class="text-slate-400 hover:text-white transition-colors duration-200 cursor-pointer flex items-center gap-2 text-sm"
+                class="text-slate-400 hover:text-white transition-colors duration-200 cursor-pointer flex items-center gap-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded"
               >
                 <AppIcon name="phone" class="text-xs text-red-500" />
                 Kontak Darurat
@@ -135,9 +135,9 @@
 
         <!-- Contact -->
         <div>
-          <h3 class="text-sm font-bold mb-5 uppercase tracking-wider text-white">
+          <h2 class="text-sm font-bold mb-5 uppercase tracking-wider text-white">
             Kontak Kami
-          </h3>
+          </h2>
           <ul class="space-y-4">
             <li class="flex items-start gap-3">
               <AppIcon name="location-dot" class="text-red-500 mt-1 flex-shrink-0 text-sm" />
@@ -176,7 +176,8 @@ const router = useRouter();
 const handleNavClick = (href) => {
   if (href === '#') {
     if (route.path === '/') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      window.scrollTo({ top: 0, behavior });
     } else {
       router.push('/');
     }

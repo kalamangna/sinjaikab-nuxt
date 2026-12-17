@@ -14,7 +14,7 @@
         </div>
         
         <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none transform translate-y-1">
-            <svg class="relative block w-full h-[50px] md:h-[80px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <svg class="relative block w-full h-[50px] md:h-[80px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118,130.83,121.22,201.2,110.53Z" class="fill-slate-50"></path>
             </svg>
         </div>
@@ -24,21 +24,23 @@
         <div class="container mx-auto px-4 md:px-6 xl:px-8 max-w-7xl -mt-12 md:-mt-16 relative z-20">
             <!-- Notifikasi -->
             <div v-if="notification.message" 
+                 :role="notification.type === 'red' ? 'alert' : 'status'"
+                 aria-live="polite"
                  :class="[
                    'mb-6 px-6 py-4 rounded-2xl shadow-sm flex items-start backdrop-blur-sm relative z-50 border',
                    notification.type === 'red' ? 'bg-red-50/90 border-red-200 text-red-700' : 'bg-emerald-50/90 border-emerald-200 text-emerald-700'
                  ]">
                 <div class="flex-shrink-0 mt-0.5">
-                    <i :class="notification.type === 'red' ? 'fas fa-exclamation-circle text-red-600 text-xl' : 'fas fa-check-circle text-emerald-600 text-xl'"></i>
+                    <i :class="notification.type === 'red' ? 'fas fa-exclamation-circle text-red-600 text-xl' : 'fas fa-check-circle text-emerald-600 text-xl'" aria-hidden="true"></i>
                 </div>
                 <div class="ml-4 flex-1">
-                    <h3 class="text-sm font-bold" :class="notification.type === 'red' ? 'text-red-800' : 'text-emerald-800'">
+                    <p class="text-sm font-bold" :class="notification.type === 'red' ? 'text-red-800' : 'text-emerald-800'">
                         {{ notification.type === 'red' ? 'Perhatian' : 'Berhasil' }}
-                    </h3>
+                    </p>
                     <p class="mt-1 text-sm">{{ notification.message }}</p>
                 </div>
-                <button @click="notification.message = ''" class="ml-auto pl-3 text-slate-400 hover:text-slate-500 focus:outline-none">
-                    <i class="fas fa-times"></i>
+                <button type="button" @click="notification.message = ''" aria-label="Tutup notifikasi" class="ml-auto pl-3 text-slate-400 hover:text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 rounded-lg">
+                    <i class="fas fa-times" aria-hidden="true"></i>
                 </button>
             </div>
 
@@ -50,6 +52,7 @@
                             labelKey="label" 
                             valueKey="value" 
                             placeholder="Semua Kategori"
+                            aria-label="Filter berdasarkan kategori"
                             @change="resetJenis"
                             class="w-full"
                         />
@@ -62,6 +65,7 @@
                             labelKey="label" 
                             valueKey="value" 
                             :placeholder="jenisDokumenPlaceholder"
+                            aria-label="Filter berdasarkan jenis dokumen"
                             @change="applyFilters"
                             class="w-full transition-opacity"
                         />
@@ -74,6 +78,7 @@
                             labelKey="label" 
                             valueKey="value" 
                             placeholder="Semua Tahun"
+                            aria-label="Filter berdasarkan tahun"
                             @change="applyFilters"
                             class="w-full"
                         />
@@ -84,27 +89,29 @@
                             <input 
                                 type="text" 
                                 v-model="filters.search" 
+                                aria-label="Cari dokumen"
                                 placeholder="Cari dokumen..." 
                                 class="w-full h-[52px] pl-10 pr-10 border-2 border-slate-100 rounded-2xl focus:ring-4 focus:ring-red-700/10 focus:border-red-700 outline-none transition-all text-sm bg-slate-50/50 focus:bg-white text-slate-800 placeholder:text-slate-500 placeholder:font-medium"
                             >
                             <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
-                                <i class="fas fa-search text-xs"></i>
+                                <i class="fas fa-search text-xs" aria-hidden="true"></i>
                             </div>
                             <button 
                                 v-if="filters.search" 
                                 @click="filters.search = ''" 
                                 type="button" 
-                                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none transition-colors"
+                                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 rounded-lg transition-colors"
                                 title="Hapus teks pencarian"
+                                aria-label="Hapus teks pencarian"
                             >
-                                <i class="fas fa-times-circle text-sm"></i>
+                                <i class="fas fa-times-circle text-sm" aria-hidden="true"></i>
                             </button>
                         </div>
                     </div>
 
                     <div class="w-full lg:w-auto flex-none">
-                        <button @click="resetFilters" class="w-full lg:w-auto px-5 lg:px-6 bg-slate-100 hover:bg-slate-200 text-slate-700 shadow-sm rounded-2xl h-[52px] transition-all flex items-center justify-center gap-2 font-bold uppercase tracking-wider text-xs border-2 border-slate-200 hover:border-slate-300" title="Reset Semua Filter">
-                            <i class="fas fa-undo-alt text-xs"></i>
+                        <button type="button" @click="resetFilters" class="w-full lg:w-auto px-5 lg:px-6 bg-slate-100 hover:bg-slate-200 text-slate-700 shadow-sm rounded-2xl h-[52px] transition-all flex items-center justify-center gap-2 font-bold uppercase tracking-wider text-xs border-2 border-slate-200 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2" title="Reset Semua Filter">
+                            <i class="fas fa-undo-alt text-xs" aria-hidden="true"></i>
                             <span>Reset</span>
                         </button>
                     </div>
@@ -125,10 +132,10 @@
             </div>
 
             <!-- Daftar Dokumen -->
-            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden relative min-h-[400px] hover:border-red-100/50 transition-all duration-300" style="z-index: 10;">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden relative min-h-[400px] hover:border-red-100/50 transition-all duration-300" style="z-index: 10;" :aria-busy="isLoading ? 'true' : 'false'">
                     <!-- Overlay Loading (Saat update halaman / pagination ketika data sudah ada) -->
-                    <div v-if="isLoading && items.length > 0" class="absolute inset-0 z-50 flex flex-col items-center justify-center bg-white/75 backdrop-blur-[2px] rounded-3xl transition-all duration-300">
-                        <i class="fas fa-circle-notch fa-spin text-4xl text-red-700 mb-3"></i>
+                    <div v-if="isLoading && items.length > 0" role="status" aria-live="polite" class="absolute inset-0 z-50 flex flex-col items-center justify-center bg-white/75 backdrop-blur-[2px] rounded-3xl transition-all duration-300">
+                        <i class="fas fa-circle-notch fa-spin text-4xl text-red-700 mb-3" aria-hidden="true"></i>
                         <p class="text-slate-700 font-bold text-sm tracking-wide">Memperbarui data...</p>
                     </div>
 
@@ -138,12 +145,12 @@
                             <table class="w-full bg-transparent table-fixed min-w-[860px] lg:min-w-full">
                                 <thead>
                                     <tr class="bg-slate-50 border-b border-slate-200 text-left">
-                                        <th class="py-4 px-4 font-bold text-slate-700 text-xs tracking-wider uppercase w-14 text-center">No</th>
-                                        <th class="py-4 px-6 font-bold text-slate-700 text-xs tracking-wider uppercase min-w-[280px] lg:min-w-[340px]">Judul Dokumen</th>
-                                        <th class="py-4 px-3 lg:px-6 font-bold text-slate-700 text-xs tracking-wider uppercase w-36 lg:w-44">Kategori & Jenis</th>
-                                        <th class="py-4 px-3 lg:px-6 font-bold text-slate-700 text-xs tracking-wider uppercase w-40 lg:w-52">Sumber</th>
-                                        <th class="py-4 px-3 lg:px-6 font-bold text-slate-700 text-xs tracking-wider uppercase w-32 lg:w-36 text-center">Tanggal</th>
-                                        <th class="py-4 px-3 lg:px-4 font-bold text-slate-700 text-xs tracking-wider uppercase w-16 lg:w-20 text-center">Aksi</th>
+                                        <th scope="col" class="py-4 px-4 font-bold text-slate-700 text-xs tracking-wider uppercase w-14 text-center">No</th>
+                                        <th scope="col" class="py-4 px-6 font-bold text-slate-700 text-xs tracking-wider uppercase min-w-[280px] lg:min-w-[340px]">Judul Dokumen</th>
+                                        <th scope="col" class="py-4 px-3 lg:px-6 font-bold text-slate-700 text-xs tracking-wider uppercase w-36 lg:w-44">Kategori & Jenis</th>
+                                        <th scope="col" class="py-4 px-3 lg:px-6 font-bold text-slate-700 text-xs tracking-wider uppercase w-40 lg:w-52">Sumber</th>
+                                        <th scope="col" class="py-4 px-3 lg:px-6 font-bold text-slate-700 text-xs tracking-wider uppercase w-32 lg:w-36 text-center">Tanggal</th>
+                                        <th scope="col" class="py-4 px-3 lg:px-4 font-bold text-slate-700 text-xs tracking-wider uppercase w-16 lg:w-20 text-center">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-slate-100">
@@ -177,8 +184,8 @@
                                             </span>
                                         </td>
                                         <td class="py-4 px-3 lg:px-4 text-center align-middle">
-                                            <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="inline-flex items-center justify-center w-9 h-9 bg-red-50 hover:bg-red-700 text-red-700 hover:text-white border border-red-200/80 rounded-xl text-sm transition-all duration-300 shadow-sm" title="Lihat Detail">
-                                                <i class="fas fa-eye"></i>
+                                            <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="inline-flex items-center justify-center w-9 h-9 bg-red-50 hover:bg-red-700 text-red-700 hover:text-white border border-red-200/80 rounded-xl text-sm transition-all duration-300 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">
+                                                <i class="fas fa-eye" aria-hidden="true"></i>
                                             </NuxtLink>
                                         </td>
                                     </tr>
@@ -215,7 +222,7 @@
           
                                 <div class="mt-3 pt-3 border-t border-slate-100 flex justify-end">
                                     <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="inline-flex items-center justify-center px-4 py-2 bg-red-50 hover:bg-red-700 text-red-700 hover:text-white border border-red-200/80 rounded-xl text-xs font-bold transition-all duration-300 shadow-sm gap-1.5" title="Lihat Detail">
-                                        <i class="fas fa-eye text-xs"></i>
+                                        <i class="fas fa-eye text-xs" aria-hidden="true"></i>
                                         <span>Lihat Detail</span>
                                     </NuxtLink>
                                 </div>
@@ -224,9 +231,10 @@
                     </template>
 
                     <!-- KONDISI 2: SKELETON TABLE LOADING (Saat pemuatan awal dokumen) -->
-                    <div v-else-if="isLoading" class="w-full">
+                    <div v-else-if="isLoading" role="status" aria-live="polite" class="w-full">
+                        <span class="sr-only">Memuat daftar dokumen...</span>
                         <!-- Skeleton Desktop Table -->
-                        <div class="hidden md:block overflow-x-auto relative z-10 w-full">
+                        <div aria-hidden="true" class="hidden md:block overflow-x-auto relative z-10 w-full">
                             <table class="w-full bg-transparent table-fixed min-w-[860px] lg:min-w-full">
                                 <thead>
                                     <tr class="bg-slate-50 border-b border-slate-200 text-left">
@@ -265,7 +273,7 @@
                         </div>
 
                         <!-- Skeleton Mobile Cards -->
-                        <div class="block md:hidden relative z-10 p-4 sm:p-6 space-y-4 bg-slate-50/50">
+                        <div aria-hidden="true" class="block md:hidden relative z-10 p-4 sm:p-6 space-y-4 bg-slate-50/50">
                             <div v-for="n in 3" :key="'skel-mob-' + n" class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6 flex flex-col space-y-3.5 animate-pulse">
                                 <div class="h-4 bg-slate-200/80 rounded-lg w-4/5"></div>
                                 <div class="pt-3 border-t border-slate-100 space-y-2">
@@ -286,7 +294,7 @@
                     <div v-else class="py-20 text-center relative z-10">
                         <div class="flex flex-col items-center justify-center">
                             <div class="w-20 h-20 bg-slate-50 rounded-2xl flex items-center justify-center mb-4 border border-slate-100">
-                                <i class="fas fa-folder-open text-3xl text-slate-300"></i>
+                                <i class="fas fa-folder-open text-3xl text-slate-300" aria-hidden="true"></i>
                             </div>
                             <h3 class="text-xl font-bold text-slate-800 mb-2">Belum Ada Dokumen</h3>
                             <p class="text-slate-500 font-medium">Silakan sesuaikan filter pencarian Anda.</p>
@@ -297,27 +305,30 @@
                     <div v-if="showPagination && visiblePages.length > 1" class="relative z-10 px-3 sm:px-6 py-4 sm:py-6 border-t border-slate-100 bg-white/80 backdrop-blur-sm flex justify-center">
                         <nav class="inline-flex items-center gap-1 sm:gap-1.5 max-w-full overflow-x-auto rounded-2xl shadow-sm border border-slate-200/80 bg-white p-1.5" aria-label="Navigasi Halaman">
                             <button 
+                                type="button"
                                 @click="changePage(currentPage - 1)" 
                                 :disabled="currentPage === 1" 
-                                class="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:bg-red-50 hover:text-red-700 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-slate-400 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
+                                class="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:bg-red-50 hover:text-red-700 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-slate-400 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700"
                                 title="Halaman Sebelumnya"
                                 aria-label="Halaman Sebelumnya"
                             >
-                                <i class="fas fa-chevron-left text-xs"></i>
+                                <i class="fas fa-chevron-left text-xs" aria-hidden="true"></i>
                             </button>
                             
                             <template v-for="page in visiblePages" :key="page">
                                 <span 
                                     v-if="page === '...'" 
+                                    aria-hidden="true"
                                     class="w-7 sm:w-8 h-9 sm:h-10 flex items-center justify-center text-xs sm:text-sm font-bold text-slate-400 select-none tracking-wider"
                                 >
                                     ...
                                 </span>
                                 <button 
                                     v-else 
+                                    type="button"
                                     @click="changePage(page)" 
                                     :class="[
-                                        'w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-xs sm:text-sm font-bold rounded-xl transition-all duration-200 cursor-pointer', 
+                                        'w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-xs sm:text-sm font-bold rounded-xl transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700', 
                                         page === currentPage 
                                             ? 'bg-red-700 text-white shadow-md shadow-red-700/25' 
                                             : 'text-slate-600 hover:bg-red-50 hover:text-red-700'
@@ -331,13 +342,14 @@
                             </template>
                             
                             <button 
+                                type="button"
                                 @click="changePage(currentPage + 1)" 
                                 :disabled="currentPage === lastPage" 
-                                class="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:bg-red-50 hover:text-red-700 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-slate-400 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
+                                class="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl text-xs sm:text-sm font-bold text-slate-500 hover:bg-red-50 hover:text-red-700 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-slate-400 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700"
                                 title="Halaman Selanjutnya"
                                 aria-label="Halaman Selanjutnya"
                             >
-                                <i class="fas fa-chevron-right text-xs"></i>
+                                <i class="fas fa-chevron-right text-xs" aria-hidden="true"></i>
                             </button>
                         </nav>
                     </div>
@@ -371,10 +383,20 @@ const rawBaseUrl = config.public?.baseUrl || 'https://sinjaikab.go.id'
 const baseUrl = rawBaseUrl.endsWith('/') ? rawBaseUrl.slice(0, -1) : rawBaseUrl
 const pageCanonical = `${baseUrl}/informasi`
 
+const sanitizeQueryParam = (val) => {
+  if (!val) return ''
+  const raw = Array.isArray(val) ? val[0] : val
+  return String(raw)
+    .replace(/["'<>`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 60)
+}
+
 const pageTitle = computed(() => {
-  const search = route.query.search
-  const jd = route.query.jenis_dokumen
-  const kat = route.query.kategori
+  const search = sanitizeQueryParam(route.query.search)
+  const jd = sanitizeQueryParam(route.query.jenis_dokumen)
+  const kat = sanitizeQueryParam(route.query.kategori)
 
   if (search) {
     return `Pencarian "${search}"`
@@ -389,9 +411,9 @@ const pageTitle = computed(() => {
 })
 
 const pageDescription = computed(() => {
-  const search = route.query.search
-  const jd = route.query.jenis_dokumen
-  const kat = route.query.kategori
+  const search = sanitizeQueryParam(route.query.search)
+  const jd = sanitizeQueryParam(route.query.jenis_dokumen)
+  const kat = sanitizeQueryParam(route.query.kategori)
 
   if (search) {
     return `Hasil pencarian dokumen "${search}" Pemerintah Kabupaten Sinjai.`
@@ -402,7 +424,6 @@ const pageDescription = computed(() => {
   return 'Layanan Informasi Publik Pemerintah Kabupaten Sinjai.'
 })
 
-const pageOgUrl = computed(() => `${baseUrl}${route.fullPath}`)
 const fullTitle = computed(() => {
   if (!pageTitle.value || pageTitle.value === 'Pemerintah Kabupaten Sinjai') {
     return 'Pemerintah Kabupaten Sinjai'
@@ -415,7 +436,8 @@ useSeoMeta({
   ogTitle: fullTitle,
   description: pageDescription,
   ogDescription: pageDescription,
-  ogUrl: pageOgUrl,
+  ogUrl: pageCanonical,
+  robots: computed(() => (route.query.search ? 'noindex, follow' : 'index, follow, max-image-preview:large')),
   ogImage: `${baseUrl}/meta.png`,
   twitterCard: 'summary_large_image',
   twitterTitle: fullTitle,
@@ -425,10 +447,11 @@ useSeoMeta({
 
 useHead({
   link: [
-    { rel: 'canonical', href: pageCanonical }
+    { key: 'canonical', rel: 'canonical', href: pageCanonical }
   ],
   script: [
     {
+      key: 'collection-jsonld',
       type: 'application/ld+json',
       innerHTML: computed(() => JSON.stringify({
         '@context': 'https://schema.org',
@@ -693,7 +716,8 @@ const scrollToTable = () => {
     nextTick(() => {
       const el = document.getElementById('daftar-dokumen')
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' })
       }
     })
   }

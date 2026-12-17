@@ -1,7 +1,11 @@
 export const useScrollTo = () => {
   const scrollToSection = (href: string) => {
+    const behavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+
     if (href === "#") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior });
       return;
     }
 
@@ -13,7 +17,7 @@ export const useScrollTo = () => {
 
       window.scrollTo({
         top: offsetPosition,
-        behavior: "smooth",
+        behavior,
       });
     }
   };

@@ -8,6 +8,7 @@
         >
           <!-- Background decorative gradient -->
           <div
+            aria-hidden="true"
             class="absolute -right-16 -top-16 w-48 h-48 bg-gradient-to-bl from-red-700/5 to-transparent rounded-full pointer-events-none"
           ></div>
 
@@ -35,7 +36,7 @@
               href="https://potensi-investasi.sinjaikab.go.id/"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full sm:w-auto px-6 py-3.5 bg-red-700 hover:bg-red-800 text-white rounded-2xl font-bold transition-all duration-300 shadow-lg shadow-red-900/20 uppercase tracking-wider text-xs sm:text-sm inline-flex items-center justify-center gap-2.5"
+              class="w-full sm:w-auto px-6 py-3.5 bg-red-700 hover:bg-red-800 text-white rounded-2xl font-bold transition-all duration-300 shadow-lg shadow-red-900/20 uppercase tracking-wider text-xs sm:text-sm inline-flex items-center justify-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2"
             >
               <span>Kunjungi Portal Investasi</span>
               <AppIcon name="arrow-up-right-from-square" class="text-sm" />
@@ -49,6 +50,7 @@
         >
           <!-- Background decorative gradient -->
           <div
+            aria-hidden="true"
             class="absolute -right-16 -top-16 w-48 h-48 bg-gradient-to-bl from-red-700/5 to-transparent rounded-full pointer-events-none"
           ></div>
 
@@ -76,7 +78,7 @@
               href="https://www.lapor.go.id/instansi/pemerintah-kabupaten-sinjai"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full sm:w-auto px-6 py-3.5 bg-red-700 hover:bg-red-800 text-white rounded-2xl font-bold transition-all duration-300 shadow-lg shadow-red-900/20 uppercase tracking-wider text-xs sm:text-sm inline-flex items-center justify-center gap-2.5"
+              class="w-full sm:w-auto px-6 py-3.5 bg-red-700 hover:bg-red-800 text-white rounded-2xl font-bold transition-all duration-300 shadow-lg shadow-red-900/20 uppercase tracking-wider text-xs sm:text-sm inline-flex items-center justify-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2"
             >
               <span>Sampaikan Pengaduan</span>
               <AppIcon name="arrow-up-right-from-square" class="text-sm" />

@@ -2,20 +2,12 @@
 const config = useRuntimeConfig();
 const route = useRoute();
 
-const isAdminA11y = computed(() => route.path === "/admin/a11y-stats");
+const isAdminRoute = computed(() => route.path.startsWith("/admin"));
 
-const pageTitle = computed(() =>
-  isAdminA11y.value
-    ? "Statistik Aksesibilitas - Pemerintah Kabupaten Sinjai"
-    : "Pemerintah Kabupaten Sinjai"
-);
-const pageDescription = computed(() =>
-  isAdminA11y.value
-    ? "Dashboard statistik dan telemetri pemakaian widget aksesibilitas web Pemerintah Kabupaten Sinjai."
-    : "Portal resmi Pemerintah Kabupaten Sinjai."
-);
+const defaultTitle = "Pemerintah Kabupaten Sinjai";
+const defaultDescription = "Portal resmi Pemerintah Kabupaten Sinjai.";
 const robotsMeta = computed(() =>
-  isAdminA11y.value
+  isAdminRoute.value
     ? "noindex, nofollow"
     : "index, follow, max-image-preview:large"
 );
@@ -32,19 +24,18 @@ useHead({
   titleTemplate: (titleChunk?: string) => {
     if (
       !titleChunk ||
-      titleChunk === "Pemerintah Kabupaten Sinjai" ||
-      titleChunk === pageTitle.value
+      titleChunk === defaultTitle
     ) {
-      return pageTitle.value;
+      return defaultTitle;
     }
-    if (titleChunk.includes("Pemerintah Kabupaten Sinjai")) {
+    if (titleChunk.includes(defaultTitle)) {
       return titleChunk;
     }
-    return `${titleChunk} - Pemerintah Kabupaten Sinjai`;
+    return `${titleChunk} - ${defaultTitle}`;
   },
-  title: pageTitle,
+  title: defaultTitle,
   meta: [
-    { name: "description", content: pageDescription },
+    { name: "description", content: defaultDescription },
     {
       name: "keywords",
       content:
@@ -63,8 +54,8 @@ useHead({
     { property: "og:locale", content: "id_ID" },
     { property: "og:site_name", content: "Pemerintah Kabupaten Sinjai" },
     { property: "og:url", content: canonicalUrl },
-    { property: "og:title", content: pageTitle },
-    { property: "og:description", content: pageDescription },
+    { property: "og:title", content: defaultTitle },
+    { property: "og:description", content: defaultDescription },
     { property: "og:image", content: imageUrl },
     { property: "og:image:secure_url", content: imageUrl },
     { property: "og:image:type", content: "image/png" },
@@ -75,9 +66,8 @@ useHead({
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:site", content: "@sinjaikab" },
     { name: "twitter:creator", content: "@sinjaikab" },
-    { name: "twitter:url", content: canonicalUrl },
-    { name: "twitter:title", content: pageTitle },
-    { name: "twitter:description", content: pageDescription },
+    { name: "twitter:title", content: defaultTitle },
+    { name: "twitter:description", content: defaultDescription },
     { name: "twitter:image", content: imageUrl },
     { name: "twitter:image:alt", content: "Portal Resmi Pemerintah Kabupaten Sinjai" },
     // Viewport & Mobile
@@ -88,101 +78,98 @@ useHead({
   ],
   link: [
     { rel: "icon", type: "image/png", href: `${config.app.baseURL}sinjai.png` },
-    { rel: "canonical", href: canonicalUrl },
-    {
-      rel: "preload",
-      as: "image",
-      href: `${config.app.baseURL}poster-mobile.webp`,
-      imageSrcset: `${config.app.baseURL}poster-mobile.webp 756w, ${config.app.baseURL}poster.webp 1200w`,
-      imageSizes: "(max-width: 1023px) 100vw, 600px",
-      type: "image/webp",
-      fetchpriority: "high",
-    },
+    { rel: "apple-touch-icon", href: `${config.app.baseURL}sinjai.png` },
+    { key: "canonical", rel: "canonical", href: canonicalUrl },
     { rel: "preconnect", href: "https://cdn.jsdelivr.net" },
     { rel: "dns-prefetch", href: "https://cdn.jsdelivr.net" },
     { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
   ],
-  script: [
-    {
-      type: "application/ld+json",
-      innerHTML: JSON.stringify({
-        "@context": "https://schema.org",
-        "@graph": [
+  script: computed(() =>
+    isAdminRoute.value
+      ? []
+      : [
           {
-            "@type": "WebSite",
-            "@id": `${baseUrl}#website`,
-            url: baseUrl,
-            name: "Pemerintah Kabupaten Sinjai",
-            alternateName: "Portal Resmi Pemkab Sinjai",
-            description: pageDescription.value,
-            inLanguage: "id-ID",
-            publisher: {
-              "@id": `${baseUrl}#organization`,
-            },
-            potentialAction: {
-              "@type": "SearchAction",
-              target: {
-                "@type": "EntryPoint",
-                urlTemplate: `${baseUrl}/informasi?search={search_term_string}`,
-              },
-              "query-input": "required name=search_term_string",
-            },
+            key: "site-jsonld",
+            type: "application/ld+json",
+            innerHTML: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "WebSite",
+                  "@id": `${baseUrl}#website`,
+                  url: baseUrl,
+                  name: "Pemerintah Kabupaten Sinjai",
+                  alternateName: "Portal Resmi Pemkab Sinjai",
+                  description: defaultDescription,
+                  inLanguage: "id-ID",
+                  publisher: {
+                    "@id": `${baseUrl}#organization`,
+                  },
+                  potentialAction: {
+                    "@type": "SearchAction",
+                    target: {
+                      "@type": "EntryPoint",
+                      urlTemplate: `${baseUrl}/informasi?search={search_term_string}`,
+                    },
+                    "query-input": "required name=search_term_string",
+                  },
+                },
+                {
+                  "@type": "GovernmentOrganization",
+                  "@id": `${baseUrl}#organization`,
+                  name: "Pemerintah Kabupaten Sinjai",
+                  alternateName: [
+                    "Pemkab Sinjai",
+                    "Pemerintah Daerah Kabupaten Sinjai",
+                    "Sinjaikab",
+                  ],
+                  url: baseUrl,
+                  logo: `${baseUrl}/sinjai.png`,
+                  image: imageUrl,
+                  description: defaultDescription,
+                  address: {
+                    "@type": "PostalAddress",
+                    streetAddress: "Jl. Tanassang, Alehanuae, Sinjai Utara",
+                    addressLocality: "Kabupaten Sinjai",
+                    addressRegion: "Sulawesi Selatan",
+                    postalCode: "92615",
+                    addressCountry: "ID",
+                  },
+                  geo: {
+                    "@type": "GeoCoordinates",
+                    latitude: -5.11854,
+                    longitude: 120.2129,
+                  },
+                  contactPoint: {
+                    "@type": "ContactPoint",
+                    contactType: "Customer Support",
+                    email: "info@sinjaikab.go.id",
+                    availableLanguage: ["id"],
+                  },
+                  sameAs: [
+                    "https://www.facebook.com/FP.KabupatenSinjai",
+                    "https://www.instagram.com/sinjaikab",
+                    "https://www.tiktok.com/@pemkabsinjai",
+                    "https://www.youtube.com/@SINJAITV",
+                    "https://x.com/sinjaikab",
+                  ],
+                },
+                {
+                  "@type": "AdministrativeArea",
+                  "@id": `${baseUrl}#area`,
+                  name: "Kabupaten Sinjai",
+                  description: "Daerah Tingkat II di Provinsi Sulawesi Selatan, Indonesia",
+                  geo: {
+                    "@type": "GeoCoordinates",
+                    latitude: -5.11854,
+                    longitude: 120.2129,
+                  },
+                },
+              ],
+            }),
           },
-          {
-            "@type": "GovernmentOrganization",
-            "@id": `${baseUrl}#organization`,
-            name: "Pemerintah Kabupaten Sinjai",
-            alternateName: [
-              "Pemkab Sinjai",
-              "Pemerintah Daerah Kabupaten Sinjai",
-              "Sinjaikab",
-            ],
-            url: baseUrl,
-            logo: `${baseUrl}/sinjai.png`,
-            image: imageUrl,
-            description: pageDescription.value,
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "Jl. Tanassang, Alehanuae, Sinjai Utara",
-              addressLocality: "Kabupaten Sinjai",
-              addressRegion: "Sulawesi Selatan",
-              postalCode: "92615",
-              addressCountry: "ID",
-            },
-            geo: {
-              "@type": "GeoCoordinates",
-              latitude: -5.11854,
-              longitude: 120.2129,
-            },
-            contactPoint: {
-              "@type": "ContactPoint",
-              contactType: "Customer Support",
-              email: "info@sinjaikab.go.id",
-              availableLanguage: ["id"],
-            },
-            sameAs: [
-              "https://www.facebook.com/FP.KabupatenSinjai",
-              "https://www.instagram.com/sinjaikab",
-              "https://www.tiktok.com/@pemkabsinjai",
-              "https://www.youtube.com/@SINJAITV",
-              "https://x.com/sinjaikab",
-            ],
-          },
-          {
-            "@type": "AdministrativeArea",
-            "@id": `${baseUrl}#area`,
-            name: "Kabupaten Sinjai",
-            description: "Daerah Tingkat II di Provinsi Sulawesi Selatan, Indonesia",
-            geo: {
-              "@type": "GeoCoordinates",
-              latitude: -5.11854,
-              longitude: 120.2129,
-            },
-          },
-        ],
-      }),
-    },
-  ],
+        ]
+  ),
   htmlAttrs: {
     lang: "id",
   },

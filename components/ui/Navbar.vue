@@ -1,5 +1,6 @@
 <template>
   <nav
+    aria-label="Navigasi utama"
     class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b"
     :class="[
       isSolidNavbar
@@ -12,7 +13,7 @@
       :class="isScrolled || isSubPage ? 'py-3' : 'py-4 md:py-5'"
     >
       <!-- Logo -->
-      <NuxtLink :to="route.path === '/' ? '#' : '/'" @click.prevent="handleNavClick('#')" class="flex items-center gap-3 group">
+      <NuxtLink :to="route.path === '/' ? '#' : '/'" @click.prevent="handleNavClick('#')" class="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2 rounded-xl">
         <div
           class="bg-white p-1.5 rounded-xl shadow-sm border border-slate-100 shrink-0 group-hover:scale-105 transition-transform"
         >
@@ -48,7 +49,7 @@
           href="https://humas.sinjaikab.go.id/"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex bg-red-700 hover:bg-red-800 text-white px-3.5 sm:px-5 md:px-7 py-2 md:py-3 rounded-xl sm:rounded-2xl text-[10px] md:text-xs font-bold transition-all duration-300 shadow-lg shadow-red-900/20 uppercase tracking-widest whitespace-nowrap items-center gap-2"
+          class="flex bg-red-700 hover:bg-red-800 text-white px-3.5 sm:px-5 md:px-7 py-2 md:py-3 rounded-xl sm:rounded-2xl text-[10px] md:text-xs font-bold transition-all duration-300 shadow-lg shadow-red-900/20 uppercase tracking-widest whitespace-nowrap items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2"
         >
           <AppIcon name="newspaper" />
           <span>Portal Berita</span>
@@ -74,7 +75,8 @@ const isSolidNavbar = computed(
 const handleNavClick = (href: string) => {
   if (href === '#') {
     if (route.path === '/') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      window.scrollTo({ top: 0, behavior });
     } else {
       router.push('/');
     }

@@ -51,13 +51,14 @@
               Misi
             </h3>
           </div>
-          <ul class="space-y-4">
+          <ol class="space-y-4">
             <li
               v-for="(misi, index) in misiList"
               :key="index"
               class="flex gap-4"
             >
               <span
+                aria-hidden="true"
                 class="flex-shrink-0 w-8 h-8 rounded-full bg-red-50 text-red-700 flex items-center justify-center font-bold text-sm"
               >
                 {{ index + 1 }}
@@ -66,7 +67,7 @@
                 {{ misi }}
               </p>
             </li>
-          </ul>
+          </ol>
         </div>
       </div>
     </div>

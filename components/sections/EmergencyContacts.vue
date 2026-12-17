@@ -41,8 +41,9 @@
             <a
               v-if="item.phones.length === 1"
               :href="`tel:${item.phones[0].call}`"
-              class="w-full py-3 sm:py-3.5 px-2 bg-red-50 hover:bg-red-700 text-red-700 hover:text-white rounded-xl transition-all duration-200 flex flex-col items-center justify-center text-center group/btn shadow-sm"
+              class="w-full py-3 sm:py-3.5 px-2 bg-red-50 hover:bg-red-700 text-red-700 hover:text-white rounded-xl transition-all duration-200 flex flex-col items-center justify-center text-center group/btn shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2"
               :title="`Panggil nomor ${item.phones[0].display}`"
+              :aria-label="`Panggil ${item.name} di nomor ${item.phones[0].display}`"
             >
               <span class="inline-flex items-center gap-1.5 text-[9px] font-bold text-red-600 group-hover/btn:text-red-100 uppercase tracking-wider leading-none mb-1">
                 <i class="fa-solid fa-phone text-[8px]" aria-hidden="true"></i>
@@ -59,10 +60,11 @@
                 v-for="phone in item.phones"
                 :key="phone.call"
                 :href="`tel:${phone.call}`"
-                class="w-full py-1.5 px-2 bg-red-50 hover:bg-red-700 text-red-700 hover:text-white rounded-xl transition-all duration-200 flex flex-col items-center justify-center text-center group/btn shadow-sm"
+                class="w-full py-1.5 px-2 bg-red-50 hover:bg-red-700 text-red-700 hover:text-white rounded-xl transition-all duration-200 flex flex-col items-center justify-center text-center group/btn shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2"
                 :title="`Panggil nomor ${phone.display}`"
+                :aria-label="`Panggil ${item.name}${phone.label ? ' ' + phone.label : ''} di nomor ${phone.display}`"
               >
-                <span v-if="phone.label" class="text-[9px] font-semibold text-slate-500 group-hover/btn:text-red-100 uppercase tracking-wider leading-none mb-0.5 truncate max-w-full">
+                <span v-if="phone.label" class="text-[9px] font-semibold text-slate-600 group-hover/btn:text-red-100 uppercase tracking-wider leading-none mb-0.5 truncate max-w-full">
                   {{ phone.label }}
                 </span>
                 <span class="text-[11px] sm:text-xs lg:text-[11px] xl:text-xs font-black tracking-tight font-mono leading-tight">

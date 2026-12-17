@@ -14,14 +14,17 @@
         </h1>
 
         <!-- Skeleton Placeholder Judul saat Loading -->
-        <div v-else class="space-y-4 max-w-4xl animate-pulse">
-          <div class="h-9 md:h-12 bg-white/20 rounded-2xl w-5/6"></div>
-          <div class="h-9 md:h-12 bg-white/20 rounded-2xl w-3/5"></div>
+        <div v-else class="space-y-4 max-w-4xl">
+          <h1 class="sr-only">Memuat detail dokumen</h1>
+          <div aria-hidden="true" class="space-y-4 animate-pulse">
+            <div class="h-9 md:h-12 bg-white/20 rounded-2xl w-5/6"></div>
+            <div class="h-9 md:h-12 bg-white/20 rounded-2xl w-3/5"></div>
+          </div>
         </div>
       </div>
       
       <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none transform translate-y-1">
-        <svg class="relative block w-full h-[50px] md:h-[80px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <svg class="relative block w-full h-[50px] md:h-[80px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118,130.83,121.22,201.2,110.53Z" class="fill-slate-50"></path>
         </svg>
       </div>
@@ -34,11 +37,11 @@
         <!-- KONDISI 1: ERROR / NOT FOUND -->
         <div v-if="isError" class="bg-white rounded-3xl shadow-sm border border-slate-100 p-8 md:p-14 text-center max-w-xl mx-auto">
           <div class="w-20 h-20 bg-red-50 text-red-600 rounded-3xl flex items-center justify-center mx-auto mb-6 text-3xl shadow-inner">
-            <i class="fas fa-exclamation-triangle"></i>
+            <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
           </div>
           <h2 class="text-2xl font-black text-slate-900 mb-3">Dokumen Tidak Ditemukan</h2>
-          <button @click="goBack" type="button" class="inline-flex items-center px-6 py-3.5 bg-red-700 hover:bg-red-800 text-white font-bold rounded-2xl shadow-lg shadow-red-900/20 transition uppercase tracking-wider text-xs">
-            <i class="fas fa-arrow-left mr-2"></i> Kembali ke Daftar
+          <button @click="goBack" type="button" class="inline-flex items-center px-6 py-3.5 bg-red-700 hover:bg-red-800 text-white font-bold rounded-2xl shadow-lg shadow-red-900/20 transition uppercase tracking-wider text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2">
+            <i class="fas fa-arrow-left mr-2" aria-hidden="true"></i> Kembali ke Daftar
           </button>
         </div>
 
@@ -50,7 +53,7 @@
             <div v-if="dokumen.deskripsi" class="bg-white rounded-3xl shadow-sm border border-slate-100 hover:border-red-100/50 transition-all duration-300 overflow-hidden">
               <div class="border-b border-slate-100 bg-slate-50/50 px-4 sm:px-8 py-4 sm:py-5">
                 <h2 class="text-xl font-black text-slate-900 flex items-center">
-                  <i class="fas fa-info-circle text-red-700 mr-2.5"></i> Deskripsi Dokumen
+                  <i class="fas fa-info-circle text-red-700 mr-2.5" aria-hidden="true"></i> Deskripsi Dokumen
                 </h2>
               </div>
               <div class="p-5 sm:p-8 md:p-10">
@@ -64,11 +67,11 @@
             <div class="bg-white rounded-3xl shadow-sm border border-slate-100 hover:border-red-100/50 transition-all duration-300 overflow-hidden">
               <div class="border-b border-slate-100 bg-slate-50/50 px-4 sm:px-8 py-4 sm:py-5 flex justify-between items-center flex-wrap gap-3">
                 <h2 class="text-xl font-black text-slate-900 flex items-center">
-                  <i class="fas fa-eye text-red-700 mr-2.5"></i> Pratinjau Dokumen
+                  <i class="fas fa-eye text-red-700 mr-2.5" aria-hidden="true"></i> Pratinjau Dokumen
                 </h2>
                 <div class="flex items-center gap-2.5">
                   <span class="text-xs bg-slate-100 text-slate-600 font-bold px-3 py-1 rounded-full">
-                    <i class="fas fa-eye mr-1 text-slate-500"></i> {{ dokumen.views_count || 0 }} Kali Dilihat
+                    <i class="fas fa-eye mr-1 text-slate-500" aria-hidden="true"></i> {{ dokumen.views_count || 0 }} Kali Dilihat
                   </span>
                 </div>
               </div>
@@ -76,12 +79,12 @@
                 <template v-if="dokumen.file_path">
                   <div v-if="isGoogleDriveFolder(dokumen.file_path) || isExternalWebpage(dokumen.file_path)" class="w-full h-full flex flex-col items-center justify-center bg-slate-100 p-6 sm:p-8 text-center">
                     <div class="w-16 h-16 rounded-2xl bg-slate-200/70 flex items-center justify-center text-slate-400 mb-3">
-                      <i class="fas fa-external-link-alt text-2xl"></i>
+                      <i class="fas fa-external-link-alt text-2xl" aria-hidden="true"></i>
                     </div>
                     <h3 class="text-lg font-bold text-slate-800 mb-1">Tautan Eksternal</h3>
                     <p class="text-slate-500 text-sm max-w-sm mb-5">Pratinjau tidak tersedia langsung untuk tautan ini.</p>
-                    <a :href="dokumen.file_path.startsWith('http') ? dokumen.file_path : getDownloadUrl(dokumen)" target="_blank" class="px-6 py-3 bg-red-700 hover:bg-red-800 text-white font-bold rounded-2xl shadow-md shadow-red-900/20 uppercase tracking-wider text-xs transition">
-                      Buka Tautan <i class="fas fa-external-link-alt ml-1.5"></i>
+                    <a :href="dokumen.file_path.startsWith('http') ? dokumen.file_path : getDownloadUrl(dokumen)" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-red-700 hover:bg-red-800 text-white font-bold rounded-2xl shadow-md shadow-red-900/20 uppercase tracking-wider text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2">
+                      Buka Tautan <i class="fas fa-external-link-alt ml-1.5" aria-hidden="true"></i>
                     </a>
                   </div>
                   <div v-else-if="isImage(dokumen.file_path)" class="w-full h-full flex items-center justify-center p-4 bg-slate-100 overflow-hidden">
@@ -90,16 +93,16 @@
                   <!-- Google Drive File: On-Demand Preview untuk mencegah kebocoran third-party cookies dan browser CSP framing error -->
                   <div v-else-if="isGoogleDriveFile(dokumen.file_path) && !showGoogleDrivePreview" class="w-full h-full flex flex-col items-center justify-center bg-slate-100/90 p-6 sm:p-8 text-center relative overflow-hidden">
                     <div class="w-20 h-20 rounded-3xl bg-red-50 border border-red-100 flex items-center justify-center text-red-700 mb-4 shadow-sm">
-                      <i class="fas fa-file-pdf text-3xl"></i>
+                      <i class="fas fa-file-pdf text-3xl" aria-hidden="true"></i>
                     </div>
                     <h3 class="text-lg sm:text-xl font-black text-slate-900 mb-5 max-w-md line-clamp-2">{{ dokumen.judul }}</h3>
                     <div class="flex items-center justify-center">
                       <button 
                         @click="showGoogleDrivePreview = true" 
                         type="button" 
-                        class="px-6 py-3 bg-red-700 hover:bg-red-800 text-white font-bold rounded-2xl shadow-md shadow-red-700/25 uppercase tracking-wider text-xs transition-all duration-300 flex items-center gap-2 cursor-pointer active:scale-95"
+                        class="px-6 py-3 bg-red-700 hover:bg-red-800 text-white font-bold rounded-2xl shadow-md shadow-red-700/25 uppercase tracking-wider text-xs transition-all duration-300 flex items-center gap-2 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2"
                       >
-                        <i class="fas fa-eye text-xs"></i>
+                        <i class="fas fa-eye text-xs" aria-hidden="true"></i>
                         <span>Lihat Pratinjau</span>
                       </button>
                     </div>
@@ -108,21 +111,21 @@
                   <ClientOnly v-else>
                     <iframe 
                       :src="getEmbedUrl(dokumen.file_path)" 
-                      title="Pratinjau Dokumen" 
+                      :title="`Pratinjau dokumen: ${dokumen.judul}`" 
                       loading="lazy" 
                       allow="fullscreen"
                       class="w-full h-full border-0"
                     ></iframe>
                     <template #fallback>
                       <div class="w-full h-full flex items-center justify-center text-slate-400 flex-col">
-                        <i class="fas fa-circle-notch fa-spin text-3xl text-red-700 mb-3"></i>
+                        <i class="fas fa-circle-notch fa-spin text-3xl text-red-700 mb-3" aria-hidden="true"></i>
                         <p class="text-sm font-medium text-slate-500">Memuat pratinjau dokumen...</p>
                       </div>
                     </template>
                   </ClientOnly>
                 </template>
                 <div v-else class="w-full h-full flex items-center justify-center text-slate-400 flex-col">
-                  <i class="fas fa-ban text-4xl mb-3"></i>
+                  <i class="fas fa-ban text-4xl mb-3" aria-hidden="true"></i>
                   <p>File tidak tersedia</p>
                 </div>
               </div>
@@ -134,25 +137,26 @@
                      target="_blank" 
                      rel="noopener noreferrer"
                      :download="(!isGoogleDriveFolder(dokumen.file_path) && !isExternalWebpage(dokumen.file_path)) ? (dokumen.judul || 'dokumen') : undefined"
-                     class="inline-flex items-center justify-center px-6 py-3 bg-red-700 hover:bg-red-800 text-white font-bold rounded-2xl shadow-md shadow-red-900/20 uppercase tracking-wider text-xs transition-all duration-300">
-                    <i :class="[(isGoogleDriveFolder(dokumen.file_path) || isExternalWebpage(dokumen.file_path)) ? 'fa-external-link-alt' : 'fa-cloud-download-alt', 'fas mr-2 text-xs']"></i> 
+                     class="inline-flex items-center justify-center px-6 py-3 bg-red-700 hover:bg-red-800 text-white font-bold rounded-2xl shadow-md shadow-red-900/20 uppercase tracking-wider text-xs transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2">
+                    <i :class="[(isGoogleDriveFolder(dokumen.file_path) || isExternalWebpage(dokumen.file_path)) ? 'fa-external-link-alt' : 'fa-cloud-download-alt', 'fas mr-2 text-xs']" aria-hidden="true"></i> 
                     {{ (isGoogleDriveFolder(dokumen.file_path) || isExternalWebpage(dokumen.file_path)) ? 'Buka Tautan' : 'Unduh Dokumen' }}
                   </a>
                 </template>
                 <span v-else class="inline-flex items-center justify-center px-6 py-3 bg-slate-100 text-slate-400 font-bold rounded-2xl cursor-not-allowed text-xs uppercase tracking-wider">
-                  <i class="fas fa-ban mr-1.5"></i> File Tidak Tersedia
+                  <i class="fas fa-ban mr-1.5" aria-hidden="true"></i> File Tidak Tersedia
                 </span>
 
-                <button @click="copyShareLink(dokumen)" 
+                <button type="button" @click="copyShareLink(dokumen)" 
                    :class="[
-                     'inline-flex items-center justify-center px-5 py-3 border font-bold rounded-2xl shadow-sm transition-all duration-300 uppercase tracking-wider text-xs',
+                     'inline-flex items-center justify-center px-5 py-3 border font-bold rounded-2xl shadow-sm transition-all duration-300 uppercase tracking-wider text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2',
                      isCopied 
                        ? 'bg-emerald-50 border-emerald-300 text-emerald-700' 
                        : 'bg-white hover:bg-slate-100 border-slate-200 text-slate-700 hover:text-red-700'
                    ]">
-                  <i :class="[isCopied ? 'fas fa-check text-emerald-600' : 'fas fa-share-alt', 'mr-2 text-xs']"></i> 
+                  <i :class="[isCopied ? 'fas fa-check text-emerald-600' : 'fas fa-share-alt', 'mr-2 text-xs']" aria-hidden="true"></i> 
                   {{ isCopied ? 'Tautan Disalin!' : 'Bagikan' }}
                 </button>
+                <span class="sr-only" role="status" aria-live="polite">{{ isCopied ? 'Tautan dokumen berhasil disalin' : '' }}</span>
               </div>
             </div>
           </div>
@@ -163,7 +167,7 @@
             <div class="bg-white rounded-3xl shadow-sm border border-slate-100 hover:border-red-100/50 transition-all duration-300 overflow-hidden">
               <div class="border-b border-slate-100 bg-slate-50/50 px-4 sm:px-8 py-4 sm:py-5">
                 <h2 class="text-lg font-black text-slate-900 flex items-center">
-                  <i class="fas fa-list-ul text-red-700 mr-2.5"></i> Metadata
+                  <i class="fas fa-list-ul text-red-700 mr-2.5" aria-hidden="true"></i> Metadata
                 </h2>
               </div>
               <div class="p-5 sm:p-8">
@@ -204,8 +208,8 @@
               </div>
             </div>
 
-            <button @click="goBack" type="button" class="w-full flex items-center justify-center px-6 py-3.5 bg-white border border-slate-200 text-slate-600 hover:text-red-700 hover:border-red-200 font-bold rounded-2xl hover:bg-red-50/50 transition-all duration-300 shadow-sm uppercase tracking-wider text-xs">
-              <i class="fas fa-arrow-left mr-2"></i> Kembali ke Daftar
+            <button @click="goBack" type="button" class="w-full flex items-center justify-center px-6 py-3.5 bg-white border border-slate-200 text-slate-600 hover:text-red-700 hover:border-red-200 font-bold rounded-2xl hover:bg-red-50/50 transition-all duration-300 shadow-sm uppercase tracking-wider text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2">
+              <i class="fas fa-arrow-left mr-2" aria-hidden="true"></i> Kembali ke Daftar
             </button>
           </div>
         </div>
@@ -218,14 +222,14 @@
             <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
               <div class="border-b border-slate-100 bg-slate-50/50 px-4 sm:px-8 py-4 sm:py-5 flex justify-between items-center flex-wrap gap-3">
                 <div class="flex items-center">
-                  <i class="fas fa-eye text-red-700 mr-2.5"></i>
+                  <i class="fas fa-eye text-red-700 mr-2.5" aria-hidden="true"></i>
                   <span class="font-black text-slate-900 text-xl">Pratinjau Dokumen</span>
                 </div>
-                <div class="h-6 w-24 bg-slate-200/70 rounded-full animate-pulse"></div>
+                <div class="h-6 w-24 bg-slate-200/70 rounded-full animate-pulse" aria-hidden="true"></div>
               </div>
               <div class="p-0 h-[480px] sm:h-[620px] md:h-[720px] w-full bg-slate-100/70 flex flex-col items-center justify-center p-8 relative">
-                <div class="text-center">
-                  <i class="fas fa-circle-notch fa-spin text-4xl text-red-700 mb-4"></i>
+                <div class="text-center" role="status" aria-live="polite">
+                  <i class="fas fa-circle-notch fa-spin text-4xl text-red-700 mb-4" aria-hidden="true"></i>
                   <p class="text-slate-600 font-bold text-sm tracking-wide">Memuat data dokumen...</p>
                   <p class="text-slate-500 text-xs mt-1">Menyiapkan pratinjau berkas informasi publik</p>
                 </div>
@@ -243,7 +247,7 @@
             <!-- Metadata Card Skeleton -->
             <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
               <div class="border-b border-slate-100 bg-slate-50/50 px-4 sm:px-8 py-4 sm:py-5 flex items-center">
-                <i class="fas fa-list-ul text-red-700 mr-2.5"></i>
+                <i class="fas fa-list-ul text-red-700 mr-2.5" aria-hidden="true"></i>
                 <span class="font-black text-slate-900 text-lg">Metadata</span>
               </div>
               <div class="p-5 sm:p-8 space-y-5 animate-pulse">
@@ -270,8 +274,8 @@
             </div>
 
             <!-- Tombol Kembali Skeleton -->
-            <button @click="goBack" type="button" class="w-full flex items-center justify-center px-6 py-3.5 bg-white border border-slate-200 text-slate-600 hover:text-slate-900 font-bold rounded-2xl hover:bg-slate-50 transition-all duration-300 shadow-sm uppercase tracking-wider text-xs">
-              <i class="fas fa-arrow-left mr-2"></i> Kembali ke Daftar
+            <button @click="goBack" type="button" class="w-full flex items-center justify-center px-6 py-3.5 bg-white border border-slate-200 text-slate-600 hover:text-slate-900 font-bold rounded-2xl hover:bg-slate-50 transition-all duration-300 shadow-sm uppercase tracking-wider text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2">
+              <i class="fas fa-arrow-left mr-2" aria-hidden="true"></i> Kembali ke Daftar
             </button>
           </div>
         </div>
@@ -291,7 +295,8 @@ const slug = route.params.slug
 
 const goBack = () => {
   if (import.meta.client) {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' })
     if (window.history.length > 1) {
       router.back()
     } else {
@@ -543,7 +548,6 @@ const structuredData = computed(() => {
 
   const doc = metaSource.value
   const docSchema = {
-    '@context': 'https://schema.org',
     '@type': 'DigitalDocument',
     '@id': `${pageUrl.value}#document`,
     url: pageUrl.value,
@@ -565,13 +569,13 @@ const structuredData = computed(() => {
           name: doc.organization.name,
         }
       : undefined,
-    encodingFormat: 'application/pdf',
+    encodingFormat: doc.file_path?.toLowerCase().endsWith('.pdf') ? 'application/pdf' : undefined,
     isAccessibleForFree: true,
   }
 
   const breadcrumbSchema = {
-    '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    '@id': `${pageUrl.value}#breadcrumb`,
     itemListElement: [
       {
         '@type': 'ListItem',
@@ -596,19 +600,19 @@ const structuredData = computed(() => {
 
   return [
     {
+      key: 'document-jsonld',
       type: 'application/ld+json',
-      innerHTML: JSON.stringify(docSchema),
-    },
-    {
-      type: 'application/ld+json',
-      innerHTML: JSON.stringify(breadcrumbSchema),
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [docSchema, breadcrumbSchema],
+      }),
     },
   ]
 })
 
 useHead({
   link: [
-    { rel: 'canonical', href: pageUrl }
+    { key: 'canonical', rel: 'canonical', href: pageUrl }
   ],
   script: structuredData,
 })

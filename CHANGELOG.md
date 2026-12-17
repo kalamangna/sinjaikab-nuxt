@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Diperbaiki
+- **Aksesibilitas Komponen Dropdown (`components/CustomSelect.vue`)**: Menambahkan atribut ARIA `listbox`/`option` (`aria-haspopup`, `aria-expanded`, `aria-controls`, `aria-selected`, `aria-activedescendant`), navigasi keyboard penuh (`ArrowUp`, `ArrowDown`, `Home`, `End`, `Enter`, `Space`, `Escape`), serta pemulihan fokus ke tombol pemicu.
+- **Aksesibilitas Halaman Publik & Daftar Informasi (`pages/informasi/index.vue`, `pages/informasi/[slug].vue`, `components/Breadcrumbs.vue`, `error.vue`)**: Menambahkan `aria-label` pada filter dan tombol aksi, `scope="col"` pada header tabel, `aria-busy` dan `role="status"`/`role="alert"` (`aria-live="polite"`) untuk status pemuatan serta notifikasi, penandaan ikon/SVG dekoratif dengan `aria-hidden="true"`, dan menghormati preferensi `prefers-reduced-motion`.
+- **Aksesibilitas Dashboard Statistik & Halaman Utama (`components/A11yStatsDashboard.vue`, `components/ui/Navbar.vue`, `components/ui/Footer.vue`, `components/sections/Hero.vue`, `components/sections/VisionMission.vue`, `components/sections/EmergencyContacts.vue`, `components/sections/FeaturedBanners.vue`, `components/ui/ServiceCard.vue`, `layouts/default.vue`, `composables/useScrollTo.ts`)**: Menambahkan skip link, label formulir dan atribut `aria-invalid`/`aria-describedby` pada form login admin, merapikan hierarki heading, menambahkan indikator fokus `focus-visible` dan kontras teks WCAG AA, serta menonaktifkan animasi/gulir halus saat `prefers-reduced-motion: reduce` aktif.
+- **Konsistensi Metadata SEO & Structured Data (`app.vue`, `pages/index.vue`, `pages/admin/a11y-stats.vue`, `pages/informasi/index.vue`, `pages/informasi/[slug].vue`, `error.vue`)**: Memindahkan `preload` gambar hero khusus ke halaman beranda, mengonsolidasikan metadata `/admin/a11y-stats` dengan `noindex, nofollow`, menyelaraskan `og:url` dengan `canonical`, menerapkan `noindex, follow` pada hasil pencarian query di `/informasi`, menyanitasi parameter query pada judul/deskripsi, menggabungkan JSON-LD `DigitalDocument` dan `BreadcrumbList` dalam satu `@graph`, serta menambahkan metadata pada halaman error.
+
 ### Diubah
 - **Standarisasi Dokumentasi (`README.md`)**: Menyelaraskan struktur `README.md` menjadi empat bagian baku yaitu `Fitur Utama`, `Prasyarat Sistem`, `Langkah Instalasi`, dan `Perintah Operasional Utama`.
 

@@ -1,12 +1,4 @@
 <script setup lang="ts">
-useHead({
-  title: 'Statistik Aksesibilitas - Pemerintah Kabupaten Sinjai',
-  meta: [
-    { name: 'robots', content: 'noindex, nofollow' },
-    { name: 'description', content: 'Dashboard statistik dan telemetri pemakaian widget aksesibilitas web Pemerintah Kabupaten Sinjai.' },
-  ],
-});
-
 const accessKey = ref('');
 const isAuthenticated = ref(false);
 const authError = ref('');
@@ -151,13 +143,19 @@ const sortedFeatureList = computed(() => {
 
 <template>
   <div class="min-h-screen bg-slate-50 text-slate-800 font-sans antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-1/2 focus:-translate-x-1/2 focus:z-[60] focus:px-6 focus:py-2.5 focus:bg-slate-900 focus:text-white focus:font-bold focus:rounded-full focus:shadow-2xl focus:ring-4 focus:ring-blue-200 focus:outline-none transition-all"
+    >
+      Lewati ke konten utama
+    </a>
     <!-- Header Minimalis -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <img src="/sinjai.png" alt="Lambang Daerah Sinjai" class="h-8 w-auto object-contain" />
           <div class="flex items-center gap-2">
-            <span class="font-semibold text-sm sm:text-base text-slate-900">Statistik Aksesibilitas</span>
+            <h1 class="font-semibold text-sm sm:text-base text-slate-900">Statistik Aksesibilitas</h1>
             <span class="text-[11px] font-medium text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md">
               a11y-sinjaikab
             </span>
@@ -167,25 +165,28 @@ const sortedFeatureList = computed(() => {
         <div class="flex items-center gap-2 sm:gap-3">
           <a
             href="/"
-            class="text-xs text-slate-600 hover:text-slate-900 font-medium px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition flex items-center gap-1.5"
+            class="text-xs text-slate-600 hover:text-slate-900 font-medium px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
-            <i class="fa-solid fa-arrow-left text-[10px]"></i>
-            <span class="hidden sm:inline">Portal Utama</span>
+            <i class="fa-solid fa-arrow-left text-[10px]" aria-hidden="true"></i>
+            <span class="sr-only sm:not-sr-only">Portal Utama</span>
           </a>
 
           <template v-if="isAuthenticated">
             <button
+              type="button"
               @click="fetchStats"
               :disabled="loading"
-              class="text-xs text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 font-medium px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-sm"
+              :aria-busy="loading ? 'true' : 'false'"
+              class="text-xs text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 font-medium px-2.5 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               title="Segarkan data"
             >
-              <i :class="['fa-solid fa-rotate-right text-[11px]', loading ? 'animate-spin text-blue-600' : '']"></i>
-              <span class="hidden sm:inline">Segarkan</span>
+              <i :class="['fa-solid fa-rotate-right text-[11px]', loading ? 'animate-spin text-blue-600' : '']" aria-hidden="true"></i>
+              <span class="sr-only sm:not-sr-only">Segarkan</span>
             </button>
             <button
+              type="button"
               @click="handleLogout"
-              class="text-xs text-rose-700 hover:bg-rose-50 border border-rose-200 font-medium px-2.5 py-1.5 rounded-lg transition"
+              class="text-xs text-rose-700 hover:bg-rose-50 border border-rose-200 font-medium px-2.5 py-1.5 rounded-lg transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
             >
               Keluar
             </button>
@@ -195,7 +196,7 @@ const sortedFeatureList = computed(() => {
     </header>
 
     <!-- Konten Utama -->
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+    <main id="main-content" tabindex="-1" class="max-w-5xl mx-auto px-4 sm:px-6 py-8 focus:outline-none">
       <!-- Form Kunci Akses (Jika Belum Login) -->
       <div v-if="!isAuthenticated" class="max-w-sm mx-auto my-16 bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
         <h2 class="text-sm font-bold text-slate-900 text-center mb-1">Kunci Akses Admin</h2>
@@ -203,27 +204,31 @@ const sortedFeatureList = computed(() => {
 
         <form @submit.prevent="handleLogin" class="space-y-3">
           <div>
+            <label for="a11y-access-key" class="sr-only">Kunci Akses Admin</label>
             <input
+              id="a11y-access-key"
               v-model="accessKey"
               type="password"
               placeholder="Masukkan kunci akses..."
+              :aria-invalid="authError ? 'true' : undefined"
+              :aria-describedby="authError ? 'a11y-access-key-error' : undefined"
               class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition"
               required
             />
           </div>
 
-          <p v-if="authError" class="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-md p-2 text-center">
+          <p v-if="authError" id="a11y-access-key-error" role="alert" class="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-md p-2 text-center">
             {{ authError }}
           </p>
 
           <button
             type="submit"
             :disabled="loading"
-            class="w-full py-2 bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white text-xs font-semibold rounded-lg transition shadow-sm"
+            class="w-full py-2 bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white text-xs font-semibold rounded-lg transition shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
           >
             <span v-if="!loading">Buka Data</span>
             <span v-else class="flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa-spinner animate-spin"></i> Memuat...
+              <i class="fa-solid fa-spinner animate-spin" aria-hidden="true"></i> Memuat...
             </span>
           </button>
         </form>
@@ -275,12 +280,12 @@ const sortedFeatureList = computed(() => {
           <!-- Distribusi Penggunaan Fitur (1 Kolom) -->
           <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
             <div class="px-5 py-3.5 border-b border-slate-100">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">Preferensi Fitur</h3>
-              <p class="text-[11px] text-slate-400 mt-0.5">Fitur yang paling sering diaktifkan pengunjung</p>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">Preferensi Fitur</h2>
+              <p class="text-[11px] text-slate-500 mt-0.5">Fitur yang paling sering diaktifkan pengunjung</p>
             </div>
 
             <div class="p-5 flex-1 flex flex-col justify-center">
-              <div v-if="!sortedFeatureList.length" class="text-center py-6 text-slate-400 text-xs">
+              <div v-if="!sortedFeatureList.length" class="text-center py-6 text-slate-500 text-xs">
                 Belum ada data aktivasi fitur.
               </div>
               <div v-else class="space-y-3.5">
@@ -304,25 +309,25 @@ const sortedFeatureList = computed(() => {
           <div class="lg:col-span-2 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
             <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
               <div>
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">Website Terpasang</h3>
-                <p class="text-[11px] text-slate-400 mt-0.5">Daftar domain yang aktif memuat widget</p>
+                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">Website Terpasang</h2>
+                <p class="text-[11px] text-slate-500 mt-0.5">Daftar domain yang aktif memuat widget</p>
               </div>
-              <span class="text-[11px] text-slate-400">Sinkron {{ lastUpdated }}</span>
+              <span class="text-[11px] text-slate-500">Sinkron {{ lastUpdated }}</span>
             </div>
 
             <div class="overflow-x-auto flex-1">
               <table class="w-full text-left text-xs text-slate-700">
                 <thead class="text-[11px] uppercase bg-slate-50 text-slate-500 font-semibold border-b border-slate-200">
                   <tr>
-                    <th class="px-5 py-3">Domain Website</th>
-                    <th class="px-4 py-3">Status</th>
-                    <th class="px-4 py-3">Terakhir Aktif</th>
-                    <th class="px-5 py-3 text-right">Tayangan</th>
+                    <th scope="col" class="px-5 py-3">Domain Website</th>
+                    <th scope="col" class="px-4 py-3">Status</th>
+                    <th scope="col" class="px-4 py-3">Terakhir Aktif</th>
+                    <th scope="col" class="px-5 py-3 text-right">Tayangan</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                   <tr v-if="!stats?.domains?.length">
-                    <td colspan="4" class="text-center py-8 text-slate-400 text-xs">
+                    <td colspan="4" class="text-center py-8 text-slate-500 text-xs">
                       Belum ada website yang tercatat.
                     </td>
                   </tr>
@@ -339,12 +344,12 @@ const sortedFeatureList = computed(() => {
                         class="hover:text-blue-600 inline-flex items-center gap-1.5 transition"
                       >
                         <span>{{ dom.domain }}</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-slate-400"></i>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-slate-400" aria-hidden="true"></i>
                       </a>
                     </td>
                     <td class="px-4 py-3">
                       <span class="inline-flex items-center gap-1.5 text-xs text-emerald-700 font-medium">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
                         Aktif
                       </span>
                     </td>
@@ -365,25 +370,25 @@ const sortedFeatureList = computed(() => {
         <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
           <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
             <div>
-              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">Riwayat Interaksi Terkini</h3>
-              <p class="text-[11px] text-slate-400 mt-0.5">Aktivitas penggunaan langsung dari pengunjung web</p>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-700">Riwayat Interaksi Terkini</h2>
+              <p class="text-[11px] text-slate-500 mt-0.5">Aktivitas penggunaan langsung dari pengunjung web</p>
             </div>
-            <span class="text-[11px] text-slate-400">30 interaksi terakhir</span>
+            <span class="text-[11px] text-slate-500">30 interaksi terakhir</span>
           </div>
 
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs text-slate-700">
               <thead class="text-[11px] uppercase bg-slate-50 text-slate-500 font-semibold border-b border-slate-200">
                 <tr>
-                  <th class="px-5 py-3 w-28">Waktu</th>
-                  <th class="px-4 py-3 w-44">Domain</th>
-                  <th class="px-4 py-3">Jenis Interaksi</th>
-                  <th class="px-5 py-3 text-right">Halaman (Path)</th>
+                  <th scope="col" class="px-5 py-3 w-28">Waktu</th>
+                  <th scope="col" class="px-4 py-3 w-44">Domain</th>
+                  <th scope="col" class="px-4 py-3">Jenis Interaksi</th>
+                  <th scope="col" class="px-5 py-3 text-right">Halaman (Path)</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
                 <tr v-if="!stats?.recentEvents?.length">
-                  <td colspan="4" class="text-center py-8 text-slate-400 text-xs">
+                  <td colspan="4" class="text-center py-8 text-slate-500 text-xs">
                     Belum ada interaksi yang terekam.
                   </td>
                 </tr>
@@ -392,7 +397,7 @@ const sortedFeatureList = computed(() => {
                   :key="idx"
                   class="hover:bg-slate-50/70 transition"
                 >
-                  <td class="px-5 py-2.5 text-slate-400 font-mono text-[11px] whitespace-nowrap">
+                  <td class="px-5 py-2.5 text-slate-500 font-mono text-[11px] whitespace-nowrap">
                     {{ formatRelativeTime(evt.created_at) }}
                   </td>
                   <td class="px-4 py-2.5 font-medium text-slate-800 whitespace-nowrap">

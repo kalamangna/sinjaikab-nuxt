@@ -11,6 +11,18 @@ const route = useRoute()
 const is404 = computed(() => props.error?.statusCode === 404)
 const isFromPpid = computed(() => route.path.startsWith('/informasi/'))
 
+useHead({
+  htmlAttrs: {
+    lang: 'id',
+  },
+  title: computed(() =>
+    is404.value
+      ? 'Dokumen Tidak Ditemukan (404) - Pemerintah Kabupaten Sinjai'
+      : 'Terjadi Kesalahan - Pemerintah Kabupaten Sinjai'
+  ),
+  meta: [{ name: 'robots', content: 'noindex, nofollow' }],
+})
+
 const handleBack = () => {
   if (isFromPpid.value) {
     clearError({ redirect: '/informasi' })
@@ -29,7 +41,7 @@ const homeButtonClass = computed(() =>
 </script>
 
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-12 sm:px-6 lg:px-8">
+  <main class="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-12 sm:px-6 lg:px-8">
     <div class="max-w-lg w-full text-center space-y-6">
       <!-- Logo -->
       <img class="mx-auto h-16 w-auto" src="/sinjai.png" alt="Pemerintah Kabupaten Sinjai" />
@@ -64,22 +76,24 @@ const homeButtonClass = computed(() =>
         <!-- Kembali ke Daftar (jika dari halaman PPID) -->
         <button
           v-if="isFromPpid"
+          type="button"
           @click="handleBack"
           class="inline-flex items-center px-6 py-3 text-sm font-bold rounded-xl shadow-md shadow-red-700/20 text-white bg-red-700 hover:bg-red-800 focus:outline-none focus:ring-4 focus:ring-red-700/20 transition-all cursor-pointer"
         >
-          <i class="fas fa-list-ul mr-2 text-xs"></i>
+          <i class="fas fa-list-ul mr-2 text-xs" aria-hidden="true"></i>
           Kembali ke Daftar Dokumen
         </button>
 
         <!-- Ke Beranda -->
         <button
+          type="button"
           @click="handleHome"
           :class="homeButtonClass"
         >
-          <i class="fas fa-home mr-2 text-xs"></i>
+          <i class="fas fa-home mr-2 text-xs" aria-hidden="true"></i>
           Kembali ke Beranda
         </button>
       </div>
     </div>
-  </div>
+  </main>
 </template>
