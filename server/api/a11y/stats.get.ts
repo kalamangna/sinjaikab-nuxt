@@ -1,16 +1,27 @@
 // server/api/a11y/stats.get.ts
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { getTelemetryStats } from '../../utils/supabase';
+
+function safeEqual(a: string, b: string): boolean {
+  const hashA = createHash('sha256').update(a).digest();
+  const hashB = createHash('sha256').update(b).digest();
+  return timingSafeEqual(hashA, hashB);
+}
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig();
-  const expectedSecret = config.a11yAdminSecret || 'sinjaikab-a11y-2026';
+  const expectedSecret = String(config.a11yAdminSecret || '').trim();
 
-  const query = getQuery(event);
-  const authHeader = getHeader(event, 'x-a11y-key');
-  const providedKey = authHeader || query.key;
+  if (!expectedSecret) {
+    throw createError({
+      statusCode: 503,
+      statusMessage: 'Kunci admin aksesibilitas belum dikonfigurasi pada server',
+    });
+  }
 
-  // Simple key validation for dashboard protection
-  if (providedKey !== expectedSecret) {
+  const providedKey = String(getHeader(event, 'x-a11y-key') || '').trim();
+
+  if (!providedKey || !safeEqual(providedKey, expectedSecret)) {
     throw createError({
       statusCode: 401,
       statusMessage: 'Kunci otorisasi tidak valid',

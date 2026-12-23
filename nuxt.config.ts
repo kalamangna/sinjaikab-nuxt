@@ -8,7 +8,7 @@ export default defineNuxtConfig({
           src: "https://cdn.jsdelivr.net/gh/kalamangna/a11y-sinjaikab@main/dist/widget.min.js",
           "data-position": "bottom-left",
           "data-lang": "id",
-          "data-color": "#0056b3",
+          "data-color": "#991B1B",
           defer: true,
         },
       ],
@@ -18,20 +18,19 @@ export default defineNuxtConfig({
   runtimeConfig: {
     supabaseUrl: process.env.SUPABASE_URL || "",
     supabaseKey: process.env.SUPABASE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || "",
-    a11yAdminSecret: process.env.A11Y_ADMIN_SECRET || "sinjaikab-a11y-2026",
+    a11yAdminSecret: process.env.A11Y_ADMIN_SECRET || "",
     public: {
       gtagId: "G-QX439KY437",
       baseUrl: process.env.NUXT_PUBLIC_BASE_URL || "https://sinjaikab.go.id",
     },
   },
 
-  css: ["~/assets/css/fontawesome.css"],
   modules: ["@nuxtjs/tailwindcss", "@vercel/analytics"],
 
   routeRules: {
     "/": { prerender: true },
     "/sitemap.xml": { swr: 900 },
-    "/informasi/**": { swr: 3600 },
+    "/informasi/*": { swr: 3600 },
   },
 
   features: {

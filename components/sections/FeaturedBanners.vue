@@ -1,87 +1,55 @@
 <template>
-  <section class="py-6 md:py-10 bg-slate-50">
-    <div class="container mx-auto px-4 md:px-6 xl:px-8 max-w-7xl">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-        <!-- Banner Potensi Investasi -->
+  <section class="pt-5 md:pt-6 pb-12 md:pb-16 bg-civic-paper">
+    <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Potensi Investasi -->
         <div
-          class="bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300 p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between gap-6"
+          class="bg-white border border-civic-line rounded-lg p-6 sm:p-8 flex flex-col justify-between gap-8"
         >
-          <!-- Background decorative gradient -->
-          <div
-            aria-hidden="true"
-            class="absolute -right-16 -top-16 w-48 h-48 bg-gradient-to-bl from-red-700/5 to-transparent rounded-full pointer-events-none"
-          ></div>
-
-          <div class="flex items-center gap-4 sm:gap-5 relative z-10">
-            <!-- Icon Box -->
-            <div
-              class="p-3.5 sm:p-4 bg-red-700 rounded-2xl text-white shrink-0 flex items-center justify-center shadow-md shadow-red-900/10"
-            >
-              <AppIcon name="map-location-dot" class="text-xl sm:text-2xl" />
-            </div>
-
-            <!-- Content Details -->
-            <div>
-              <h2
-                class="text-lg sm:text-xl font-black text-slate-900 uppercase tracking-tight"
-              >
-                Peta Potensi &amp; <span class="text-red-700">Peluang Investasi</span>
-              </h2>
-            </div>
+          <div class="space-y-3">
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl text-civic-ink tracking-[-0.02em]">
+              Peta Potensi &amp; Peluang Investasi
+            </h2>
+            <p class="text-sm sm:text-base text-civic-muted leading-relaxed max-w-md">
+              Lihat sektor unggulan dan peluang investasi di Kabupaten Sinjai.
+            </p>
           </div>
 
-          <!-- CTA Action -->
-          <div class="w-full sm:w-auto relative z-10">
+          <div>
             <a
               href="https://potensi-investasi.sinjaikab.go.id/"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full sm:w-auto px-6 py-3.5 bg-red-700 hover:bg-red-800 text-white rounded-2xl font-bold transition-all duration-300 shadow-lg shadow-red-900/20 uppercase tracking-wider text-xs sm:text-sm inline-flex items-center justify-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2"
+              class="inline-flex items-center justify-center gap-2 min-h-11 w-full sm:w-auto px-5 bg-civic-paper hover:bg-civic-surface text-civic-ink border border-stone-300 rounded-lg font-semibold text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson focus-visible:ring-offset-2"
             >
               <span>Kunjungi Portal Investasi</span>
-              <AppIcon name="arrow-up-right-from-square" class="text-sm" />
+              <AppIcon name="arrow-up-right-from-square" class="text-xs text-civic-crimson" />
             </a>
           </div>
         </div>
 
-        <!-- Banner SP4N LAPOR -->
+        <!-- SP4N LAPOR -->
         <div
-          class="bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300 p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between gap-6"
+          class="bg-civic-ink text-white border border-stone-800 rounded-lg p-6 sm:p-8 flex flex-col justify-between gap-8"
         >
-          <!-- Background decorative gradient -->
-          <div
-            aria-hidden="true"
-            class="absolute -right-16 -top-16 w-48 h-48 bg-gradient-to-bl from-red-700/5 to-transparent rounded-full pointer-events-none"
-          ></div>
-
-          <div class="flex items-center gap-4 sm:gap-5 relative z-10">
-            <!-- Icon Box -->
-            <div
-              class="p-3.5 sm:p-4 bg-red-700 rounded-2xl text-white shrink-0 flex items-center justify-center shadow-md shadow-red-900/10"
-            >
-              <AppIcon name="bullhorn" class="text-xl sm:text-2xl" />
-            </div>
-
-            <!-- Content Details -->
-            <div>
-              <h2
-                class="text-lg sm:text-xl font-black text-slate-900 uppercase tracking-tight"
-              >
-                Layanan Pengaduan <span class="text-red-700">SP4N LAPOR</span>
-              </h2>
-            </div>
+          <div class="space-y-3">
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-[-0.02em]">
+              Layanan Pengaduan SP4N LAPOR
+            </h2>
+            <p class="text-sm sm:text-base text-stone-300 leading-relaxed max-w-md">
+              Kirim laporan atau keluhan layanan publik ke Pemerintah Kabupaten Sinjai.
+            </p>
           </div>
 
-          <!-- CTA Action -->
-          <div class="w-full sm:w-auto relative z-10">
+          <div>
             <a
               href="https://www.lapor.go.id/instansi/pemerintah-kabupaten-sinjai"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full sm:w-auto px-6 py-3.5 bg-red-700 hover:bg-red-800 text-white rounded-2xl font-bold transition-all duration-300 shadow-lg shadow-red-900/20 uppercase tracking-wider text-xs sm:text-sm inline-flex items-center justify-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2"
+              class="inline-flex items-center justify-center gap-2 min-h-11 w-full sm:w-auto px-5 bg-civic-crimson hover:bg-civic-crimson-dark text-white rounded-lg font-semibold text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-civic-ink"
             >
               <span>Sampaikan Pengaduan</span>
-              <AppIcon name="arrow-up-right-from-square" class="text-sm" />
+              <AppIcon name="arrow-up-right-from-square" class="text-xs" />
             </a>
           </div>
         </div>
@@ -91,5 +59,5 @@
 </template>
 
 <script setup lang="ts">
-// Komponen seksi banner unggulan untuk Potensi Investasi dan SP4N LAPOR Sinjai
+// Seksi banner unggulan untuk Potensi Investasi dan SP4N LAPOR Sinjai
 </script>

@@ -43,7 +43,7 @@ useHead({
     },
     { name: "author", content: "Diskominfo-SP Kabupaten Sinjai" },
     { name: "robots", content: robotsMeta },
-    { name: "theme-color", content: "#b91c1c" },
+    { name: "theme-color", content: "#991B1B" },
     // Local SEO & Geotagging
     { name: "geo.region", content: "ID-SN" },
     { name: "geo.placename", content: "Kabupaten Sinjai" },
@@ -73,7 +73,7 @@ useHead({
     // Viewport & Mobile
     {
       name: "viewport",
-      content: "width=device-width, initial-scale=1",
+      content: "width=device-width, initial-scale=1, viewport-fit=cover",
     },
   ],
   link: [
@@ -83,6 +83,12 @@ useHead({
     { rel: "preconnect", href: "https://cdn.jsdelivr.net" },
     { rel: "dns-prefetch", href: "https://cdn.jsdelivr.net" },
     { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
+    { rel: "preconnect", href: "https://fonts.googleapis.com" },
+    { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
+    {
+      rel: "stylesheet",
+      href: "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap",
+    },
   ],
   script: computed(() =>
     isAdminRoute.value
@@ -179,7 +185,7 @@ useHead({
 
 <template>
   <div>
-    <NuxtLoadingIndicator color="#b91c1c" :height="3" :throttle="0" />
+    <NuxtLoadingIndicator color="#991B1B" :height="3" :throttle="0" />
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>

@@ -1,102 +1,66 @@
 <template>
-  <footer class="bg-slate-900 text-white pt-12 md:pt-16 pb-8">
-    <div class="container mx-auto px-4 md:px-6 xl:px-8 max-w-7xl">
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 lg:gap-12 mb-12 md:mb-16">
-        <!-- Brand -->
-        <div class="lg:col-span-2">
+  <footer class="bg-civic-ink text-stone-100 pt-14 md:pt-16 pb-[max(2rem,env(safe-area-inset-bottom))]">
+    <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
+      <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-12 md:mb-14">
+        <!-- Brand & Alamat -->
+        <div class="lg:col-span-5">
           <div class="flex items-center gap-3 mb-5">
-            <div class="bg-white p-1.5 rounded-xl shadow-sm border border-slate-100 shrink-0">
+            <div class="bg-white p-1.5 rounded-lg shrink-0">
               <picture>
                 <source srcset="/sinjai.webp" type="image/webp" />
                 <img
                   src="/sinjai.png"
                   alt="Lambang Daerah Kabupaten Sinjai"
-                  width="40"
-                  height="40"
-                  class="h-10 w-auto object-contain"
+                  width="36"
+                  height="36"
+                  class="h-9 w-auto object-contain"
                   loading="lazy"
                   decoding="async"
                 />
               </picture>
             </div>
-            <div class="flex flex-col gap-0.5">
-              <span
-                class="font-black text-sm lg:text-lg tracking-tighter uppercase leading-none"
-              >
-                Pemkab Sinjai
+            <div class="flex flex-col leading-none">
+              <span class="font-display font-extrabold text-base md:text-lg tracking-tight text-white">
+                Pemerintah Kabupaten Sinjai
               </span>
-              <span
-                class="text-[9px] lg:text-[10px] font-bold text-red-400 uppercase tracking-[0.2em] leading-none"
-              >
-                Official Website
+              <span class="text-[10px] font-semibold text-amber-400 uppercase tracking-[0.16em] mt-1">
+                Portal Resmi
               </span>
             </div>
           </div>
-          <p class="text-slate-400 max-w-sm mb-6 leading-relaxed text-sm">
-            Website Resmi Pemerintah Kabupaten Sinjai.
-          </p>
-          <div class="flex flex-wrap gap-2.5">
-            <a
-              href="https://www.facebook.com/FP.KabupatenSinjai"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-700 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-            >
-              <span class="sr-only">Facebook</span>
-              <AppIcon name="facebook-f" class="text-lg" />
-            </a>
-            <a
-              href="https://www.instagram.com/sinjaikab"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-700 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-            >
-              <span class="sr-only">Instagram</span>
-              <AppIcon name="instagram" class="text-lg" />
-            </a>
-            <a
-              href="https://www.tiktok.com/@pemkabsinjai"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-700 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-            >
-              <span class="sr-only">TikTok</span>
-              <AppIcon name="tiktok" class="text-lg" />
-            </a>
-            <a
-              href="https://www.youtube.com/@SINJAITV"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-700 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-            >
-              <span class="sr-only">YouTube</span>
-              <AppIcon name="youtube" class="text-lg" />
-            </a>
-            <a
-              href="https://x.com/sinjaikab"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-700 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-            >
-              <span class="sr-only">X (Twitter)</span>
-              <AppIcon name="x-twitter" class="text-lg" />
-            </a>
-          </div>
+
+          <ul class="space-y-3 text-sm text-stone-300 max-w-md mb-6">
+            <li class="flex items-start gap-2.5 leading-relaxed">
+              <AppIcon name="location-dot" class="text-red-400 mt-1 shrink-0 text-sm" />
+              <span>
+                Kantor Bupati Sinjai, Jl. Tanassang, Alehanuae, Sinjai Utara,
+                Sinjai, Sulawesi Selatan 92615
+              </span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <AppIcon name="envelope" class="text-red-400 shrink-0 text-sm" />
+              <a
+                href="mailto:info@sinjaikab.go.id"
+                class="text-stone-300 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              >
+                info@sinjaikab.go.id
+              </a>
+            </li>
+          </ul>
         </div>
 
-        <!-- Quick Links -->
-        <div>
-          <h2 class="text-sm font-bold mb-5 uppercase tracking-wider text-white">
+        <!-- Tautan Cepat -->
+        <div class="lg:col-span-4">
+          <h2 class="text-xs font-semibold uppercase tracking-[0.14em] text-stone-400 mb-4">
             Tautan Cepat
           </h2>
-          <ul class="space-y-3">
+          <ul class="grid grid-cols-1 min-[360px]:grid-cols-2 gap-x-6 gap-y-0 md:gap-y-3 text-sm">
             <li>
               <NuxtLink
                 :to="route.path === '/' ? '#visi-misi' : '/#visi-misi'"
                 @click.prevent="handleNavClick('#visi-misi')"
-                class="text-slate-400 hover:text-white transition-colors duration-200 cursor-pointer flex items-center gap-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded"
+                class="inline-flex items-center min-h-11 md:min-h-0 text-stone-300 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
-                <AppIcon name="flag" class="text-xs text-red-500" />
                 Visi &amp; Misi
               </NuxtLink>
             </li>
@@ -104,9 +68,8 @@
               <NuxtLink
                 :to="route.path === '/' ? '#program-prioritas' : '/#program-prioritas'"
                 @click.prevent="handleNavClick('#program-prioritas')"
-                class="text-slate-400 hover:text-white transition-colors duration-200 cursor-pointer flex items-center gap-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded"
+                class="inline-flex items-center min-h-11 md:min-h-0 text-stone-300 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
-                <AppIcon name="star" class="text-xs text-red-500" />
                 Program Prioritas
               </NuxtLink>
             </li>
@@ -114,9 +77,8 @@
               <NuxtLink
                 :to="route.path === '/' ? '#layanan' : '/#layanan'"
                 @click.prevent="handleNavClick('#layanan')"
-                class="text-slate-400 hover:text-white transition-colors duration-200 cursor-pointer flex items-center gap-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded"
+                class="inline-flex items-center min-h-11 md:min-h-0 text-stone-300 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
-                <AppIcon name="rocket" class="text-xs text-red-500" />
                 Layanan Digital
               </NuxtLink>
             </li>
@@ -124,44 +86,51 @@
               <NuxtLink
                 :to="route.path === '/' ? '#kontak-darurat' : '/#kontak-darurat'"
                 @click.prevent="handleNavClick('#kontak-darurat')"
-                class="text-slate-400 hover:text-white transition-colors duration-200 cursor-pointer flex items-center gap-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 rounded"
+                class="inline-flex items-center min-h-11 md:min-h-0 text-stone-300 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
-                <AppIcon name="phone" class="text-xs text-red-500" />
                 Kontak Darurat
+              </NuxtLink>
+            </li>
+            <li>
+              <NuxtLink
+                to="/informasi"
+                class="inline-flex items-center min-h-11 md:min-h-0 text-stone-300 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              >
+                Informasi Publik
               </NuxtLink>
             </li>
           </ul>
         </div>
 
-        <!-- Contact -->
-        <div>
-          <h2 class="text-sm font-bold mb-5 uppercase tracking-wider text-white">
-            Kontak Kami
+        <!-- Media Sosial -->
+        <div class="lg:col-span-3 lg:flex lg:flex-col lg:items-end">
+          <h2 class="text-xs font-semibold uppercase tracking-[0.14em] text-stone-400 mb-4">
+            Kanal Resmi
           </h2>
-          <ul class="space-y-4">
-            <li class="flex items-start gap-3">
-              <AppIcon name="location-dot" class="text-red-500 mt-1 flex-shrink-0 text-sm" />
-              <span class="text-slate-400 text-sm leading-relaxed">
-                Kantor Bupati Sinjai, Jl. Tanassang, Alehanuae, Sinjai Utara,
-                Sinjai, Sulawesi Selatan 92615
-              </span>
-            </li>
-            <li class="flex items-center gap-3">
-              <AppIcon name="envelope" class="text-red-500 flex-shrink-0 text-sm" />
-              <span class="text-slate-400 text-sm">info@sinjaikab.go.id</span>
-            </li>
-          </ul>
+          <div class="flex flex-wrap gap-2">
+            <a
+              v-for="social in socials"
+              :key="social.label"
+              :href="social.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-11 h-11 md:w-10 md:h-10 rounded-lg border border-stone-700 bg-stone-800/70 text-stone-200 flex items-center justify-center hover:bg-civic-crimson hover:border-civic-crimson hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-civic-ink"
+            >
+              <span class="sr-only">{{ social.label }}</span>
+              <AppIcon :name="social.icon" class="text-base" />
+            </a>
+          </div>
         </div>
       </div>
 
       <div
-        class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-2"
+        class="pt-6 border-t border-stone-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-stone-400"
       >
-        <p class="text-slate-400 text-xs sm:text-sm">
-          &copy; {{ new Date().getFullYear() }} Pemerintah Kabupaten Sinjai
+        <p>
+          &copy; {{ currentYear }} Pemerintah Kabupaten Sinjai · Diskominfo-SP Sinjai
         </p>
-        <p class="text-slate-400 text-xs">
-          Diskominfo-SP Sinjai
+        <p class="font-mono text-stone-400">
+          sinjaikab.go.id
         </p>
       </div>
     </div>
@@ -169,27 +138,16 @@
 </template>
 
 <script setup lang="ts">
-const { scrollToSection } = useScrollTo();
+const { handleNavClick } = useScrollTo();
 const route = useRoute();
-const router = useRouter();
 
-const handleNavClick = (href) => {
-  if (href === '#') {
-    if (route.path === '/') {
-      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-      window.scrollTo({ top: 0, behavior });
-    } else {
-      router.push('/');
-    }
-    return;
-  }
+const currentYear = new Date().getFullYear();
 
-  if (href.startsWith('#')) {
-    if (route.path === '/') {
-      scrollToSection(href);
-    } else {
-      router.push('/' + href);
-    }
-  }
-};
+const socials = [
+  { label: "Facebook", icon: "facebook-f", href: "https://www.facebook.com/FP.KabupatenSinjai" },
+  { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/sinjaikab" },
+  { label: "TikTok", icon: "tiktok", href: "https://www.tiktok.com/@pemkabsinjai" },
+  { label: "YouTube", icon: "youtube", href: "https://www.youtube.com/@SINJAITV" },
+  { label: "X (Twitter)", icon: "x-twitter", href: "https://x.com/sinjaikab" },
+];
 </script>

@@ -1,26 +1,30 @@
 <template>
-  <a 
+  <a
     :href="href"
     target="_blank"
     rel="noopener noreferrer"
-    class="group flex flex-col items-center p-4 sm:p-5 md:p-6 bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-red-900/5 hover:-translate-y-1 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2"
-    :title="description"
+    class="group bg-white hover:bg-civic-paper active:bg-civic-surface p-3.5 sm:p-5 flex flex-col justify-between gap-4 min-h-[124px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-crimson"
+    :title="`Buka ${title} di tab baru`"
   >
-    <!-- Icon Container -->
-    <div class="mb-3 md:mb-4 w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 flex items-center justify-center bg-red-50 rounded-2xl group-hover:bg-red-700 transition-colors duration-300">
+    <div class="flex items-start justify-between gap-2">
       <AppIcon
         :name="icon"
-        class="text-2xl sm:text-3xl md:text-4xl text-red-700 group-hover:text-white group-hover:scale-110 transition-all duration-300"
+        class="text-lg sm:text-xl text-civic-crimson"
+      />
+      <AppIcon
+        name="arrow-up-right-from-square"
+        class="text-[11px] text-stone-400 group-hover:text-civic-crimson transition-colors duration-200 shrink-0"
       />
     </div>
-    
-    <!-- Text -->
-    <h3 class="text-xs sm:text-sm md:text-base font-bold text-slate-900 text-center mb-1 group-hover:text-red-700 transition-colors uppercase tracking-tight">
-      {{ title }}
-    </h3>
-    <p class="text-[9px] sm:text-[10px] md:text-xs text-slate-600 text-center line-clamp-1 group-hover:text-slate-700 transition-colors">
-      {{ description }}
-    </p>
+
+    <div>
+      <h3 class="font-display font-bold text-sm sm:text-base text-civic-ink group-hover:text-civic-crimson transition-colors leading-tight mb-1">
+        {{ title }}
+      </h3>
+      <p class="text-xs text-civic-muted leading-snug">
+        {{ description }}
+      </p>
+    </div>
   </a>
 </template>
 
