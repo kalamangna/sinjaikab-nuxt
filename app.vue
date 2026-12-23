@@ -39,7 +39,7 @@ useHead({
     {
       name: "keywords",
       content:
-        "pemerintah kabupaten sinjai, pemkab sinjai, sinjaikab, bupati sinjai, diskominfo sinjai, portal sinjai, sinjai bersatu, layanan publik sinjai, sulawesi selatan",
+        "pemerintah kabupaten sinjai, pemkab sinjai, sinjaikab, bupati sinjai, diskominfo sinjai, portal sinjai, layanan publik sinjai, sulawesi selatan",
     },
     { name: "author", content: "Diskominfo-SP Kabupaten Sinjai" },
     { name: "robots", content: robotsMeta },

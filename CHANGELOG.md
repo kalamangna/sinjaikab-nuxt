@@ -8,17 +8,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Ditambahkan
+- **Ikon SVG `list-ul` dan `home` (`components/AppIcon.vue`)**: Menambahkan path vektor FontAwesome 7.2.0 agar `error.vue` tidak lagi memuat bundel CSS FontAwesome.
 - **Token Desain Sinjai Civic Crimson (`tailwind.config.ts`)**: Menambahkan konfigurasi font (`Hanken Grotesk`, `Public Sans`, `JetBrains Mono`) serta palet warna semantik `civic.*` (`paper #FFF8F2`, `surface #F4EDE6`, `ink #1E1B17`, `ink-soft #28241F`, `muted #57534E`, `line #E8E1DB`, `crimson #991B1B`, `crimson-dark #7F1D1D`, `gold #B45309`, `emerald #15803D`).
 - **Daftar Dokumen Terkait (`pages/informasi/[slug].vue`)**: Menarik hingga 3 dokumen sejenis berdasarkan `kategori` dari endpoint `/api/v1/informasi-pemkab` (di luar dokumen aktif, fail-safe jika gagal atau kosong, dan dilindungi request guard).
 - **Header Content-Security-Policy (`vercel.json`)**: Menambahkan kebijakan CSP yang membatasi sumber skrip, gaya, font, koneksi API, dan iframe sesuai layanan yang dipakai portal.
 
 ### Diubah
+- **Meta Keywords Beranda (`app.vue`)**: Menghapus frase usang `sinjai bersatu` agar selaras dengan judul hero `Kabupaten Sinjai`.
 - **Tata Letak Beranda Bento (`pages/index.vue`, `components/sections/Hero.vue`, `components/sections/Services.vue`, `components/ui/ServiceCard.vue`, `components/sections/EmergencyContacts.vue`, `components/sections/PriorityPrograms.vue`, `components/sections/FeaturedBanners.vue`, `components/sections/VisionMission.vue`, `components/ui/Navbar.vue`, `components/ui/Footer.vue`)**: Menerapkan tata letak Bento `8/4` di atas layar pertama dengan judul hero `Kabupaten Sinjai #samasamaki`, poster resmi utuh (`md:h-[360px] lg:h-[296px]`), grid hairline layanan digital tanpa kartu bersarang maupun nomor urut, kontak darurat ringkas 2 kolom di `sm:/xl:` dengan seluruh 5 instansi dan 8 nomor `tel:`, banner Investasi dan SP4N LAPOR kontras, serta bidang Visi dan Misi merah gelap 2 kolom di atas footer.
 - **Tampilan Halaman Publik, Admin, dan Error (`pages/informasi/index.vue`, `pages/informasi/[slug].vue`, `components/CustomSelect.vue`, `components/Breadcrumbs.vue`, `components/A11yStatsDashboard.vue`, `error.vue`, `layouts/default.vue`, `app.vue`)**: Menyelaraskan seluruh komponen ke token `civic.*`, mengubah warna widget `a11y-sinjaikab` ke `#991B1B`, menyusun urutan kartu detail dokumen mobile (`Deskripsi -> Metadata -> Pratinjau -> Dokumen Terkait -> Kembali ke Daftar`), mengganti gambar logo error/admin ke `sinjai.webp`, dan menambahkan gaya `@media print`.
 - **Optimasi CSS FontAwesome per Rute (`nuxt.config.ts`, `pages/informasi/index.vue`, `pages/informasi/[slug].vue`, `components/A11yStatsDashboard.vue`, `error.vue`)**: Memindahkan impor `assets/css/fontawesome.css` dari konfigurasi global ke empat berkas yang benar-benar memakai ikon `<i>`, memangkas sekitar 56,6 KB CSS inline dan 112 KB font `fa-solid-900.woff2` dari halaman beranda.
 - **Perapian Microcopy & Konsistensi Istilah (`pages/index.vue`, `pages/informasi/index.vue`, `pages/informasi/[slug].vue`, `components/sections/*`, `components/ui/ServiceCard.vue`, `components/CustomSelect.vue`, `components/Breadcrumbs.vue`, `components/A11yStatsDashboard.vue`, `error.vue`)**: Memperjelas deskripsi layanan digital (`PPID` menjadi `Situs Resmi PPID`), membedakan judul 404 dokumen vs halaman, menyelaraskan istilah `Berkas`, `instansi`, `Salin Tautan`, `PSC Dinas Kesehatan`, `Pemerintah Kabupaten Sinjai`, dan `Lokasi halaman`, menambahkan tombol `Reset Filter` saat pencarian kosong, serta memisahkan pesan error `401`/`403`, `503`, dan gangguan jaringan pada login admin.
 
 ### Diperbaiki
+- **Kebocoran Inline CSS FontAwesome di Beranda (`error.vue`, `components/AppIcon.vue`)**: Menghapus impor `assets/css/fontawesome.css` dari `error.vue` dan mengganti ikon tombol ke `<AppIcon>` agar Nuxt berhenti menyuntikkan 52,4 KB CSS FontAwesome dan referensi `fa-solid-900.woff2` ke HTML `/`.
 - **Keamanan Autentikasi Statistik Admin (`nuxt.config.ts`, `server/api/a11y/stats.get.ts`)**: Menghapus fallback rahasia hardcoded `a11yAdminSecret`, mengembalikan HTTP `503` jika `A11Y_ADMIN_SECRET` belum dikonfigurasi, menghapus autentikasi via query `?key=` (hanya menerima header `x-a11y-key`), dan membandingkan digest SHA-256 dengan `crypto.timingSafeEqual`.
 - **Validasi Path Proxy PPID (`server/api/ppid/[...slug].ts`)**: Membatasi path proxy hanya ke pola `informasi-pemkab` dan menolak karakter `..`, `\`, serta `%` dengan HTTP `400`.
 - **Sanitasi Deskripsi HTML & Dynamic OG Route (`pages/informasi/[slug].vue`, `nuxt.config.ts`)**: Menerapkan allowlist `sanitizeDescriptionHtml()` sebelum render `v-html`, dan mengubah `routeRules` `"/informasi/**"` menjadi `"/informasi/*"` agar query string `/informasi` tetap dinamis untuk Open Graph.
@@ -30,6 +33,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Diubah
 - **Standarisasi Dokumentasi (`README.md`)**: Menyelaraskan struktur `README.md` menjadi empat bagian baku yaitu `Fitur Utama`, `Prasyarat Sistem`, `Langkah Instalasi`, dan `Perintah Operasional Utama`.
+
+### Dihapus
+- **Aset Duplikat `public/poster.png`**: Menghapus berkas PNG 1,5 MB yang sudah tidak direferensikan kode karena portal memakai `poster.webp` dan `poster-mobile.webp`.
 
 ### Added
 - Penambahan migrasi tabel `public.ppid_documents` ([`supabase/migrations/20261124000000_create_ppid_documents_table.sql`](./supabase/migrations/20261124000000_create_ppid_documents_table.sql)) beserta helper `getPpidDocumentMetaFromSupabase` dan `getPpidDocumentsForSitemapFromSupabase` di [`server/utils/supabase.ts`](./server/utils/supabase.ts) untuk cache metadata dokumen PPID dan sitemap.

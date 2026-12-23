@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import '~/assets/css/fontawesome.css'
 import type { NuxtError } from '#app'
 
 const props = defineProps({
@@ -84,7 +83,7 @@ const homeButtonClass = computed(() =>
           @click="handleBack"
           class="inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg text-white bg-civic-crimson hover:bg-civic-crimson-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson focus-visible:ring-offset-2 transition-colors cursor-pointer"
         >
-          <i class="fas fa-list-ul mr-2 text-xs" aria-hidden="true"></i>
+          <AppIcon name="list-ul" class="mr-2 text-xs" />
           Kembali ke Daftar Dokumen
         </button>
 
@@ -93,7 +92,7 @@ const homeButtonClass = computed(() =>
           @click="handleHome"
           :class="homeButtonClass"
         >
-          <i class="fas fa-home mr-2 text-xs" aria-hidden="true"></i>
+          <AppIcon name="home" class="mr-2 text-xs" />
           Kembali ke Beranda
         </button>
       </div>
