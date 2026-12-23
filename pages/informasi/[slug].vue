@@ -17,7 +17,7 @@
           <h1 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl lg:text-[42px] text-white print:text-civic-ink tracking-[-0.02em] leading-[1.15] max-w-4xl break-words">
             {{ dokumen.judul }}
           </h1>
-          <div class="print:hidden mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-red-100">
+          <div class="print:hidden mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-red-100">
             <span>{{ dokumen.organization ? dokumen.organization.name : 'Pemerintah Kabupaten Sinjai' }}</span>
             <span aria-hidden="true">·</span>
             <span class="tabular-nums">{{ formatDate(dokumen.published_at || dokumen.created_at) }}</span>
@@ -87,7 +87,7 @@
                   <i class="fas fa-eye text-civic-crimson text-base" aria-hidden="true"></i>
                   <span>Pratinjau Dokumen</span>
                 </h2>
-                <span class="font-mono text-xs bg-white text-civic-muted border border-civic-line font-medium px-2.5 py-1 rounded-md tabular-nums">
+                <span class="text-xs bg-white text-civic-muted border border-civic-line font-medium px-2.5 py-1 rounded-md tabular-nums">
                   {{ dokumen.views_count || 0 }} kali dilihat
                 </span>
               </div>
@@ -188,13 +188,13 @@
               <div class="px-5">
                 <ul class="divide-y divide-civic-line">
                   <li class="py-4 flex flex-col gap-1">
-                    <span class="font-mono text-[11px] font-medium text-civic-muted uppercase tracking-wider">Sumber</span>
+                    <span class="text-[11px] font-medium text-civic-muted uppercase tracking-wider">Sumber</span>
                     <span class="text-sm font-semibold text-civic-ink">
                       {{ dokumen.organization ? dokumen.organization.name : 'Pemerintah Kabupaten Sinjai' }}
                     </span>
                   </li>
                   <li class="py-4 flex flex-col gap-2">
-                    <span class="font-mono text-[11px] font-medium text-civic-muted uppercase tracking-wider">Kategori &amp; Jenis</span>
+                    <span class="text-[11px] font-medium text-civic-muted uppercase tracking-wider">Kategori &amp; Jenis</span>
                     <div class="flex flex-wrap items-center gap-1.5">
                       <span v-if="dokumen.kategori" class="px-2 py-0.5 bg-civic-surface text-civic-ink font-medium rounded text-xs border border-civic-line">
                         {{ dokumen.kategori }}
@@ -205,7 +205,7 @@
                     </div>
                   </li>
                   <li class="py-4 flex flex-col gap-1">
-                    <span class="font-mono text-[11px] font-medium text-civic-muted uppercase tracking-wider">Sifat Akses</span>
+                    <span class="text-[11px] font-medium text-civic-muted uppercase tracking-wider">Sifat Akses</span>
                     <span v-if="dokumen.visibility === 'public'" class="inline-flex items-center gap-1.5 text-sm font-semibold text-civic-emerald">
                       <span aria-hidden="true" class="w-2 h-2 rounded-full bg-civic-emerald"></span>
                       Publik
@@ -216,8 +216,8 @@
                     </span>
                   </li>
                   <li class="py-4 flex flex-col gap-1">
-                    <span class="font-mono text-[11px] font-medium text-civic-muted uppercase tracking-wider">Tanggal Publikasi</span>
-                    <span class="font-mono text-sm font-medium text-civic-ink tabular-nums">
+                    <span class="text-[11px] font-medium text-civic-muted uppercase tracking-wider">Tanggal Publikasi</span>
+                    <span class="text-sm font-medium text-civic-ink tabular-nums">
                       {{ formatDate(dokumen.published_at || dokumen.created_at) }}
                     </span>
                   </li>

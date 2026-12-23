@@ -5,7 +5,7 @@
         <h2 class="font-display font-extrabold text-xl sm:text-2xl lg:text-[26px] text-civic-ink tracking-[-0.02em]">
           Program Prioritas
         </h2>
-        <span class="font-mono text-xs text-civic-muted uppercase tracking-wider tabular-nums">
+        <span class="text-xs text-civic-muted uppercase tracking-wider tabular-nums">
           5 Pilar · 2025–2030
         </span>
       </div>
@@ -20,7 +20,7 @@
           ]"
         >
           <div class="flex items-start justify-between gap-2">
-            <span aria-hidden="true" class="font-mono text-xs font-medium text-civic-muted tabular-nums">
+            <span aria-hidden="true" class="text-xs font-medium text-civic-muted tabular-nums">
               {{ String(index + 1).padStart(2, "0") }}
             </span>
             <AppIcon :name="program.icon" class="text-xl text-civic-crimson" />

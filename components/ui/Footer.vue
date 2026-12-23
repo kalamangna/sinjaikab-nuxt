@@ -4,8 +4,12 @@
       <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-12 md:mb-14">
         <!-- Brand & Alamat -->
         <div class="lg:col-span-5">
-          <div class="flex items-center gap-3 mb-5">
-            <div class="bg-white p-1.5 rounded-lg shrink-0">
+          <NuxtLink
+            to="/"
+            @click.prevent="handleNavClick('/')"
+            class="inline-flex items-center gap-3 mb-5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-civic-ink"
+          >
+            <div class="bg-civic-paper p-1 rounded-lg border border-civic-line/20 shrink-0">
               <picture>
                 <source srcset="/sinjai.webp" type="image/webp" />
                 <img
@@ -13,21 +17,21 @@
                   alt="Lambang Daerah Kabupaten Sinjai"
                   width="36"
                   height="36"
-                  class="h-9 w-auto object-contain"
+                  class="h-8 md:h-9 w-auto object-contain"
                   loading="lazy"
                   decoding="async"
                 />
               </picture>
             </div>
             <div class="flex flex-col leading-none">
-              <span class="font-display font-extrabold text-base md:text-lg tracking-tight text-white">
-                Pemerintah Kabupaten Sinjai
+              <span class="font-display font-extrabold text-sm md:text-base tracking-tight text-white">
+                Pemkab Sinjai
               </span>
-              <span class="text-[10px] font-semibold text-amber-400 uppercase tracking-[0.16em] mt-1">
+              <span class="text-[11px] font-semibold text-amber-400 uppercase tracking-[0.14em] mt-1">
                 Portal Resmi
               </span>
             </div>
-          </div>
+          </NuxtLink>
 
           <ul class="space-y-3 text-sm text-stone-300 max-w-md mb-6">
             <li class="flex items-start gap-2.5 leading-relaxed">
@@ -126,11 +130,11 @@
       <div
         class="pt-6 border-t border-stone-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-stone-400"
       >
-        <p>
-          &copy; {{ currentYear }} Pemerintah Kabupaten Sinjai · Diskominfo-SP Sinjai
+        <p class="tabular-nums">
+          &copy; {{ currentYear }} Pemerintah Kabupaten Sinjai
         </p>
-        <p class="font-mono text-stone-400">
-          sinjaikab.go.id
+        <p class="text-stone-400">
+          Dikelola oleh Diskominfo-SP
         </p>
       </div>
     </div>
@@ -141,7 +145,10 @@
 const { handleNavClick } = useScrollTo();
 const route = useRoute();
 
-const currentYear = new Date().getFullYear();
+const currentYear = new Intl.DateTimeFormat("en-US", {
+  year: "numeric",
+  timeZone: "Asia/Makassar",
+}).format(new Date());
 
 const socials = [
   { label: "Facebook", icon: "facebook-f", href: "https://www.facebook.com/FP.KabupatenSinjai" },

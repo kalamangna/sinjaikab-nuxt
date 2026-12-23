@@ -25,6 +25,8 @@ export default defineNuxtConfig({
     },
   },
 
+  css: ["~/assets/css/fonts.css"],
+
   modules: ["@nuxtjs/tailwindcss", "@vercel/analytics"],
 
   routeRules: {

@@ -21,7 +21,7 @@
           </div>
           <div
             v-if="!isLoading && totalItems > 0"
-            class="print:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-red-950/60 border border-red-400/30 font-mono text-xs text-red-50 self-start md:self-auto shrink-0"
+            class="print:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-red-950/60 border border-red-400/30 text-xs text-red-50 self-start md:self-auto shrink-0"
           >
             <span aria-hidden="true" class="w-2 h-2 rounded-full bg-emerald-400"></span>
             <span class="tabular-nums">{{ totalItems }} DOKUMEN</span>
@@ -131,12 +131,12 @@
             <div id="daftar-dokumen" class="scroll-mt-24 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4 relative z-10">
                 <div class="flex items-center gap-3">
                     <h2 class="font-display text-xl sm:text-2xl font-extrabold text-civic-ink tracking-[-0.02em]">Daftar Dokumen</h2>
-                    <span v-if="!isLoading && totalItems > 0" class="inline-flex items-center px-2.5 py-0.5 rounded-md font-mono text-xs font-medium bg-white text-civic-ink border border-civic-line tabular-nums">
+                    <span v-if="!isLoading && totalItems > 0" class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-white text-civic-ink border border-civic-line tabular-nums">
                         {{ totalItems }} Dokumen
                     </span>
                     <span v-else-if="isLoading && totalItems === 0" class="inline-block h-6 w-24 bg-stone-200 rounded-md animate-pulse motion-reduce:animate-none"></span>
                 </div>
-                <div v-if="!isLoading && totalItems > 0" class="font-mono text-xs text-civic-muted tabular-nums">
+                <div v-if="!isLoading && totalItems > 0" class="text-xs text-civic-muted tabular-nums">
                     Menampilkan <span class="font-semibold text-civic-ink">{{ (currentPage - 1) * Number(filters.per_page) + 1 }}–{{ Math.min(currentPage * Number(filters.per_page), totalItems) }}</span> dari <span class="font-semibold text-civic-ink">{{ totalItems }}</span> dokumen
                 </div>
                 <div v-else-if="isLoading && totalItems === 0" class="h-4 w-44 bg-stone-200 rounded animate-pulse motion-reduce:animate-none"></div>
@@ -156,17 +156,17 @@
                             <table aria-label="Daftar dokumen informasi publik" class="w-full bg-transparent table-fixed min-w-[860px] lg:min-w-full">
                                 <thead>
                                     <tr class="bg-civic-surface border-b border-civic-line text-left">
-                                        <th scope="col" class="py-3.5 px-4 font-mono font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-14 text-center">No</th>
-                                        <th scope="col" class="py-3.5 px-5 font-mono font-semibold text-civic-muted text-[11px] tracking-wider uppercase min-w-[280px] lg:min-w-[340px]">Judul Dokumen</th>
-                                        <th scope="col" class="py-3.5 px-4 font-mono font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-48 lg:w-56">Kategori &amp; Jenis</th>
-                                        <th scope="col" class="py-3.5 px-4 font-mono font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-44 lg:w-52">Sumber</th>
-                                        <th scope="col" class="py-3.5 px-4 font-mono font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-32 lg:w-36 text-center">Tanggal</th>
-                                        <th scope="col" class="py-3.5 px-4 font-mono font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-16 text-center">Aksi</th>
+                                        <th scope="col" class="py-3.5 px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-14 text-center">No</th>
+                                        <th scope="col" class="py-3.5 px-5 font-semibold text-civic-muted text-[11px] tracking-wider uppercase min-w-[280px] lg:min-w-[340px]">Judul Dokumen</th>
+                                        <th scope="col" class="py-3.5 px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-48 lg:w-56">Kategori &amp; Jenis</th>
+                                        <th scope="col" class="py-3.5 px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-44 lg:w-52">Sumber</th>
+                                        <th scope="col" class="py-3.5 px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-32 lg:w-36 text-center">Tanggal</th>
+                                        <th scope="col" class="py-3.5 px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-16 text-center">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-civic-line">
                                     <tr v-for="(dokumen, index) in items" :key="dokumen.id" class="transition-colors hover:bg-civic-paper">
-                                        <td class="py-4 px-4 text-center align-middle font-mono text-xs text-civic-muted tabular-nums">
+                                        <td class="py-4 px-4 text-center align-middle text-xs text-civic-muted tabular-nums">
                                             {{ String((currentPage - 1) * Number(filters.per_page) + index + 1).padStart(2, '0') }}
                                         </td>
                                         <td class="py-4 px-5 whitespace-normal align-middle">
@@ -191,7 +191,7 @@
                                             <span v-else class="text-xs text-civic-muted italic">Pemerintah Kabupaten Sinjai</span>
                                         </td>
                                         <td class="py-4 px-4 text-center align-middle">
-                                            <span class="font-mono text-xs text-civic-muted tabular-nums whitespace-nowrap">
+                                            <span class="text-xs text-civic-muted tabular-nums whitespace-nowrap">
                                                 {{ formatDate(dokumen.published_at || dokumen.created_at) }}
                                             </span>
                                         </td>
@@ -227,7 +227,7 @@
                                 </div>
 
                                 <div class="flex items-center justify-between gap-2 pt-3 border-t border-civic-line">
-                                    <span class="font-mono text-[11px] text-civic-muted tabular-nums">
+                                    <span class="text-[11px] text-civic-muted tabular-nums">
                                         {{ formatDate(dokumen.published_at || dokumen.created_at) }}
                                     </span>
                                     <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="inline-flex items-center justify-center min-h-11 px-4 bg-civic-crimson hover:bg-civic-crimson-dark text-white rounded-lg text-xs font-semibold transition-colors gap-1.5 shrink-0" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">
@@ -247,12 +247,12 @@
                             <table aria-label="Daftar dokumen informasi publik" class="w-full bg-transparent table-fixed min-w-[860px] lg:min-w-full">
                                 <thead>
                                     <tr class="bg-civic-surface border-b border-civic-line text-left">
-                                        <th class="py-3.5 px-4 font-mono font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-14 text-center">No</th>
-                                        <th class="py-3.5 px-5 font-mono font-semibold text-civic-muted text-[11px] tracking-wider uppercase min-w-[280px] lg:min-w-[340px]">Judul Dokumen</th>
-                                        <th class="py-3.5 px-4 font-mono font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-48 lg:w-56">Kategori &amp; Jenis</th>
-                                        <th class="py-3.5 px-4 font-mono font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-44 lg:w-52">Sumber</th>
-                                        <th class="py-3.5 px-4 font-mono font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-32 lg:w-36 text-center">Tanggal</th>
-                                        <th class="py-3.5 px-4 font-mono font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-16 text-center">Aksi</th>
+                                        <th class="py-3.5 px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-14 text-center">No</th>
+                                        <th class="py-3.5 px-5 font-semibold text-civic-muted text-[11px] tracking-wider uppercase min-w-[280px] lg:min-w-[340px]">Judul Dokumen</th>
+                                        <th class="py-3.5 px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-48 lg:w-56">Kategori &amp; Jenis</th>
+                                        <th class="py-3.5 px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-44 lg:w-52">Sumber</th>
+                                        <th class="py-3.5 px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-32 lg:w-36 text-center">Tanggal</th>
+                                        <th class="py-3.5 px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-16 text-center">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-civic-line">
@@ -327,7 +327,7 @@
                                 <span 
                                     v-if="page === '...'" 
                                     aria-hidden="true"
-                                    class="w-7 h-11 md:h-10 flex items-center justify-center text-xs font-mono font-semibold text-civic-muted select-none"
+                                    class="w-7 h-11 md:h-10 flex items-center justify-center text-xs font-semibold text-civic-muted select-none"
                                 >
                                     ...
                                 </span>
@@ -336,7 +336,7 @@
                                     type="button"
                                     @click="changePage(page)" 
                                     :class="[
-                                        'w-11 h-11 md:w-10 md:h-10 flex items-center justify-center font-mono text-xs sm:text-sm font-semibold rounded-lg border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson', 
+                                        'w-11 h-11 md:w-10 md:h-10 flex items-center justify-center text-xs sm:text-sm font-semibold tabular-nums rounded-lg border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson', 
                                         page === currentPage 
                                             ? 'bg-civic-crimson border-civic-crimson text-white' 
                                             : 'bg-white border-stone-300 text-civic-ink hover:bg-civic-surface'

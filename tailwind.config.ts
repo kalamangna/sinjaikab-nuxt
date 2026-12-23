@@ -6,7 +6,6 @@ export default <Partial<Config>>{
       fontFamily: {
         display: ['"Hanken Grotesk"', "ui-sans-serif", "system-ui", "sans-serif"],
         sans: ['"Public Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
-        mono: ['"JetBrains Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
         civic: {

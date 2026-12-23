@@ -83,11 +83,19 @@ useHead({
     { rel: "preconnect", href: "https://cdn.jsdelivr.net" },
     { rel: "dns-prefetch", href: "https://cdn.jsdelivr.net" },
     { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
-    { rel: "preconnect", href: "https://fonts.googleapis.com" },
-    { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
     {
-      rel: "stylesheet",
-      href: "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap",
+      rel: "preload",
+      as: "font",
+      type: "font/woff2",
+      href: `${config.app.baseURL}fonts/public-sans-latin.woff2`,
+      crossorigin: "",
+    },
+    {
+      rel: "preload",
+      as: "font",
+      type: "font/woff2",
+      href: `${config.app.baseURL}fonts/hanken-grotesk-latin.woff2`,
+      crossorigin: "",
     },
   ],
   script: computed(() =>

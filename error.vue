@@ -52,7 +52,7 @@ const homeButtonClass = computed(() =>
 
       <!-- Kode Error -->
       <div>
-        <p class="font-mono text-6xl sm:text-7xl font-bold text-civic-crimson tracking-tight leading-none tabular-nums">
+        <p class="font-display text-6xl sm:text-7xl font-extrabold text-civic-crimson tracking-tight leading-none tabular-nums">
           {{ error?.statusCode || '?' }}
         </p>
       </div>

@@ -25,7 +25,7 @@
             >
               <span
                 aria-hidden="true"
-                class="font-mono text-xs font-semibold text-amber-300 shrink-0 w-6 tabular-nums"
+                class="text-xs font-semibold text-amber-300 shrink-0 w-6 tabular-nums"
               >
                 {{ String(index + 1).padStart(2, "0") }}
               </span>

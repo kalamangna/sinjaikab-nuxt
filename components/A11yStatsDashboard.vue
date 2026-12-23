@@ -168,7 +168,7 @@ const sortedFeatureList = computed(() => {
           </picture>
           <div class="flex items-center gap-2 min-w-0">
             <h1 class="font-display font-bold text-sm sm:text-base text-civic-ink truncate">Statistik Aksesibilitas</h1>
-            <span class="hidden sm:inline-block font-mono text-[11px] font-medium text-civic-muted bg-civic-surface border border-civic-line px-2 py-0.5 rounded-md shrink-0">
+            <span class="hidden sm:inline-block text-[11px] font-medium text-civic-muted bg-civic-surface border border-civic-line px-2 py-0.5 rounded-md shrink-0">
               a11y-sinjaikab
             </span>
           </div>
@@ -251,7 +251,7 @@ const sortedFeatureList = computed(() => {
         <!-- 4 Metrik Ringkas -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-civic-line border border-civic-line rounded-lg overflow-hidden">
           <div class="bg-white p-4 sm:p-5">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-civic-muted block">Website Terpasang</span>
+            <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Website Terpasang</span>
             <div class="mt-2 flex items-baseline gap-1.5">
               <span class="font-display text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums">{{ stats?.totalDomains || 0 }}</span>
               <span class="text-xs text-civic-muted">domain</span>
@@ -259,7 +259,7 @@ const sortedFeatureList = computed(() => {
           </div>
 
           <div class="bg-white p-4 sm:p-5">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-civic-muted block">Total Tayangan</span>
+            <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Total Tayangan</span>
             <div class="mt-2 flex items-baseline gap-1.5">
               <span class="font-display text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums">{{ stats?.totalImpressions || 0 }}</span>
               <span class="text-xs text-civic-muted">kali</span>
@@ -267,7 +267,7 @@ const sortedFeatureList = computed(() => {
           </div>
 
           <div class="bg-white p-4 sm:p-5">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-civic-muted block">Buka Panel</span>
+            <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Buka Panel</span>
             <div class="mt-2 flex items-baseline gap-1.5">
               <span class="font-display text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums">{{ stats?.totalModalOpens || 0 }}</span>
               <span class="text-xs text-civic-muted">interaksi</span>
@@ -275,7 +275,7 @@ const sortedFeatureList = computed(() => {
           </div>
 
           <div class="bg-white p-4 sm:p-5">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-civic-muted block">Fitur Digunakan</span>
+            <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Fitur Digunakan</span>
             <div class="mt-2 flex items-baseline gap-1.5">
               <span class="font-display text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums">{{ totalFeatureUsage }}</span>
               <span class="text-xs text-civic-muted">aktivasi</span>
@@ -299,7 +299,7 @@ const sortedFeatureList = computed(() => {
                 <div v-for="item in sortedFeatureList" :key="item.key" class="space-y-1">
                   <div class="flex items-center justify-between text-xs">
                     <span class="font-medium text-civic-ink">{{ item.label }}</span>
-                    <span class="font-mono text-civic-muted text-[11px] tabular-nums">{{ item.count }}x ({{ item.percentage }}%)</span>
+                    <span class="text-civic-muted text-[11px] tabular-nums">{{ item.count }}x ({{ item.percentage }}%)</span>
                   </div>
                   <div aria-hidden="true" class="w-full bg-civic-surface rounded-full h-1.5 overflow-hidden">
                     <div
@@ -318,12 +318,12 @@ const sortedFeatureList = computed(() => {
                 <h2 class="font-display text-sm font-bold text-civic-ink">Website Terpasang</h2>
                 <p class="text-xs text-civic-muted mt-0.5">Daftar domain yang aktif memuat widget</p>
               </div>
-              <span class="font-mono text-[11px] text-civic-muted shrink-0">Diperbarui {{ lastUpdated }}</span>
+              <span class="text-[11px] text-civic-muted tabular-nums shrink-0">Diperbarui {{ lastUpdated }}</span>
             </div>
 
             <div class="overflow-x-auto flex-1">
               <table aria-label="Daftar website terpasang" class="w-full text-left text-xs text-civic-ink">
-                <thead class="font-mono text-[11px] uppercase bg-civic-paper text-civic-muted font-semibold border-b border-civic-line">
+                <thead class="text-[11px] uppercase bg-civic-paper text-civic-muted font-semibold border-b border-civic-line">
                   <tr>
                     <th scope="col" class="px-5 py-3">Domain</th>
                     <th scope="col" class="px-4 py-3">Status</th>
@@ -359,10 +359,10 @@ const sortedFeatureList = computed(() => {
                         Aktif
                       </span>
                     </td>
-                    <td class="px-4 py-3 font-mono text-[11px] text-civic-muted whitespace-nowrap">
+                    <td class="px-4 py-3 text-[11px] text-civic-muted tabular-nums whitespace-nowrap">
                       {{ formatDate(dom.last_active_at) }}
                     </td>
-                    <td class="px-5 py-3 text-right font-mono font-semibold text-civic-ink tabular-nums">
+                    <td class="px-5 py-3 text-right font-semibold text-civic-ink tabular-nums">
                       {{ dom.total_impressions || 1 }}
                     </td>
                   </tr>
@@ -379,12 +379,12 @@ const sortedFeatureList = computed(() => {
               <h2 class="font-display text-sm font-bold text-civic-ink">Riwayat Interaksi Terkini</h2>
               <p class="text-xs text-civic-muted mt-0.5">Aktivitas terbaru pengunjung</p>
             </div>
-            <span class="font-mono text-[11px] text-civic-muted shrink-0">30 terakhir</span>
+            <span class="text-[11px] text-civic-muted tabular-nums shrink-0">30 terakhir</span>
           </div>
 
           <div class="overflow-x-auto">
             <table aria-label="Riwayat interaksi terkini" class="w-full text-left text-xs text-civic-ink">
-              <thead class="font-mono text-[11px] uppercase bg-civic-paper text-civic-muted font-semibold border-b border-civic-line">
+              <thead class="text-[11px] uppercase bg-civic-paper text-civic-muted font-semibold border-b border-civic-line">
                 <tr>
                   <th scope="col" class="px-5 py-3 w-28">Waktu</th>
                   <th scope="col" class="px-4 py-3 w-44">Domain</th>
@@ -403,7 +403,7 @@ const sortedFeatureList = computed(() => {
                   :key="idx"
                   class="hover:bg-civic-paper transition-colors"
                 >
-                  <td class="px-5 py-2.5 text-civic-muted font-mono text-[11px] whitespace-nowrap">
+                  <td class="px-5 py-2.5 text-civic-muted text-[11px] tabular-nums whitespace-nowrap">
                     {{ formatRelativeTime(evt.created_at) }}
                   </td>
                   <td class="px-4 py-2.5 font-medium text-civic-ink whitespace-nowrap">
@@ -419,7 +419,7 @@ const sortedFeatureList = computed(() => {
                       {{ getEventDescription(evt).label }}
                     </span>
                   </td>
-                  <td class="px-5 py-2.5 text-right font-mono text-civic-muted text-[11px] truncate max-w-xs" :title="evt.path">
+                  <td class="px-5 py-2.5 text-right text-civic-muted text-[11px] truncate max-w-xs" :title="evt.path">
                     {{ evt.path || '/' }}
                   </td>
                 </tr>

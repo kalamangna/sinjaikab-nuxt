@@ -35,7 +35,7 @@
             Pemkab Sinjai
           </span>
           <span
-            class="text-[10px] font-semibold text-civic-crimson uppercase tracking-[0.16em] mt-1"
+            class="text-[11px] font-semibold text-civic-crimson uppercase tracking-[0.14em] mt-1"
           >
             Portal Resmi
           </span>

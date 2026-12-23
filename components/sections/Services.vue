@@ -7,7 +7,7 @@
       <h2 class="font-display font-extrabold text-xl sm:text-2xl text-civic-ink tracking-[-0.02em]">
         Layanan Digital
       </h2>
-      <span class="font-mono text-[11px] font-medium text-civic-muted bg-civic-paper border border-civic-line px-2.5 py-1 rounded-md uppercase tracking-wider tabular-nums shrink-0">
+      <span class="text-[11px] font-medium text-civic-muted bg-civic-paper border border-civic-line px-2.5 py-1 rounded-md uppercase tracking-wider tabular-nums shrink-0">
         {{ String(services.length).padStart(2, "0") }} Kanal Resmi
       </span>
     </div>

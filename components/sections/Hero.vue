@@ -44,8 +44,8 @@
   <figure
     class="lg:col-span-4 bg-white border border-civic-line rounded-lg overflow-hidden flex flex-col justify-between"
   >
-    <div class="bg-civic-surface flex items-center justify-center flex-1 md:p-3">
-      <picture class="block w-full md:flex md:justify-center">
+    <div class="bg-civic-surface flex items-center justify-center flex-1 md:p-3 lg:p-0">
+      <picture class="block w-full md:flex md:justify-center lg:block">
         <source
           type="image/webp"
           srcset="/poster-mobile.webp 756w, /poster.webp 1200w"
@@ -58,7 +58,7 @@
           alt="Poster Visi dan Program Prioritas Pemerintah Kabupaten Sinjai"
           width="756"
           height="755"
-          class="w-full h-auto md:h-[360px] lg:h-[296px] md:w-auto md:max-w-full md:rounded object-contain block"
+          class="w-full h-auto md:h-[360px] md:w-auto lg:h-auto lg:w-full md:max-w-full md:rounded lg:rounded-none object-contain block"
           loading="eager"
           fetchpriority="high"
           decoding="async"
@@ -70,7 +70,7 @@
       <span class="font-display font-bold text-sm text-civic-ink leading-snug">
         Bupati &amp; Wakil Bupati Kabupaten Sinjai
       </span>
-      <span class="font-mono text-xs font-semibold text-civic-crimson shrink-0 tabular-nums">
+      <span class="text-xs font-semibold text-civic-crimson shrink-0 tabular-nums">
         2025–2030
       </span>
     </figcaption>

@@ -7,7 +7,7 @@
       <h2 class="font-display font-extrabold text-xl sm:text-2xl text-civic-ink tracking-[-0.02em]">
         Kontak Darurat
       </h2>
-      <span class="font-mono text-[10px] font-semibold text-civic-crimson uppercase tracking-wider inline-flex items-center gap-1.5 shrink-0">
+      <span class="text-[11px] font-semibold text-civic-crimson uppercase tracking-wider inline-flex items-center gap-1.5 shrink-0">
         <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-civic-crimson"></span>
         Siaga 24 Jam
       </span>
@@ -33,7 +33,7 @@
           </span>
           <a
             :href="`tel:${item.phones[0].call}`"
-            class="min-h-11 [@media(pointer:fine)]:min-h-9 px-2.5 -mr-2.5 inline-flex items-center gap-1.5 rounded-lg font-mono text-sm font-bold text-civic-crimson hover:bg-civic-crimson hover:text-white active:bg-civic-crimson-dark tabular-nums whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson"
+            class="min-h-11 [@media(pointer:fine)]:min-h-9 px-2.5 -mr-2.5 inline-flex items-center gap-1.5 rounded-lg text-sm font-bold text-civic-crimson hover:bg-civic-crimson hover:text-white active:bg-civic-crimson-dark tabular-nums whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson"
             :aria-label="`Panggil ${item.name} di nomor ${item.phones[0].display}`"
           >
             <span>{{ item.phones[0].display }}</span>
@@ -57,10 +57,10 @@
               ]"
               :aria-label="`Panggil ${item.name}${phone.label ? ' ' + phone.label : ''} di nomor ${phone.display}`"
             >
-              <span class="text-[10px] font-medium text-civic-muted group-hover/btn:text-red-100 leading-tight">
+              <span class="text-[11px] font-medium text-civic-muted group-hover/btn:text-red-100 leading-tight">
                 {{ phone.label }}
               </span>
-              <span class="font-mono text-xs font-bold text-civic-crimson group-hover/btn:text-white tabular-nums whitespace-nowrap inline-flex items-center gap-1 leading-tight mt-0.5">
+              <span class="text-xs font-bold text-civic-crimson group-hover/btn:text-white tabular-nums whitespace-nowrap inline-flex items-center gap-1 leading-tight mt-0.5">
                 {{ phone.display }}
                 <AppIcon name="phone" class="text-[9px] opacity-75 shrink-0" />
               </span>
