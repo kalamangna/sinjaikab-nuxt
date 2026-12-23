@@ -145,7 +145,7 @@ export default defineCachedEventHandler(
         }
       }
     } catch (error: any) {
-      // Jika API PPID secara eksplisit mengembalikan 404/422, dokumen memang tidak ditemukan
+      // Jika API PPID mengembalikan 404/422, dokumen memang tidak ditemukan
       const status = error?.response?.status || error?.statusCode
       if (status === 404 || status === 422) {
         return null

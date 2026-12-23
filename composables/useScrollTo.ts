@@ -15,9 +15,11 @@ export const useScrollTo = () => {
 
     const element = document.querySelector(href);
     if (element) {
-      const headerHeight =
-        document.querySelector("header")?.getBoundingClientRect().height ?? 72;
-      const offset = headerHeight + 16;
+      // Ukur baris <nav> utama (bottom sudah mencakup safe-area top) agar drawer mobile tidak ikut terhitung
+      const navBottom = document
+        .querySelector("header > nav")
+        ?.getBoundingClientRect().bottom;
+      const offset = navBottom && navBottom > 0 ? navBottom : 72;
       const elementPosition = element.getBoundingClientRect().top;
       const offsetPosition = Math.max(0, elementPosition + window.scrollY - offset);
 

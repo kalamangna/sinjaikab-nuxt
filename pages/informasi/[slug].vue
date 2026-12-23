@@ -1,7 +1,7 @@
 <template>
   <div class="w-full min-h-screen bg-civic-paper">
     <!-- Header Dokumen -->
-    <section class="bg-civic-crimson-dark text-white print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-24 sm:pt-28 md:pt-32 pb-10 md:pb-12">
+    <section class="bg-civic-emerald-dark text-white print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-24 sm:pt-28 md:pt-32 pb-10 md:pb-12">
       <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
         <Breadcrumbs
           theme="dark"
@@ -14,10 +14,10 @@
 
         <!-- Dokumen Selesai Dimuat -->
         <template v-if="dokumen">
-          <h1 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl lg:text-[42px] text-white print:text-civic-ink tracking-[-0.02em] leading-[1.15] max-w-4xl break-words">
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl lg:text-[42px] text-white print:text-civic-ink tracking-[-0.025em] leading-[1.15] max-w-4xl break-words">
             {{ dokumen.judul }}
           </h1>
-          <div class="print:hidden mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-red-100">
+          <div class="print:hidden mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-emerald-100">
             <span>{{ dokumen.organization ? dokumen.organization.name : 'Pemerintah Kabupaten Sinjai' }}</span>
             <span aria-hidden="true">·</span>
             <span class="tabular-nums">{{ formatDate(dokumen.published_at || dokumen.created_at) }}</span>
@@ -52,10 +52,10 @@
           <div class="w-14 h-14 bg-red-50 text-civic-crimson rounded-lg border border-red-200 flex items-center justify-center mx-auto mb-5 text-2xl">
             <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
           </div>
-          <h2 class="font-display text-2xl font-extrabold text-civic-ink mb-2">Dokumen Tidak Ditemukan</h2>
+          <h2 class="font-display text-2xl font-bold text-civic-ink mb-2">Dokumen Tidak Ditemukan</h2>
           <p class="text-sm text-civic-muted mb-6">Dokumen ini tidak ada di arsip atau alamatnya sudah berubah.</p>
-          <button @click="goBack" type="button" class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-crimson hover:bg-civic-crimson-dark text-white font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson focus-visible:ring-offset-2">
-            <i class="fas fa-arrow-left mr-2 text-xs" aria-hidden="true"></i> Kembali ke Daftar
+          <button @click="goBack" type="button" class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-emerald-dark text-white font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
+            <i class="fas fa-arrow-left mr-2 text-xs" aria-hidden="true"></i> Kembali ke Daftar Dokumen
           </button>
         </div>
 
@@ -67,13 +67,13 @@
             <div v-if="dokumen.deskripsi" class="order-1 lg:order-none bg-white rounded-lg border border-civic-line overflow-hidden">
               <div class="border-b border-civic-line bg-civic-surface px-5 sm:px-6 py-4">
                 <h2 class="font-display text-lg font-bold text-civic-ink flex items-center gap-2">
-                  <i class="fas fa-info-circle text-civic-crimson text-base" aria-hidden="true"></i>
+                  <i class="fas fa-info-circle text-civic-emerald text-base" aria-hidden="true"></i>
                   <span>Deskripsi Dokumen</span>
                 </h2>
               </div>
-              <div class="p-5 sm:p-6">
+              <div class="p-5 sm:p-6 overflow-x-auto">
                 <div
-                  class="max-w-none text-civic-ink leading-relaxed text-sm sm:text-base break-words [&_p]:mb-3 [&_p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-3 [&_li]:mb-1 [&_h2]:font-display [&_h2]:font-bold [&_h2]:text-lg [&_h2]:mt-5 [&_h2]:mb-2 [&_h3]:font-display [&_h3]:font-bold [&_h3]:text-base [&_h3]:mt-4 [&_h3]:mb-2 [&_h4]:font-semibold [&_h4]:mt-3 [&_h4]:mb-1 [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_a]:text-civic-crimson [&_a]:underline [&_a]:break-words [&_blockquote]:border-l-2 [&_blockquote]:border-civic-line [&_blockquote]:pl-4 [&_blockquote]:text-civic-muted [&_table]:w-full [&_table]:border-collapse [&_table]:my-3 [&_th]:border [&_th]:border-civic-line [&_th]:bg-civic-surface [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_td]:border [&_td]:border-civic-line [&_td]:px-3 [&_td]:py-2"
+                  class="max-w-none text-civic-ink leading-relaxed text-sm sm:text-base break-words [&_p]:mb-3 [&_p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-3 [&_li]:mb-1 [&_h2]:font-display [&_h2]:font-bold [&_h2]:text-lg [&_h2]:mt-5 [&_h2]:mb-2 [&_h3]:font-display [&_h3]:font-bold [&_h3]:text-base [&_h3]:mt-4 [&_h3]:mb-2 [&_h4]:font-semibold [&_h4]:mt-3 [&_h4]:mb-1 [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_a]:text-civic-emerald [&_a]:underline [&_a]:break-words [&_blockquote]:border-l-2 [&_blockquote]:border-civic-line [&_blockquote]:pl-4 [&_blockquote]:text-civic-muted [&_table]:w-full [&_table]:border-collapse [&_table]:my-3 [&_th]:border [&_th]:border-civic-line [&_th]:bg-civic-surface [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_td]:border [&_td]:border-civic-line [&_td]:px-3 [&_td]:py-2"
                 >
                   <div v-html="sanitizedDescription"></div>
                 </div>
@@ -84,12 +84,9 @@
             <div class="print:hidden order-3 lg:order-none bg-white rounded-lg border border-civic-line overflow-hidden">
               <div class="border-b border-civic-line bg-civic-surface px-5 sm:px-6 py-4 flex justify-between items-center flex-wrap gap-3">
                 <h2 class="font-display text-lg font-bold text-civic-ink flex items-center gap-2">
-                  <i class="fas fa-eye text-civic-crimson text-base" aria-hidden="true"></i>
+                  <i class="fas fa-eye text-civic-emerald text-base" aria-hidden="true"></i>
                   <span>Pratinjau Dokumen</span>
                 </h2>
-                <span class="text-xs bg-white text-civic-muted border border-civic-line font-medium px-2.5 py-1 rounded-md tabular-nums">
-                  {{ dokumen.views_count || 0 }} kali dilihat
-                </span>
               </div>
               <div class="p-0 h-[65svh] min-h-[340px] max-h-[600px] lg:h-[720px] lg:max-h-none xl:h-[780px] w-full bg-civic-surface">
                 <template v-if="dokumen.file_path">
@@ -98,9 +95,9 @@
                       <i class="fas fa-external-link-alt text-xl" aria-hidden="true"></i>
                     </div>
                     <h3 class="font-display text-lg font-bold text-civic-ink mb-1">Tautan Eksternal</h3>
-                    <p class="text-civic-muted text-sm max-w-sm mb-5">Tautan ini membuka situs atau folder luar, jadi pratinjaunya tidak muncul di halaman ini.</p>
-                    <a :href="dokumen.file_path.startsWith('http') ? dokumen.file_path : getDownloadUrl(dokumen)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-crimson hover:bg-civic-crimson-dark text-white font-semibold rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson focus-visible:ring-offset-2">
-                      Buka Tautan <i class="fas fa-external-link-alt ml-2 text-xs" aria-hidden="true"></i>
+                    <p class="text-civic-muted text-sm max-w-sm mb-5">Halaman ini tidak memuat pratinjau tautan eksternal. Buka di tab baru.</p>
+                    <a :href="dokumen.file_path.startsWith('http') ? dokumen.file_path : getDownloadUrl(dokumen)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-emerald-dark text-white font-semibold rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
+                      Buka Tautan<span class="sr-only"> (buka di tab baru)</span> <i class="fas fa-external-link-alt ml-2 text-xs" aria-hidden="true"></i>
                     </a>
                   </div>
                   <div v-else-if="isImage(dokumen.file_path)" class="w-full h-full flex items-center justify-center p-4 bg-civic-surface overflow-hidden">
@@ -109,14 +106,14 @@
                   <!-- Google Drive File: On-Demand Preview -->
                   <div v-else-if="isGoogleDriveFile(dokumen.file_path) && !showGoogleDrivePreview" class="w-full h-full flex flex-col items-center justify-center bg-civic-surface p-6 sm:p-8 text-center">
                     <div class="w-full max-w-lg border border-dashed border-stone-300 bg-white rounded-lg p-8 sm:p-10 flex flex-col items-center">
-                      <div class="w-14 h-14 rounded-lg bg-red-50 border border-red-200 flex items-center justify-center text-civic-crimson mb-4">
+                      <div class="w-14 h-14 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-civic-emerald mb-4">
                         <i class="fas fa-file-pdf text-2xl" aria-hidden="true"></i>
                       </div>
                       <h3 class="font-display text-base sm:text-lg font-bold text-civic-ink mb-5 max-w-md line-clamp-2">{{ dokumen.judul }}</h3>
                       <button 
                         @click="showGoogleDrivePreview = true" 
                         type="button" 
-                        class="min-h-11 px-5 bg-civic-crimson hover:bg-civic-crimson-dark text-white font-semibold rounded-lg text-sm transition-colors inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson focus-visible:ring-offset-2"
+                        class="min-h-11 px-5 bg-civic-emerald hover:bg-civic-emerald-dark text-white font-semibold rounded-lg text-sm transition-colors inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
                       >
                         <i class="fas fa-eye text-xs" aria-hidden="true"></i>
                         <span>Lihat Pratinjau</span>
@@ -134,7 +131,7 @@
                     ></iframe>
                     <template #fallback>
                       <div class="w-full h-full flex items-center justify-center text-civic-muted flex-col">
-                        <i class="fas fa-circle-notch fa-spin text-3xl text-civic-crimson mb-3" aria-hidden="true"></i>
+                        <i class="fas fa-circle-notch fa-spin text-3xl text-civic-emerald mb-3" aria-hidden="true"></i>
                         <p class="text-sm font-medium text-civic-muted">Memuat pratinjau dokumen...</p>
                       </div>
                     </template>
@@ -142,7 +139,7 @@
                 </template>
                 <div v-else class="w-full h-full flex items-center justify-center text-civic-muted flex-col gap-2">
                   <i class="fas fa-ban text-3xl text-stone-400" aria-hidden="true"></i>
-                  <p class="text-sm">Berkas belum tersedia</p>
+                  <p class="text-sm">Berkas dokumen belum diunggah.</p>
                 </div>
               </div>
 
@@ -153,9 +150,9 @@
                      target="_blank" 
                      rel="noopener noreferrer"
                      :download="(!isGoogleDriveFolder(dokumen.file_path) && !isExternalWebpage(dokumen.file_path)) ? (dokumen.judul || 'dokumen') : undefined"
-                     class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-crimson hover:bg-civic-crimson-dark text-white font-semibold rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson focus-visible:ring-offset-2">
+                     class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-emerald-dark text-white font-semibold rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
                     <i :class="[(isGoogleDriveFolder(dokumen.file_path) || isExternalWebpage(dokumen.file_path)) ? 'fa-external-link-alt' : 'fa-cloud-download-alt', 'fas mr-2 text-xs']" aria-hidden="true"></i> 
-                    {{ (isGoogleDriveFolder(dokumen.file_path) || isExternalWebpage(dokumen.file_path)) ? 'Buka Tautan' : 'Unduh Dokumen' }}
+                    {{ (isGoogleDriveFolder(dokumen.file_path) || isExternalWebpage(dokumen.file_path)) ? 'Buka Tautan' : 'Unduh Dokumen' }}<span class="sr-only"> (buka di tab baru)</span>
                   </a>
                 </template>
                 <span v-else class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-surface text-stone-500 border border-civic-line font-semibold rounded-lg cursor-not-allowed text-sm">
@@ -164,7 +161,7 @@
 
                 <button type="button" @click="copyShareLink(dokumen)" 
                    :class="[
-                     'inline-flex items-center justify-center min-h-11 px-5 border font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson focus-visible:ring-offset-2',
+                     'inline-flex items-center justify-center min-h-11 px-5 border font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2',
                      isCopied 
                        ? 'bg-emerald-50 border-emerald-300 text-civic-emerald' 
                        : 'bg-white hover:bg-civic-surface border-stone-300 text-civic-ink'
@@ -177,9 +174,9 @@
             </div>
           </div>
 
-          <!-- Kolom Kanan (Desktop): Sidebar Metadata & Kembali; Mobile: Metadata (order-2), Kembali (order-4) -->
+          <!-- Kolom Kanan (Desktop): Sidebar Metadata & Kembali; Mobile: Metadata (order-2), Dokumen Terkait (order-4), Kembali (order-5) -->
           <div class="contents lg:flex lg:flex-col lg:col-span-4 lg:gap-4 lg:sticky lg:top-24 lg:self-start">
-            <div class="print:break-inside-avoid order-2 lg:order-none bg-white rounded-lg border border-civic-line overflow-hidden border-t-[3px] border-t-civic-crimson">
+            <div class="print:break-inside-avoid order-2 lg:order-none bg-white rounded-lg border border-civic-line overflow-hidden border-t-[3px] border-t-civic-emerald">
               <div class="border-b border-civic-line px-5 py-4">
                 <h2 class="font-display text-base font-bold text-civic-ink">
                   Metadata Dokumen
@@ -196,10 +193,10 @@
                   <li class="py-4 flex flex-col gap-2">
                     <span class="text-[11px] font-medium text-civic-muted uppercase tracking-wider">Kategori &amp; Jenis</span>
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <span v-if="dokumen.kategori" class="px-2 py-0.5 bg-civic-surface text-civic-ink font-medium rounded text-xs border border-civic-line">
+                      <span v-if="dokumen.kategori" class="px-2 py-0.5 bg-civic-surface text-civic-ink font-bold uppercase tracking-[0.04em] rounded text-[11px] border border-civic-line">
                         {{ dokumen.kategori }}
                       </span>
-                      <span v-if="dokumen.jenis_dokumen" class="px-2 py-0.5 bg-red-50 text-civic-crimson font-medium rounded text-xs border border-red-200">
+                      <span v-if="dokumen.jenis_dokumen" class="px-2 py-0.5 bg-emerald-50 text-civic-emerald font-medium rounded text-xs border border-emerald-200">
                         {{ dokumen.jenis_dokumen }}
                       </span>
                     </div>
@@ -236,19 +233,19 @@
                 <li v-for="item in relatedDocs" :key="item.id || item.slug">
                   <NuxtLink
                     :to="`/informasi/${encodeURIComponent(String(item.slug || item.id))}`"
-                    class="group min-h-11 px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-crimson"
+                    class="group min-h-11 px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
                   >
-                    <span class="text-sm font-semibold text-civic-ink group-hover:text-civic-crimson transition-colors line-clamp-2 leading-snug">
+                    <span class="text-sm font-semibold text-civic-ink group-hover:text-civic-emerald transition-colors line-clamp-2 leading-snug">
                       {{ item.judul }}
                     </span>
-                    <i class="fas fa-chevron-right text-xs text-stone-400 group-hover:text-civic-crimson shrink-0 transition-colors" aria-hidden="true"></i>
+                    <i class="fas fa-chevron-right text-xs text-stone-400 group-hover:text-civic-emerald shrink-0 transition-colors" aria-hidden="true"></i>
                   </NuxtLink>
                 </li>
               </ul>
             </div>
 
-            <button @click="goBack" type="button" class="print:hidden order-5 lg:order-none w-full min-h-11 flex items-center justify-center px-5 bg-white border border-stone-300 text-civic-ink hover:bg-civic-surface font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson focus-visible:ring-offset-2">
-              <i class="fas fa-arrow-left mr-2 text-xs" aria-hidden="true"></i> Kembali ke Daftar
+            <button @click="goBack" type="button" class="print:hidden order-5 lg:order-none w-full min-h-11 flex items-center justify-center px-5 bg-white border border-stone-300 text-civic-ink hover:bg-civic-surface font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
+              <i class="fas fa-arrow-left mr-2 text-xs" aria-hidden="true"></i> Kembali ke Daftar Dokumen
             </button>
           </div>
         </div>
@@ -259,39 +256,38 @@
             <div class="bg-white rounded-lg border border-civic-line overflow-hidden">
               <div class="border-b border-civic-line bg-civic-surface px-5 sm:px-6 py-4 flex justify-between items-center gap-3">
                 <span class="font-display font-bold text-civic-ink text-lg flex items-center gap-2">
-                  <i class="fas fa-eye text-civic-crimson text-base" aria-hidden="true"></i>
+                  <i class="fas fa-eye text-civic-emerald text-base" aria-hidden="true"></i>
                   Pratinjau Dokumen
                 </span>
-                <div class="h-6 w-24 bg-stone-200 rounded animate-pulse motion-reduce:animate-none" aria-hidden="true"></div>
               </div>
               <div class="h-[65svh] min-h-[340px] max-h-[600px] lg:h-[720px] lg:max-h-none w-full bg-civic-surface flex flex-col items-center justify-center p-8">
                 <div class="text-center" role="status" aria-live="polite">
-                  <i class="fas fa-circle-notch fa-spin text-3xl text-civic-crimson mb-3" aria-hidden="true"></i>
-                  <p class="text-civic-ink font-semibold text-sm">Memuat data dokumen...</p>
+                  <i class="fas fa-circle-notch fa-spin text-3xl text-civic-emerald mb-3" aria-hidden="true"></i>
+                  <p class="text-civic-ink font-semibold text-sm">Memuat detail dokumen...</p>
                 </div>
               </div>
               <div class="border-t border-civic-line bg-civic-paper px-5 sm:px-6 py-4 flex flex-col sm:flex-row gap-3 animate-pulse motion-reduce:animate-none">
-                <div class="h-11 w-40 bg-red-200/70 rounded-lg"></div>
+                <div class="h-11 w-40 bg-emerald-200/70 rounded-lg"></div>
                 <div class="h-11 w-28 bg-stone-200 rounded-lg"></div>
               </div>
             </div>
           </div>
 
           <div class="lg:col-span-4 space-y-4 lg:sticky lg:top-24 self-start">
-            <div class="bg-white rounded-lg border border-civic-line overflow-hidden border-t-[3px] border-t-civic-crimson">
+            <div class="bg-white rounded-lg border border-civic-line overflow-hidden border-t-[3px] border-t-civic-emerald">
               <div class="border-b border-civic-line px-5 py-4">
                 <span class="font-display font-bold text-civic-ink text-base">Metadata Dokumen</span>
               </div>
               <div class="px-5 py-4 space-y-5 animate-pulse motion-reduce:animate-none">
                 <div><div class="h-3 bg-stone-200 rounded w-16 mb-2"></div><div class="h-4 bg-stone-200 rounded w-44"></div></div>
-                <div class="pt-4 border-t border-civic-line"><div class="h-3 bg-stone-200 rounded w-28 mb-2"></div><div class="flex gap-2"><div class="h-5 bg-stone-200 rounded w-24"></div><div class="h-5 bg-red-100 rounded w-20"></div></div></div>
+                <div class="pt-4 border-t border-civic-line"><div class="h-3 bg-stone-200 rounded w-28 mb-2"></div><div class="flex gap-2"><div class="h-5 bg-stone-200 rounded w-24"></div><div class="h-5 bg-emerald-100 rounded w-20"></div></div></div>
                 <div class="pt-4 border-t border-civic-line"><div class="h-3 bg-stone-200 rounded w-20 mb-2"></div><div class="h-4 bg-emerald-100 rounded w-20"></div></div>
                 <div class="pt-4 border-t border-civic-line"><div class="h-3 bg-stone-200 rounded w-32 mb-2"></div><div class="h-4 bg-stone-200 rounded w-36"></div></div>
               </div>
             </div>
 
-            <button @click="goBack" type="button" class="w-full min-h-11 flex items-center justify-center px-5 bg-white border border-stone-300 text-civic-ink hover:bg-civic-surface font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson focus-visible:ring-offset-2">
-              <i class="fas fa-arrow-left mr-2 text-xs" aria-hidden="true"></i> Kembali ke Daftar
+            <button @click="goBack" type="button" class="w-full min-h-11 flex items-center justify-center px-5 bg-white border border-stone-300 text-civic-ink hover:bg-civic-surface font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
+              <i class="fas fa-arrow-left mr-2 text-xs" aria-hidden="true"></i> Kembali ke Daftar Dokumen
             </button>
           </div>
         </div>
@@ -414,7 +410,7 @@ const sanitizeDescriptionHtml = (raw) => {
   if (!raw) return ''
   let html = String(raw).replace(/<!--[\s\S]*?-->/g, '')
 
-  // Hapus blok tag berbahaya beserta isinya secara berulang untuk mencegah bypass bertingkat
+  // Hapus blok tag berbahaya beserta isinya berulang kali untuk mencegah bypass bertingkat
   const blockedTagRe = /<\s*(script|style|iframe|object|embed|svg|math|form|input|button|textarea|select)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi
   let prev
   do {
@@ -557,10 +553,10 @@ const copyShareLink = (dok) => {
     navigator.clipboard.writeText(url).then(() => {
       setCopied();
     }).catch(() => {
-      prompt('Salin tautan berikut secara manual:', url);
+      prompt('Salin tautan berikut:', url);
     });
   } else {
-    prompt('Salin tautan berikut secara manual:', url);
+    prompt('Salin tautan berikut:', url);
   }
 }
 

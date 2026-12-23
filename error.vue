@@ -36,8 +36,8 @@ const handleHome = () => clearError({ redirect: '/' })
 
 const homeButtonClass = computed(() =>
   isFromPpid.value
-    ? 'inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg transition-colors cursor-pointer border border-stone-300 bg-white text-civic-ink hover:bg-civic-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson focus-visible:ring-offset-2'
-    : 'inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg transition-colors cursor-pointer text-white bg-civic-crimson hover:bg-civic-crimson-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson focus-visible:ring-offset-2'
+    ? 'inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg transition-colors cursor-pointer border border-stone-300 bg-white text-civic-ink hover:bg-civic-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2'
+    : 'inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg transition-colors cursor-pointer text-white bg-civic-emerald hover:bg-civic-emerald-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2'
 )
 </script>
 
@@ -52,14 +52,14 @@ const homeButtonClass = computed(() =>
 
       <!-- Kode Error -->
       <div>
-        <p class="font-display text-6xl sm:text-7xl font-extrabold text-civic-crimson tracking-tight leading-none tabular-nums">
+        <p class="font-display text-6xl sm:text-7xl font-extrabold text-civic-crimson tracking-[-0.03em] leading-none tabular-nums">
           {{ error?.statusCode || '?' }}
         </p>
       </div>
 
       <!-- Pesan -->
       <div class="space-y-2">
-        <h1 class="font-display text-2xl font-extrabold text-civic-ink tracking-[-0.02em]">
+        <h1 class="font-display text-2xl font-bold text-civic-ink tracking-[-0.02em]">
           {{ is404 ? (isFromPpid ? 'Dokumen Tidak Ditemukan' : 'Halaman Tidak Ditemukan') : 'Terjadi Kesalahan' }}
         </h1>
         <p class="text-civic-muted text-sm max-w-sm mx-auto leading-relaxed">
@@ -70,7 +70,7 @@ const homeButtonClass = computed(() =>
             Alamat halaman ini tidak ada atau sudah berubah.
           </template>
           <template v-else>
-            Halaman gagal dimuat. Muat ulang atau coba lagi nanti.
+            Halaman gagal terbuka. Muat ulang atau buka lagi nanti.
           </template>
         </p>
       </div>
@@ -81,7 +81,7 @@ const homeButtonClass = computed(() =>
           v-if="isFromPpid"
           type="button"
           @click="handleBack"
-          class="inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg text-white bg-civic-crimson hover:bg-civic-crimson-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson focus-visible:ring-offset-2 transition-colors cursor-pointer"
+          class="inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg text-white bg-civic-emerald hover:bg-civic-emerald-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2 transition-colors cursor-pointer"
         >
           <AppIcon name="list-ul" class="mr-2 text-xs" />
           Kembali ke Daftar Dokumen

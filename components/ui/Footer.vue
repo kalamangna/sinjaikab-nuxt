@@ -24,7 +24,7 @@
               </picture>
             </div>
             <div class="flex flex-col leading-none">
-              <span class="font-display font-extrabold text-sm md:text-base tracking-tight text-white">
+              <span class="font-display font-bold text-sm md:text-base tracking-[-0.01em] text-white">
                 Pemkab Sinjai
               </span>
               <span class="text-[11px] font-semibold text-amber-400 uppercase tracking-[0.14em] mt-1">
@@ -35,14 +35,14 @@
 
           <ul class="space-y-3 text-sm text-stone-300 max-w-md mb-6">
             <li class="flex items-start gap-2.5 leading-relaxed">
-              <AppIcon name="location-dot" class="text-red-400 mt-1 shrink-0 text-sm" />
+              <AppIcon name="location-dot" class="text-emerald-400 mt-1 shrink-0 text-sm" />
               <span>
                 Kantor Bupati Sinjai, Jl. Tanassang, Alehanuae, Sinjai Utara,
                 Sinjai, Sulawesi Selatan 92615
               </span>
             </li>
             <li class="flex items-center gap-2.5">
-              <AppIcon name="envelope" class="text-red-400 shrink-0 text-sm" />
+              <AppIcon name="envelope" class="text-emerald-400 shrink-0 text-sm" />
               <a
                 href="mailto:info@sinjaikab.go.id"
                 class="text-stone-300 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
@@ -58,12 +58,12 @@
           <h2 class="text-xs font-semibold uppercase tracking-[0.14em] text-stone-400 mb-4">
             Tautan Cepat
           </h2>
-          <ul class="grid grid-cols-1 min-[360px]:grid-cols-2 gap-x-6 gap-y-0 md:gap-y-3 text-sm">
+          <ul class="grid grid-cols-1 min-[360px]:grid-cols-2 gap-x-6 gap-y-0 [@media(pointer:fine)]:gap-y-3 text-sm">
             <li>
               <NuxtLink
                 :to="route.path === '/' ? '#visi-misi' : '/#visi-misi'"
                 @click.prevent="handleNavClick('#visi-misi')"
-                class="inline-flex items-center min-h-11 md:min-h-0 text-stone-300 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 text-stone-300 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
                 Visi &amp; Misi
               </NuxtLink>
@@ -72,7 +72,7 @@
               <NuxtLink
                 :to="route.path === '/' ? '#program-prioritas' : '/#program-prioritas'"
                 @click.prevent="handleNavClick('#program-prioritas')"
-                class="inline-flex items-center min-h-11 md:min-h-0 text-stone-300 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 text-stone-300 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
                 Program Prioritas
               </NuxtLink>
@@ -81,7 +81,7 @@
               <NuxtLink
                 :to="route.path === '/' ? '#layanan' : '/#layanan'"
                 @click.prevent="handleNavClick('#layanan')"
-                class="inline-flex items-center min-h-11 md:min-h-0 text-stone-300 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 text-stone-300 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
                 Layanan Digital
               </NuxtLink>
@@ -90,7 +90,7 @@
               <NuxtLink
                 :to="route.path === '/' ? '#kontak-darurat' : '/#kontak-darurat'"
                 @click.prevent="handleNavClick('#kontak-darurat')"
-                class="inline-flex items-center min-h-11 md:min-h-0 text-stone-300 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 text-stone-300 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
                 Kontak Darurat
               </NuxtLink>
@@ -98,7 +98,7 @@
             <li>
               <NuxtLink
                 to="/informasi"
-                class="inline-flex items-center min-h-11 md:min-h-0 text-stone-300 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 text-stone-300 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
                 Informasi Publik
               </NuxtLink>
@@ -107,7 +107,7 @@
         </div>
 
         <!-- Media Sosial -->
-        <div class="lg:col-span-3 lg:flex lg:flex-col lg:items-end">
+        <div class="md:col-span-2 lg:col-span-3 lg:flex lg:flex-col lg:items-end">
           <h2 class="text-xs font-semibold uppercase tracking-[0.14em] text-stone-400 mb-4">
             Kanal Resmi
           </h2>
@@ -118,9 +118,9 @@
               :href="social.href"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-11 h-11 md:w-10 md:h-10 rounded-lg border border-stone-700 bg-stone-800/70 text-stone-200 flex items-center justify-center hover:bg-civic-crimson hover:border-civic-crimson hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-civic-ink"
+              class="w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 rounded-lg border border-stone-700 bg-stone-800/70 text-stone-200 flex items-center justify-center hover:bg-civic-emerald hover:border-civic-emerald hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-civic-ink"
             >
-              <span class="sr-only">{{ social.label }}</span>
+              <span class="sr-only">{{ social.label }} Pemkab Sinjai (buka di tab baru)</span>
               <AppIcon :name="social.icon" class="text-base" />
             </a>
           </div>

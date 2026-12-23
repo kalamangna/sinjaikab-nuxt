@@ -1,74 +1,73 @@
 <template>
   <section
     id="kontak-darurat"
-    class="scroll-mt-[calc(5.5rem+env(safe-area-inset-top))] bg-white border border-civic-line rounded-lg p-5 flex flex-col"
+    class="scroll-mt-[calc(4rem+env(safe-area-inset-top))] md:scroll-mt-[calc(4.5rem+env(safe-area-inset-top))] py-14 md:py-20 bg-civic-surface border-t-4 border-t-civic-crimson print:bg-white print:border-t print:border-civic-line"
   >
-    <div class="flex items-center justify-between gap-2 mb-2">
-      <h2 class="font-display font-extrabold text-xl sm:text-2xl text-civic-ink tracking-[-0.02em]">
-        Kontak Darurat
-      </h2>
-      <span class="text-[11px] font-semibold text-civic-crimson uppercase tracking-wider inline-flex items-center gap-1.5 shrink-0">
-        <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-civic-crimson"></span>
-        Siaga 24 Jam
-      </span>
-    </div>
+    <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-8">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-civic-ink tracking-[-0.02em]">
+          Kontak Darurat Siaga 24 Jam
+        </h2>
+        <p class="text-sm italic text-civic-muted">
+          Pilih nomor untuk menelepon.
+        </p>
+      </div>
 
-    <p class="text-xs text-civic-muted mb-3">
-      Ketuk nomor untuk menelepon langsung.
-    </p>
-
-    <ul class="divide-y divide-civic-line border-t border-civic-line">
-      <li
-        v-for="item in emergencyContacts"
-        :key="item.name"
-        class="py-2 flex flex-col gap-1.5"
-      >
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-px bg-civic-line border border-civic-line rounded-lg overflow-hidden">
         <div
-          v-if="item.phones.length === 1"
-          class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5"
+          v-for="item in emergencyContacts"
+          :key="item.name"
+          class="bg-white p-5 flex flex-col justify-between gap-5"
+          :class="item.name === 'PLN Sinjai' ? 'sm:col-span-2 xl:col-span-1' : ''"
         >
-          <span class="text-sm font-semibold text-civic-ink inline-flex items-center gap-2">
-            <AppIcon :name="item.icon" class="text-xs text-civic-crimson shrink-0" />
-            <span>{{ item.name }}</span>
-          </span>
-          <a
-            :href="`tel:${item.phones[0].call}`"
-            class="min-h-11 [@media(pointer:fine)]:min-h-9 px-2.5 -mr-2.5 inline-flex items-center gap-1.5 rounded-lg text-sm font-bold text-civic-crimson hover:bg-civic-crimson hover:text-white active:bg-civic-crimson-dark tabular-nums whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson"
-            :aria-label="`Panggil ${item.name} di nomor ${item.phones[0].display}`"
-          >
-            <span>{{ item.phones[0].display }}</span>
-            <AppIcon name="phone" class="text-[10px] opacity-75 shrink-0" />
-          </a>
-        </div>
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 text-civic-crimson text-[11px] font-semibold uppercase tracking-[0.08em]">
+              <AppIcon :name="item.icon" class="text-sm shrink-0" />
+              <span>{{ item.category }}</span>
+            </div>
+            <h3 class="font-display font-semibold text-base text-civic-ink leading-snug">
+              {{ item.name }}
+            </h3>
+          </div>
 
-        <template v-else>
-          <span class="text-sm font-semibold text-civic-ink inline-flex items-center gap-2 pt-0.5">
-            <AppIcon :name="item.icon" class="text-xs text-civic-crimson shrink-0" />
-            <span>{{ item.name }}</span>
-          </span>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-1.5">
+          <div v-if="item.phones.length === 1">
             <a
-              v-for="(phone, pIdx) in item.phones"
-              :key="phone.call"
-              :href="`tel:${phone.call}`"
+              :href="`tel:${item.phones[0].call}`"
               :class="[
-                'min-h-11 [@media(pointer:fine)]:min-h-10 px-2.5 py-1.5 bg-civic-paper hover:bg-civic-crimson active:bg-civic-crimson-dark border border-civic-line hover:border-civic-crimson rounded-lg flex flex-col items-start justify-center group/btn transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson',
-                item.phones.length === 3 && pIdx === 0 ? 'sm:col-span-2 lg:col-span-1 xl:col-span-2' : '',
+                'min-h-[52px] w-full px-3.5 rounded-lg bg-civic-paper hover:bg-civic-crimson active:bg-civic-crimson text-civic-crimson hover:text-white active:text-white border border-civic-line hover:border-civic-crimson inline-flex items-center justify-between gap-2 tabular-nums whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson focus-visible:ring-offset-1',
+                item.phones[0].display.length <= 5 ? 'text-2xl font-extrabold' : 'text-sm xl:text-[15px] font-bold',
               ]"
-              :aria-label="`Panggil ${item.name}${phone.label ? ' ' + phone.label : ''} di nomor ${phone.display}`"
+              :aria-label="`Panggil ${item.name} di nomor ${item.phones[0].display}`"
             >
-              <span class="text-[11px] font-medium text-civic-muted group-hover/btn:text-red-100 leading-tight">
-                {{ phone.label }}
-              </span>
-              <span class="text-xs font-bold text-civic-crimson group-hover/btn:text-white tabular-nums whitespace-nowrap inline-flex items-center gap-1 leading-tight mt-0.5">
-                {{ phone.display }}
-                <AppIcon name="phone" class="text-[9px] opacity-75 shrink-0" />
-              </span>
+              <span>{{ item.phones[0].display }}</span>
+              <AppIcon name="phone" class="text-xs shrink-0" />
             </a>
           </div>
-        </template>
-      </li>
-    </ul>
+
+          <ul
+            v-else
+            class="grid grid-cols-1 gap-2"
+            :class="item.phones.length === 2 ? 'sm:grid-cols-2 xl:grid-cols-1' : ''"
+          >
+            <li v-for="phone in item.phones" :key="phone.call">
+              <a
+                :href="`tel:${phone.call}`"
+                class="min-h-11 [@media(pointer:fine)]:min-h-10 w-full px-3 py-1.5 rounded-md bg-civic-paper hover:bg-civic-crimson active:bg-civic-crimson text-civic-crimson hover:text-white active:text-white border border-civic-line hover:border-civic-crimson flex flex-col justify-center group/btn transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson focus-visible:ring-offset-1"
+                :aria-label="`Panggil ${item.name}${phone.label ? ' ' + phone.label : ''} di nomor ${phone.display}`"
+              >
+                <span class="text-[11px] font-semibold uppercase tracking-[0.04em] text-civic-muted group-hover/btn:text-rose-100 group-active/btn:text-rose-100 leading-tight">
+                  {{ phone.label }}
+                </span>
+                <span class="text-xs xl:text-sm font-bold tabular-nums whitespace-nowrap inline-flex items-center justify-between gap-1 leading-tight mt-0.5">
+                  <span>{{ phone.display }}</span>
+                  <AppIcon name="phone" class="text-[10px] opacity-80 shrink-0" />
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
 </template>
 
@@ -81,6 +80,7 @@ interface PhoneOption {
 
 interface EmergencyContact {
   name: string;
+  category: string;
   icon: string;
   phones: PhoneOption[];
 }
@@ -88,21 +88,19 @@ interface EmergencyContact {
 const emergencyContacts: EmergencyContact[] = [
   {
     name: "Polres Sinjai",
+    category: "Keamanan",
     icon: "fa-solid fa-shield-halved",
     phones: [{ display: "110", call: "110" }],
   },
   {
     name: "PSC Dinas Kesehatan",
+    category: "Medis & Ambulans",
     icon: "fa-solid fa-truck-medical",
     phones: [{ display: "119", call: "119" }],
   },
   {
-    name: "TRC BPBD Sinjai",
-    icon: "fa-solid fa-triangle-exclamation",
-    phones: [{ display: "0823-7772-0910", call: "082377720910" }],
-  },
-  {
     name: "Pemadam Kebakaran",
+    category: "Kebakaran",
     icon: "fa-solid fa-fire",
     phones: [
       { display: "0482-113", call: "0482113", label: "Posko Induk" },
@@ -111,7 +109,14 @@ const emergencyContacts: EmergencyContact[] = [
     ],
   },
   {
+    name: "TRC BPBD Sinjai",
+    category: "Kebencanaan",
+    icon: "fa-solid fa-triangle-exclamation",
+    phones: [{ display: "0823-7772-0910", call: "082377720910" }],
+  },
+  {
     name: "PLN Sinjai",
+    category: "Kelistrikan",
     icon: "fa-solid fa-bolt",
     phones: [
       { display: "123", call: "123", label: "Call Center" },

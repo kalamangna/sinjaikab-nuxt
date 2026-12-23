@@ -45,7 +45,7 @@ async function fetchStats() {
     isAuthenticated.value = false;
     const status = err?.statusCode || err?.response?.status;
     if (status === 401 || status === 403) {
-      authError.value = 'Kunci akses salah. Periksa kembali lalu coba lagi.';
+      authError.value = 'Kunci akses salah. Periksa kunci lalu ulangi.';
     } else if (status === 503) {
       authError.value = err.data?.statusMessage || 'Kunci admin server belum dikonfigurasi.';
     } else {
@@ -154,7 +154,7 @@ const sortedFeatureList = computed(() => {
   <div class="min-h-screen bg-civic-paper text-civic-ink font-sans antialiased">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-1/2 focus:-translate-x-1/2 focus:z-[60] focus:px-5 focus:py-2.5 focus:bg-civic-ink focus:text-white focus:font-semibold focus:rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-civic-crimson"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-1/2 focus:-translate-x-1/2 focus:z-[60] focus:px-5 focus:py-2.5 focus:bg-civic-ink focus:text-white focus:font-semibold focus:rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-civic-emerald"
     >
       Lewati ke konten utama
     </a>
@@ -174,13 +174,13 @@ const sortedFeatureList = computed(() => {
           </div>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <a
             href="/"
-            class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 md:min-h-10 md:min-w-0 px-3 text-xs font-semibold text-civic-muted hover:text-civic-ink hover:bg-civic-surface rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson"
+            class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 [@media(pointer:fine)]:min-h-10 [@media(pointer:fine)]:min-w-0 px-3 text-xs font-semibold text-civic-muted hover:text-civic-ink hover:bg-civic-surface rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
           >
             <i class="fa-solid fa-arrow-left text-[10px]" aria-hidden="true"></i>
-            <span class="sr-only sm:not-sr-only">Portal Utama</span>
+            <span class="sr-only sm:not-sr-only">Beranda</span>
           </a>
 
           <template v-if="isAuthenticated">
@@ -189,16 +189,16 @@ const sortedFeatureList = computed(() => {
               @click="fetchStats"
               :disabled="loading"
               :aria-busy="loading ? 'true' : 'false'"
-              class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 md:min-h-10 md:min-w-0 px-3 text-xs font-semibold text-civic-ink bg-white hover:bg-civic-surface border border-stone-300 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson"
+              class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 [@media(pointer:fine)]:min-h-10 [@media(pointer:fine)]:min-w-0 px-3 text-xs font-semibold text-civic-ink bg-white hover:bg-civic-surface border border-stone-300 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
               title="Segarkan data"
             >
-              <i :class="['fa-solid fa-rotate-right text-[11px]', loading ? 'animate-spin motion-reduce:animate-none text-civic-crimson' : '']" aria-hidden="true"></i>
+              <i :class="['fa-solid fa-rotate-right text-[11px]', loading ? 'animate-spin motion-reduce:animate-none text-civic-emerald' : '']" aria-hidden="true"></i>
               <span class="sr-only sm:not-sr-only">Segarkan</span>
             </button>
             <button
               type="button"
               @click="handleLogout"
-              class="inline-flex items-center justify-center min-h-11 md:min-h-10 px-3 text-xs font-semibold text-civic-crimson hover:bg-red-50 border border-red-200 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson"
+              class="inline-flex items-center justify-center min-h-11 [@media(pointer:fine)]:min-h-10 px-2.5 sm:px-3 text-xs font-semibold text-civic-crimson hover:bg-red-50 border border-red-200 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
             >
               Keluar
             </button>
@@ -210,7 +210,7 @@ const sortedFeatureList = computed(() => {
     <!-- Konten Utama -->
     <main id="main-content" tabindex="-1" class="max-w-5xl mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] pt-8 pb-[max(2rem,env(safe-area-inset-bottom))] focus:outline-none">
       <!-- Form Kunci Akses -->
-      <div v-if="!isAuthenticated" class="max-w-sm mx-auto my-12 bg-white border border-civic-line border-t-[3px] border-t-civic-crimson rounded-lg p-6">
+      <div v-if="!isAuthenticated" class="max-w-sm mx-auto my-12 bg-white border border-civic-line border-t-[3px] border-t-civic-emerald rounded-lg p-6">
         <h2 class="font-display text-lg font-bold text-civic-ink text-center mb-1">Kunci Akses Admin</h2>
         <p class="text-xs text-civic-muted text-center mb-5">Masukkan kunci akses untuk melihat data pemakaian widget.</p>
 
@@ -221,10 +221,10 @@ const sortedFeatureList = computed(() => {
               id="a11y-access-key"
               v-model="accessKey"
               type="password"
-              placeholder="Masukkan kunci akses..."
+              placeholder="Kunci akses"
               :aria-invalid="authError ? 'true' : undefined"
               :aria-describedby="authError ? 'a11y-access-key-error' : undefined"
-              class="w-full min-h-11 px-3.5 text-base sm:text-sm rounded-lg border border-stone-300 bg-white text-civic-ink focus:outline-none focus:border-civic-crimson focus:ring-2 focus:ring-civic-crimson/20 transition-colors"
+              class="w-full min-h-11 px-3.5 text-base sm:text-sm rounded-lg border border-stone-300 bg-white text-civic-ink placeholder:text-civic-muted focus:outline-none focus:border-civic-emerald focus:ring-2 focus:ring-civic-emerald/20 transition-colors"
               required
             />
           </div>
@@ -236,11 +236,11 @@ const sortedFeatureList = computed(() => {
           <button
             type="submit"
             :disabled="loading"
-            class="w-full min-h-11 bg-civic-crimson hover:bg-civic-crimson-dark disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson focus-visible:ring-offset-2"
+            class="w-full min-h-11 bg-civic-emerald hover:bg-civic-emerald-dark disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
           >
             <span v-if="!loading">Lihat Statistik</span>
             <span v-else class="flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa-spinner animate-spin motion-reduce:animate-none" aria-hidden="true"></i> Memuat...
+              <i class="fa-solid fa-spinner animate-spin motion-reduce:animate-none" aria-hidden="true"></i> Memeriksa kunci...
             </span>
           </button>
         </form>
@@ -253,7 +253,7 @@ const sortedFeatureList = computed(() => {
           <div class="bg-white p-4 sm:p-5">
             <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Website Terpasang</span>
             <div class="mt-2 flex items-baseline gap-1.5">
-              <span class="font-display text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums">{{ stats?.totalDomains || 0 }}</span>
+              <span class="text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums tracking-[-0.02em]">{{ stats?.totalDomains || 0 }}</span>
               <span class="text-xs text-civic-muted">domain</span>
             </div>
           </div>
@@ -261,7 +261,7 @@ const sortedFeatureList = computed(() => {
           <div class="bg-white p-4 sm:p-5">
             <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Total Tayangan</span>
             <div class="mt-2 flex items-baseline gap-1.5">
-              <span class="font-display text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums">{{ stats?.totalImpressions || 0 }}</span>
+              <span class="text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums tracking-[-0.02em]">{{ stats?.totalImpressions || 0 }}</span>
               <span class="text-xs text-civic-muted">kali</span>
             </div>
           </div>
@@ -269,7 +269,7 @@ const sortedFeatureList = computed(() => {
           <div class="bg-white p-4 sm:p-5">
             <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Buka Panel</span>
             <div class="mt-2 flex items-baseline gap-1.5">
-              <span class="font-display text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums">{{ stats?.totalModalOpens || 0 }}</span>
+              <span class="text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums tracking-[-0.02em]">{{ stats?.totalModalOpens || 0 }}</span>
               <span class="text-xs text-civic-muted">interaksi</span>
             </div>
           </div>
@@ -277,7 +277,7 @@ const sortedFeatureList = computed(() => {
           <div class="bg-white p-4 sm:p-5">
             <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Fitur Digunakan</span>
             <div class="mt-2 flex items-baseline gap-1.5">
-              <span class="font-display text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums">{{ totalFeatureUsage }}</span>
+              <span class="text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums tracking-[-0.02em]">{{ totalFeatureUsage }}</span>
               <span class="text-xs text-civic-muted">aktivasi</span>
             </div>
           </div>
@@ -288,7 +288,7 @@ const sortedFeatureList = computed(() => {
           <div class="bg-white border border-civic-line rounded-lg overflow-hidden flex flex-col">
             <div class="px-5 py-3.5 border-b border-civic-line bg-civic-surface">
               <h2 class="font-display text-sm font-bold text-civic-ink">Preferensi Fitur</h2>
-              <p class="text-xs text-civic-muted mt-0.5">Fitur yang paling sering dipakai pengunjung</p>
+              <p class="text-xs text-civic-muted mt-0.5">Jumlah pemakaian tiap fitur widget</p>
             </div>
 
             <div class="p-5 flex-1 flex flex-col justify-center">
@@ -303,7 +303,7 @@ const sortedFeatureList = computed(() => {
                   </div>
                   <div aria-hidden="true" class="w-full bg-civic-surface rounded-full h-1.5 overflow-hidden">
                     <div
-                      class="bg-civic-crimson h-1.5 rounded-full transition-all duration-500"
+                      class="bg-civic-emerald h-1.5 rounded-full transition-all duration-500"
                       :style="{ width: `${item.percentage}%` }"
                     ></div>
                   </div>
@@ -316,7 +316,7 @@ const sortedFeatureList = computed(() => {
             <div class="px-5 py-3.5 border-b border-civic-line bg-civic-surface flex items-center justify-between gap-2">
               <div>
                 <h2 class="font-display text-sm font-bold text-civic-ink">Website Terpasang</h2>
-                <p class="text-xs text-civic-muted mt-0.5">Daftar domain yang aktif memuat widget</p>
+                <p class="text-xs text-civic-muted mt-0.5">Domain yang memuat widget</p>
               </div>
               <span class="text-[11px] text-civic-muted tabular-nums shrink-0">Diperbarui {{ lastUpdated }}</span>
             </div>
@@ -347,9 +347,9 @@ const sortedFeatureList = computed(() => {
                         :href="`https://${dom.domain}`"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="hover:text-civic-crimson inline-flex items-center gap-1.5 transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson"
+                        class="hover:text-civic-emerald inline-flex items-center gap-1.5 transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
                       >
-                        <span>{{ dom.domain }}</span>
+                        <span>{{ dom.domain }}<span class="sr-only"> (buka di tab baru)</span></span>
                         <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-stone-400" aria-hidden="true"></i>
                       </a>
                     </td>
@@ -377,7 +377,6 @@ const sortedFeatureList = computed(() => {
           <div class="px-5 py-3.5 border-b border-civic-line bg-civic-surface flex items-center justify-between gap-2">
             <div>
               <h2 class="font-display text-sm font-bold text-civic-ink">Riwayat Interaksi Terkini</h2>
-              <p class="text-xs text-civic-muted mt-0.5">Aktivitas terbaru pengunjung</p>
             </div>
             <span class="text-[11px] text-civic-muted tabular-nums shrink-0">30 terakhir</span>
           </div>

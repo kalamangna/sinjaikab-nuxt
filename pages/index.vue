@@ -1,14 +1,30 @@
 <script lang="ts" setup>
 const config = useRuntimeConfig();
 
+interface HomeDocItem {
+  id: number | string;
+  slug: string;
+  judul: string;
+  date: string;
+  kategori?: string;
+}
+
+const { data: homeDocs } = await useAsyncData<{ count: number; items: HomeDocItem[] }>(
+  "home-docs",
+  () => $fetch("/api/home-docs"),
+  {
+    default: () => ({ count: 0, items: [] }),
+  }
+);
+
 useHead({
   link: [
     {
       rel: "preload",
       as: "image",
-      href: `${config.app.baseURL}poster-mobile.webp`,
-      imageSrcset: `${config.app.baseURL}poster-mobile.webp 756w, ${config.app.baseURL}poster.webp 1200w`,
-      imageSizes: "(max-width: 1023px) 100vw, 400px",
+      href: `${config.app.baseURL}bupati-wakil-sinjai-mobile.webp`,
+      imageSrcset: `${config.app.baseURL}bupati-wakil-sinjai-mobile.webp 720w, ${config.app.baseURL}bupati-wakil-sinjai.webp 1200w`,
+      imageSizes: "(max-width: 1023px) 100vw, 576px",
       type: "image/webp",
       fetchpriority: "high",
     },
@@ -20,56 +36,56 @@ const services = [
     name: "pemkab",
     label: "Berita",
     href: "https://humas.sinjaikab.go.id/",
-    voice: "Kabar & Siaran Pers",
+    voice: "Kabar dan siaran pers",
     icon: "fa-solid fa-newspaper",
   },
   {
     name: "ppid",
     label: "PPID",
     href: "https://ppidkab.sinjaikab.go.id/",
-    voice: "Situs Resmi PPID",
+    voice: "Situs resmi PPID",
     icon: "fa-solid fa-circle-info",
   },
   {
     name: "sdi",
     label: "Satu Data",
     href: "https://satudata.sinjaikab.go.id/",
-    voice: "Data Terbuka Daerah",
+    voice: "Data terbuka daerah",
     icon: "fa-solid fa-database",
   },
   {
     name: "jdih",
     label: "JDIH",
     href: "https://jdih.sinjaikab.go.id/",
-    voice: "Produk & Peraturan Hukum",
+    voice: "Produk dan peraturan hukum",
     icon: "fa-solid fa-gavel",
   },
   {
     name: "lpse",
     label: "LPSE",
     href: "https://spse.inaproc.id/sinjaikab/",
-    voice: "Pengadaan Barang & Jasa",
+    voice: "Pengadaan barang dan jasa",
     icon: "fa-solid fa-cart-shopping",
   },
   {
     name: "spbe",
     label: "SPBE",
     href: "https://spbe.sinjaikab.go.id/",
-    voice: "Pemerintahan Digital",
+    voice: "Pemerintahan digital",
     icon: "fa-solid fa-laptop-code",
   },
   {
     name: "dprd",
     label: "DPRD",
     href: "https://dprd.sinjaikab.go.id/web/",
-    voice: "Portal Legislatif Daerah",
+    voice: "Portal legislatif daerah",
     icon: "fa-solid fa-building-columns",
   },
   {
     name: "asn",
     label: "Portal ASN",
     href: "https://apps.sinjaikab.go.id/gateway/public/login",
-    voice: "Layanan Kepegawaian",
+    voice: "Layanan kepegawaian",
     icon: "fa-solid fa-id-card-clip",
   },
 ];
@@ -77,24 +93,13 @@ const services = [
 
 <template>
   <div class="bg-civic-paper">
-    <!-- Baris Bento Utama (Above the fold) -->
-    <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl pt-20 sm:pt-24 md:pt-28 pb-5 md:pb-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <SectionsHero />
-
-        <!-- Kartu Bento Layanan Digital & Kontak Darurat -->
-        <div class="lg:col-span-8 flex">
-          <SectionsServices :services="services" class="w-full" />
-        </div>
-        <div class="lg:col-span-4 flex">
-          <SectionsEmergencyContacts class="w-full" />
-        </div>
-      </div>
-    </div>
-
-    <LazySectionsPriorityPrograms />
-    <LazySectionsFeaturedBanners />
-    <LazySectionsVisionMission />
+    <SectionsHero :service-count="services.length" :doc-count="homeDocs?.count || 0" />
+    <SectionsLatestDocuments :initial-docs="homeDocs?.items || []" />
+    <SectionsServices :services="services" />
+    <SectionsVisionMission />
+    <SectionsPriorityPrograms />
+    <SectionsFeaturedBanners />
+    <SectionsEmergencyContacts />
     <AppPlugins />
   </div>
 </template>

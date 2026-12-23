@@ -43,7 +43,7 @@ useHead({
     },
     { name: "author", content: "Diskominfo-SP Kabupaten Sinjai" },
     { name: "robots", content: robotsMeta },
-    { name: "theme-color", content: "#991B1B" },
+    { name: "theme-color", content: "#046C3B" },
     // Local SEO & Geotagging
     { name: "geo.region", content: "ID-SN" },
     { name: "geo.placename", content: "Kabupaten Sinjai" },
@@ -87,14 +87,14 @@ useHead({
       rel: "preload",
       as: "font",
       type: "font/woff2",
-      href: `${config.app.baseURL}fonts/public-sans-latin.woff2`,
+      href: `${config.app.baseURL}fonts/plus-jakarta-sans-latin.woff2`,
       crossorigin: "",
     },
     {
       rel: "preload",
       as: "font",
       type: "font/woff2",
-      href: `${config.app.baseURL}fonts/hanken-grotesk-latin.woff2`,
+      href: `${config.app.baseURL}fonts/plus-jakarta-sans-italic-latin.woff2`,
       crossorigin: "",
     },
   ],
@@ -193,7 +193,7 @@ useHead({
 
 <template>
   <div>
-    <NuxtLoadingIndicator color="#991B1B" :height="3" :throttle="0" />
+    <NuxtLoadingIndicator color="#046C3B" :height="3" :throttle="0" />
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
