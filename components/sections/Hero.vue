@@ -1,12 +1,12 @@
 <template>
   <section
     aria-label="Pengantar Portal Resmi Pemkab Sinjai"
-    class="bg-civic-surface-low print:bg-white border-b border-civic-line pt-[calc(4rem+1.25rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+1.75rem+env(safe-area-inset-top))] pb-8 md:pb-10 print:pt-6 print:pb-6"
+    class="bg-civic-surface-low print:bg-white border-b border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))] pb-8 md:pb-10 print:pt-6 print:pb-6"
   >
-    <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl flex flex-col gap-6 md:gap-8">
-      <!-- Grid Utama Hero: Pesan & Pencarian (Kiri) + Foto Pimpinan Resmi (Kanan) -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-center">
-        <div class="md:col-span-6 flex flex-col gap-4 sm:gap-5 lg:gap-6">
+    <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
+      <!-- Grid Utama Hero: Pesan, Pencarian & 4 Layanan Esensial (Kiri) + Foto Pimpinan Resmi (Kanan) -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-stretch">
+        <div class="md:col-span-6 flex flex-col justify-center gap-4 sm:gap-5">
           <h1
             class="font-display font-bold text-[clamp(2.25rem,4.6vw,3.75rem)] text-civic-ink leading-[1.06] tracking-[-0.02em] text-balance"
           >
@@ -23,7 +23,7 @@
             action="/informasi"
             method="get"
             @submit.prevent="submitSearch"
-            class="print:hidden flex items-stretch gap-2 p-1.5 sm:p-2 bg-white border border-civic-outline rounded-lg has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-civic-gold-accent focus-within:border-civic-emerald transition-colors max-w-xl"
+            class="print:hidden flex items-stretch gap-2 p-1.5 sm:p-2 bg-white border border-civic-outline rounded-lg has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-civic-gold-accent focus-within:border-civic-emerald transition-colors w-full"
           >
             <label for="hero-search" class="sr-only">
               Cari dokumen publik PPID
@@ -47,6 +47,64 @@
               Cari
             </button>
           </form>
+
+          <!-- Grid 2x2 Kartu Layanan Esensial -->
+          <div class="print:hidden grid grid-cols-1 min-[360px]:grid-cols-2 auto-rows-fr gap-2.5 sm:gap-3 items-stretch">
+            <NuxtLink
+              to="/informasi"
+              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-3.5 py-3 rounded-xl bg-white border border-civic-line hover:border-civic-emerald active:bg-civic-surface active:border-civic-emerald transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
+            >
+              <AppIcon name="circle-info" class="text-lg text-civic-emerald shrink-0" />
+              <div class="min-w-0">
+                <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-emerald leading-snug">
+                  Dokumen PPID
+                </h2>
+                <p v-if="docCount > 0" class="text-xs text-civic-muted mt-0.5 leading-snug">
+                  <span class="font-mono tabular-nums font-medium text-civic-ink">{{ docCount }}</span> dokumen resmi
+                </p>
+              </div>
+            </NuxtLink>
+
+            <a
+              href="https://lapor.go.id/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-3.5 py-3 rounded-xl bg-white border border-civic-line hover:border-civic-emerald active:bg-civic-surface active:border-civic-emerald transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
+            >
+              <AppIcon name="bullhorn" class="text-lg text-civic-emerald shrink-0" />
+              <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-emerald leading-snug min-w-0">
+                SP4N LAPOR<span class="sr-only"> (buka di tab baru)</span>
+              </h2>
+            </a>
+
+            <a
+              href="https://mpp.sinjaikab.go.id/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-3.5 py-3 rounded-xl bg-white border border-civic-line hover:border-civic-emerald active:bg-civic-surface active:border-civic-emerald transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
+            >
+              <AppIcon name="building-columns" class="text-lg text-civic-emerald shrink-0" />
+              <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-emerald leading-snug min-w-0">
+                MPP Online<span class="sr-only"> (buka di tab baru)</span>
+              </h2>
+            </a>
+
+            <NuxtLink
+              to="#kontak-darurat"
+              @click.prevent="scrollToSection('#kontak-darurat')"
+              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-3.5 py-3 rounded-xl bg-white border border-civic-line hover:border-civic-crimson active:bg-civic-surface active:border-civic-crimson transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson"
+            >
+              <AppIcon name="triangle-exclamation" class="text-lg text-civic-crimson shrink-0" />
+              <div class="min-w-0">
+                <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-crimson leading-snug">
+                  Kontak Darurat
+                </h2>
+                <p class="text-xs text-civic-muted mt-0.5 leading-snug">
+                  <span class="font-mono tabular-nums text-civic-crimson font-medium">110 / 119 / 123</span>
+                </p>
+              </div>
+            </NuxtLink>
+          </div>
         </div>
 
         <!-- Kanan: Foto Resmi Bupati & Wakil Bupati -->
@@ -96,79 +154,6 @@
             </p>
           </figcaption>
         </figure>
-      </div>
-
-      <!-- Bar 4 Kartu Layanan Esensial (Gateway Desktop 4-col / Tablet & Mobile 2x2) -->
-      <div class="print:hidden grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-3 sm:gap-4 items-stretch">
-        <NuxtLink
-          to="/informasi"
-          class="group h-full flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3.5 px-3.5 py-3.5 sm:px-4 sm:py-4 rounded-xl bg-white border border-civic-line hover:border-civic-emerald active:bg-civic-surface active:border-civic-emerald transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
-        >
-          <AppIcon name="circle-info" class="text-lg text-civic-emerald shrink-0" />
-          <div class="min-w-0">
-            <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-emerald leading-snug">
-              Dokumen PPID
-            </h2>
-            <p class="text-xs text-civic-muted mt-0.5 leading-snug">
-              <template v-if="docCount > 0">
-                <span class="font-mono tabular-nums font-medium text-civic-ink">{{ docCount }}</span> dokumen resmi
-              </template>
-              <template v-else>
-                Arsip resmi daerah
-              </template>
-            </p>
-          </div>
-        </NuxtLink>
-
-        <a
-          href="https://lapor.go.id/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group h-full flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3.5 px-3.5 py-3.5 sm:px-4 sm:py-4 rounded-xl bg-white border border-civic-line hover:border-civic-emerald active:bg-civic-surface active:border-civic-emerald transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
-        >
-          <AppIcon name="bullhorn" class="text-lg text-civic-emerald shrink-0" />
-          <div class="min-w-0">
-            <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-emerald leading-snug">
-              SP4N LAPOR<span class="sr-only"> (buka di tab baru)</span>
-            </h2>
-            <p class="text-xs text-civic-muted mt-0.5 leading-snug">
-              Pengaduan publik
-            </p>
-          </div>
-        </a>
-
-        <a
-          href="https://satudata.sinjaikab.go.id/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group h-full flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3.5 px-3.5 py-3.5 sm:px-4 sm:py-4 rounded-xl bg-white border border-civic-line hover:border-civic-emerald active:bg-civic-surface active:border-civic-emerald transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
-        >
-          <AppIcon name="database" class="text-lg text-civic-emerald shrink-0" />
-          <div class="min-w-0">
-            <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-emerald leading-snug">
-              Satu Data Sinjai<span class="sr-only"> (buka di tab baru)</span>
-            </h2>
-            <p class="text-xs text-civic-muted mt-0.5 leading-snug">
-              Data terbuka daerah
-            </p>
-          </div>
-        </a>
-
-        <NuxtLink
-          to="#kontak-darurat"
-          @click.prevent="scrollToSection('#kontak-darurat')"
-          class="group h-full flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3.5 px-3.5 py-3.5 sm:px-4 sm:py-4 rounded-xl bg-white border border-civic-line hover:border-civic-crimson active:bg-civic-surface active:border-civic-crimson transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson"
-        >
-          <AppIcon name="triangle-exclamation" class="text-lg text-civic-crimson shrink-0" />
-          <div class="min-w-0">
-            <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-crimson leading-snug">
-              Kontak Darurat
-            </h2>
-            <p class="text-xs text-civic-muted mt-0.5 leading-snug">
-              <span class="font-mono tabular-nums text-civic-crimson font-medium">110 / 119 / 123</span>
-            </p>
-          </div>
-        </NuxtLink>
       </div>
     </div>
   </section>

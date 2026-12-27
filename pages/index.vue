@@ -63,61 +63,63 @@ useHead({
 });
 
 const services = [
+  // Baris 1: Layanan langsung harian warga
+  {
+    name: "mpp",
+    label: "MPP Online",
+    href: "https://mpp-online.sinjaikab.go.id/",
+    voice: "Perizinan",
+    icon: "fa-solid fa-id-card-clip",
+  },
+  {
+    name: "rsud",
+    label: "RSUD Sinjai",
+    href: "https://rsud.sinjaikab.go.id/",
+    voice: "Jadwal dokter",
+    icon: "fa-solid fa-hospital",
+  },
+  {
+    name: "bapenda",
+    label: "Bapenda",
+    href: "https://bapendana.sinjaikab.go.id/",
+    voice: "Pajak daerah",
+    icon: "fa-solid fa-store",
+  },
   {
     name: "pemkab",
     label: "Berita",
     href: "https://humas.sinjaikab.go.id/",
-    voice: "Kabar dan siaran pers",
+    voice: "Siaran pers",
     icon: "fa-solid fa-newspaper",
   },
+  // Baris 2: Transparansi, hukum & kelembagaan
   {
     name: "ppid",
     label: "PPID",
-    href: "https://ppidkab.sinjaikab.go.id/",
-    voice: "Arsip dokumen publik",
+    href: "https://ppid.sinjaikab.go.id/",
+    voice: "Dokumen publik",
     icon: "fa-solid fa-circle-info",
-  },
-  {
-    name: "sdi",
-    label: "Satu Data",
-    href: "https://satudata.sinjaikab.go.id/",
-    voice: "Data terbuka daerah",
-    icon: "fa-solid fa-database",
   },
   {
     name: "jdih",
     label: "JDIH",
     href: "https://jdih.sinjaikab.go.id/",
-    voice: "Produk hukum daerah",
+    voice: "Produk hukum",
     icon: "fa-solid fa-gavel",
   },
   {
     name: "lpse",
     label: "LPSE",
     href: "https://spse.inaproc.id/sinjaikab/",
-    voice: "Pengadaan barang/jasa",
+    voice: "Pengadaan",
     icon: "fa-solid fa-cart-shopping",
-  },
-  {
-    name: "spbe",
-    label: "SPBE",
-    href: "https://spbe.sinjaikab.go.id/",
-    voice: "Pemerintahan digital",
-    icon: "fa-solid fa-laptop-code",
   },
   {
     name: "dprd",
     label: "DPRD",
     href: "https://dprd.sinjaikab.go.id/web/",
-    voice: "Portal legislatif daerah",
+    voice: "Legislatif",
     icon: "fa-solid fa-building-columns",
-  },
-  {
-    name: "asn",
-    label: "Portal ASN",
-    href: "https://apps.sinjaikab.go.id/gateway/public/login",
-    voice: "Layanan kepegawaian",
-    icon: "fa-solid fa-id-card-clip",
   },
 ];
 </script>

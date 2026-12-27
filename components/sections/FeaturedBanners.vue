@@ -8,7 +8,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
         <!-- Kiri: Sinjai dalam Data (Data nyata dari Satu Data & PPID) -->
         <div class="lg:col-span-5 flex flex-col gap-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-civic-line">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-3 border-b border-civic-line">
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
               Satu Data
             </h2>
@@ -115,22 +115,22 @@
             </article>
           </div>
 
-          <div class="p-5 rounded-xl bg-civic-surface border border-civic-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="print:hidden p-5 rounded-xl bg-civic-surface border border-civic-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1">
               <p class="text-xs font-semibold text-civic-gold">
                 Portal Potensi Investasi
               </p>
               <p class="text-xs sm:text-sm text-civic-muted leading-snug">
-                Peta wilayah dan sektor unggulan Kabupaten Sinjai.
+                Dokumen kajian, IPRO, dan peta potensi investasi.
               </p>
             </div>
             <a
               href="https://potensi-investasi.sinjaikab.go.id/"
               target="_blank"
               rel="noopener noreferrer"
-              class="print:hidden inline-flex items-center justify-center gap-2 min-h-11 px-4 bg-civic-emerald hover:bg-civic-forest text-white rounded-lg font-semibold text-xs sm:text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2 shrink-0"
+              class="inline-flex items-center justify-center gap-2 min-h-11 px-4 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest text-white rounded-lg font-semibold text-xs sm:text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2 shrink-0"
             >
-              <span>Buka Portal Investasi<span class="sr-only"> (buka di tab baru)</span></span>
+              <span>Buka Portal<span class="sr-only"> Investasi (buka di tab baru)</span></span>
               <AppIcon name="arrow-up-right-from-square" class="text-[11px]" />
             </a>
           </div>

@@ -8,7 +8,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <!-- Kiri: Berita & Pengumuman Resmi (RSS Humas Sinjai) -->
         <div class="lg:col-span-7 flex flex-col gap-6">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-civic-line">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-4 border-b border-civic-line">
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
               Berita Terbaru
             </h2>
@@ -136,7 +136,7 @@
 
         <!-- Kanan: 4 Dokumen PPID Terbaru (Data Nyata) -->
         <div class="lg:col-span-5 flex flex-col gap-6">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-civic-line">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-4 border-b border-civic-line">
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
               Dokumen Terbaru
             </h2>

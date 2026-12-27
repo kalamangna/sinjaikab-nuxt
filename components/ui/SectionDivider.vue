@@ -16,7 +16,7 @@ withDefaults(
     aria-hidden="true"
     class="print:hidden relative z-10 pointer-events-none select-none overflow-hidden leading-none pt-3 sm:pt-4 -mt-px -mb-px bg-civic-surface-low"
   >
-    <div class="container mx-auto px-4 md:px-6 xl:px-8 max-w-7xl flex justify-center md:justify-end">
+    <div class="w-full flex justify-start">
       <UiHeritageVector
         name="karampuang"
         cropped
@@ -74,7 +74,7 @@ withDefaults(
         name="balangnipa"
         theme="light"
         transparent-sky
-        class="relative z-10 block w-[min(100%,280px)] sm:w-[320px] md:w-[360px] h-auto md:mr-[max(0px,calc((100%-80rem)/2))]"
+        class="relative z-10 block w-[min(100%,280px)] sm:w-[320px] md:w-[360px] h-auto md:mr-6 xl:mr-[max(2rem,calc((100%-80rem)/2+2rem))]"
       />
     </div>
   </div>

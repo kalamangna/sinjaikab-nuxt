@@ -27,7 +27,6 @@ withDefaults(
       d="M0 132 Q90 88 190 118 Q310 82 480 120 L480 198 L0 198 Z"
       :class="cropped ? 'fill-civic-line/45' : theme === 'dark' ? 'fill-civic-forest opacity-40' : 'fill-civic-variant'"
     />
-    <circle v-if="!cropped" cx="412" cy="46" r="16" class="fill-civic-gold-accent" />
     <!-- Atap genteng pelana/perisai bangunan dalam gaya Indis -->
     <polygon points="108,128 132,106 212,106 230,128" class="fill-civic-gold-accent" />
     <polygon points="250,128 268,106 348,106 372,128" class="fill-civic-gold-accent" />
@@ -292,41 +291,42 @@ withDefaults(
       :class="theme === 'dark' ? 'fill-civic-forest' : 'fill-civic-surface'"
     />
     <circle cx="88" cy="48" r="18" class="fill-civic-gold-accent" />
-    <!-- 5 pulau jauh menempel tepat di garis laut y=162 (total 9 pulau) -->
-    <path d="M18 162 Q36 146 54 162 Z" :class="theme === 'dark' ? 'fill-civic-sage-light opacity-65' : 'fill-civic-sage-light opacity-90'" />
-    <path d="M58 162 Q84 134 110 162 Z" :class="theme === 'dark' ? 'fill-civic-variant opacity-80' : 'fill-civic-line opacity-60'" />
-    <path d="M116 162 Q140 140 164 162 Z" :class="theme === 'dark' ? 'fill-civic-sage-light opacity-70' : 'fill-civic-sage-light opacity-90'" />
-    <path d="M170 162 Q192 146 214 162 Z" :class="theme === 'dark' ? 'fill-civic-variant opacity-75' : 'fill-civic-line opacity-60'" />
-    <path d="M220 162 Q242 144 264 162 Z" :class="theme === 'dark' ? 'fill-civic-sage-light opacity-65' : 'fill-civic-sage-light opacity-90'" />
+    <!-- 9 pulau terlihat jelas sepanjang garis laut y=162 -->
+    <path d="M14 162 Q30 132 46 162 Z" :class="theme === 'dark' ? 'fill-civic-sage-light opacity-80' : 'fill-civic-forest opacity-65'" />
+    <path d="M52 162 Q68 140 84 162 Z" :class="theme === 'dark' ? 'fill-civic-variant opacity-85' : 'fill-civic-emerald opacity-55'" />
+    <!-- Pulau jauh tengah (tampak di balik jembatan) & timur -->
+    <path d="M158 162 Q178 118 198 162 Z" :class="theme === 'dark' ? 'fill-civic-sage-light opacity-75' : 'fill-civic-forest opacity-45'" />
+    <path d="M342 162 Q366 116 390 162 Z" :class="theme === 'dark' ? 'fill-civic-variant opacity-80' : 'fill-civic-forest opacity-50'" />
     <!-- Kanalo 1 & Kanalo 2 + jembatan penghubung -->
-    <path d="M54 162 Q100 120 146 162 Z" :class="theme === 'dark' ? 'fill-civic-surface' : 'fill-civic-forest'" />
-    <path d="M188 162 Q232 124 276 162 Z" :class="theme === 'dark' ? 'fill-civic-surface' : 'fill-civic-forest'" />
-    <path d="M136 158 Q167 148 198 158" fill="none" stroke-width="3.5" class="stroke-civic-gold-accent" />
-    <line x1="152" y1="154" x2="152" y2="164" stroke-width="2" class="stroke-civic-gold-accent" />
-    <line x1="182" y1="154" x2="182" y2="164" stroke-width="2" class="stroke-civic-gold-accent" />
-    <!-- Pulau pasir (Larea-rea) -->
-    <path d="M284 162 Q314 152 344 162 Z" class="fill-civic-gold-accent" />
-    <!-- Tanjung tinggi kanan (Burungloe / Kambuno) + 4 rumah panggung pesisir -->
-    <path d="M336 162 Q402 96 480 116 L480 162 Z" class="fill-civic-ink-soft" />
+    <path d="M90 162 Q128 118 166 162 Z" :class="theme === 'dark' ? 'fill-civic-surface' : 'fill-civic-forest'" />
+    <path d="M192 162 Q226 122 260 162 Z" :class="theme === 'dark' ? 'fill-civic-surface' : 'fill-civic-forest'" />
+    <path d="M154 156 Q179 144 204 156" fill="none" stroke-width="3.5" class="stroke-civic-gold-accent" />
+    <line x1="169" y1="151" x2="169" y2="162" stroke-width="2" class="stroke-civic-gold-accent" />
+    <line x1="189" y1="151" x2="189" y2="162" stroke-width="2" class="stroke-civic-gold-accent" />
+    <!-- Pulau kecil ke-6 & pulau pasir Larea-rea (ke-7) -->
+    <path d="M265 162 Q278 138 291 162 Z" :class="theme === 'dark' ? 'fill-civic-sage-light opacity-80' : 'fill-civic-forest opacity-65'" />
+    <path d="M296 162 Q324 148 352 162 Z" class="fill-civic-gold-accent" />
+    <!-- Tanjung tinggi kanan (Burungloe / Kambuno, ke-9) + 4 rumah panggung pesisir -->
+    <path d="M378 162 Q428 96 480 118 L480 162 Z" class="fill-civic-ink-soft" />
     <g>
       <g stroke-width="1.5" :class="theme === 'dark' ? 'stroke-civic-surface' : 'stroke-civic-ink-soft'">
-        <line x1="322" y1="157" x2="322" y2="164" />
-        <line x1="330" y1="157" x2="330" y2="164" />
-        <line x1="346" y1="157" x2="346" y2="164" />
-        <line x1="356" y1="157" x2="356" y2="164" />
-        <line x1="372" y1="157" x2="372" y2="164" />
-        <line x1="382" y1="157" x2="382" y2="164" />
-        <line x1="398" y1="157" x2="398" y2="164" />
-        <line x1="406" y1="157" x2="406" y2="164" />
+        <line x1="368" y1="157" x2="368" y2="164" />
+        <line x1="376" y1="157" x2="376" y2="164" />
+        <line x1="392" y1="157" x2="392" y2="164" />
+        <line x1="402" y1="157" x2="402" y2="164" />
+        <line x1="416" y1="157" x2="416" y2="164" />
+        <line x1="426" y1="157" x2="426" y2="164" />
+        <line x1="440" y1="157" x2="440" y2="164" />
+        <line x1="448" y1="157" x2="448" y2="164" />
       </g>
-      <rect x="318" y="147" width="16" height="10" class="fill-civic-surface" />
-      <polygon points="316,147 326,139 336,147" class="fill-civic-gold-accent" />
-      <rect x="342" y="145" width="18" height="12" class="fill-civic-surface" />
-      <polygon points="340,145 351,137 362,145" class="fill-civic-gold-accent" />
-      <rect x="368" y="145" width="18" height="12" class="fill-civic-surface" />
-      <polygon points="366,145 377,137 388,145" class="fill-civic-gold-accent" />
-      <rect x="394" y="147" width="16" height="10" class="fill-civic-surface" />
-      <polygon points="392,147 402,139 412,147" class="fill-civic-gold-accent" />
+      <rect x="364" y="147" width="16" height="10" class="fill-civic-surface" />
+      <polygon points="362,147 372,139 382,147" class="fill-civic-gold-accent" />
+      <rect x="388" y="145" width="18" height="12" class="fill-civic-surface" />
+      <polygon points="386,145 397,137 408,145" class="fill-civic-gold-accent" />
+      <rect x="412" y="145" width="18" height="12" class="fill-civic-surface" />
+      <polygon points="410,145 421,137 432,145" class="fill-civic-gold-accent" />
+      <rect x="436" y="147" width="16" height="10" class="fill-civic-surface" />
+      <polygon points="434,147 444,139 454,147" class="fill-civic-gold-accent" />
     </g>
     <template v-if="!cropped">
       <rect
@@ -353,12 +353,17 @@ withDefaults(
         d="M262 226 Q312 230 364 224 L378 215 L360 220 L276 222 L254 217 Z"
         :class="theme === 'dark' ? 'fill-civic-sage-light' : 'fill-civic-forest opacity-80'"
       />
-      <!-- Dermaga kayu Larea-rea (digambar di atas laut agar tiang tidak tertutup) -->
-      <g stroke-linecap="round" :class="theme === 'dark' ? 'stroke-civic-surface' : 'stroke-civic-ink-soft'">
-        <line x1="274" y1="160" x2="300" y2="160" stroke-width="2" />
-        <line x1="278" y1="160" x2="278" y2="168" stroke-width="1.5" />
-        <line x1="287" y1="160" x2="287" y2="168" stroke-width="1.5" />
-        <line x1="296" y1="160" x2="296" y2="166" stroke-width="1.5" />
+      <!-- Dermaga kayu Larea-rea menjorok lurus dari pantai tengah ke laut -->
+      <polygon points="320,159 328,159 334,175 314,175" class="fill-civic-gold-accent" />
+      <g stroke-width="1.2" :class="theme === 'dark' ? 'stroke-civic-ink-soft/60' : 'stroke-civic-ink-soft/45'">
+        <line x1="319" y1="163" x2="329" y2="163" />
+        <line x1="317" y1="167" x2="331" y2="167" />
+        <line x1="316" y1="171" x2="332" y2="171" />
+      </g>
+      <rect x="314" y="175" width="20" height="2.5" :class="theme === 'dark' ? 'fill-civic-surface' : 'fill-civic-ink-soft'" />
+      <g stroke-width="1.5" stroke-linecap="round" :class="theme === 'dark' ? 'stroke-civic-surface' : 'stroke-civic-ink-soft'">
+        <line x1="316" y1="177" x2="316" y2="182" />
+        <line x1="332" y1="177" x2="332" y2="182" />
       </g>
       <!-- Riak halus di bawah lambung perahu & dermaga -->
       <g
@@ -369,7 +374,7 @@ withDefaults(
         <line x1="92" y1="208" x2="232" y2="208" />
         <line x1="118" y1="213" x2="196" y2="213" />
         <line x1="258" y1="230" x2="368" y2="230" />
-        <line x1="270" y1="168" x2="302" y2="168" />
+        <line x1="308" y1="182" x2="340" y2="182" />
       </g>
     </template>
   </svg>
