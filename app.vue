@@ -14,7 +14,7 @@ const robotsMeta = computed(() =>
 );
 const rawBaseUrl = (config.public.baseUrl as string) || "https://sinjaikab.go.id";
 const baseUrl = rawBaseUrl.endsWith("/") ? rawBaseUrl.slice(0, -1) : rawBaseUrl;
-const imageUrl = `${baseUrl}/meta.png`;
+const imageUrl = `${baseUrl}/og-sinjai.jpg`;
 
 const canonicalUrl = computed(() => {
   const path = route.path === "/" ? "" : route.path;
@@ -59,9 +59,9 @@ useHead({
     { property: "og:description", content: defaultDescription },
     { property: "og:image", content: imageUrl },
     { property: "og:image:secure_url", content: imageUrl },
-    { property: "og:image:type", content: "image/png" },
-    { property: "og:image:width", content: "1640" },
-    { property: "og:image:height", content: "924" },
+    { property: "og:image:type", content: "image/jpeg" },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
     { property: "og:image:alt", content: "Portal Resmi Pemerintah Kabupaten Sinjai" },
     // Twitter
     { name: "twitter:card", content: "summary_large_image" },
@@ -79,7 +79,7 @@ useHead({
   ],
   link: [
     { rel: "icon", type: "image/png", href: `${config.app.baseURL}sinjai.png` },
-    { rel: "apple-touch-icon", href: `${config.app.baseURL}sinjai.png` },
+    { rel: "apple-touch-icon", sizes: "180x180", href: `${config.app.baseURL}apple-touch-icon.png` },
     { key: "canonical", rel: "canonical", href: canonicalUrl },
     { rel: "preconnect", href: "https://cdn.jsdelivr.net" },
     { rel: "dns-prefetch", href: "https://cdn.jsdelivr.net" },

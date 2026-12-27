@@ -439,11 +439,9 @@ useSeoMeta({
   ogDescription: pageDescription,
   ogUrl: pageCanonical,
   robots: computed(() => (route.query.search ? 'noindex, follow' : 'index, follow, max-image-preview:large')),
-  ogImage: `${baseUrl}/meta.png`,
   twitterCard: 'summary_large_image',
   twitterTitle: fullTitle,
   twitterDescription: pageDescription,
-  twitterImage: `${baseUrl}/meta.png`,
 })
 
 useHead({

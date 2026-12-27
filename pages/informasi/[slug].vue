@@ -644,11 +644,9 @@ useSeoMeta({
   ogDescription: pageDesc,
   ogType: 'article',
   ogUrl: pageUrl,
-  ogImage: `${baseUrl}/meta.png`,
   twitterCard: 'summary_large_image',
   twitterTitle: fullTitle,
   twitterDescription: pageDesc,
-  twitterImage: `${baseUrl}/meta.png`,
 })
 
 const structuredData = computed(() => {

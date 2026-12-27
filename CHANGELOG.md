@@ -7,6 +7,12 @@ Format ini berpedoman pada [Keep a Changelog](https://keepachangelog.com/id/1.0.
 ## [Unreleased]
 
 ### Ditambahkan
+- **Gambar Kartu Sosial `og-sinjai.jpg` dan `apple-touch-icon.png` (`public/og-sinjai.jpg`, `public/apple-touch-icon.png`)**: Membuat gambar Open Graph/Twitter baru `1200×630` RGB JPEG progresif (`98.8 KB`) dengan nama file baru untuk melewati cache `immutable` 1 tahun pada `/meta.png`, menampilkan medalion lambang resmi Sinjai, `Pemerintah Kabupaten Sinjai` (`Cormorant`), `sinjaikab.go.id` (`Spline Sans Mono`), foto resmi Bupati & Wakil Bupati, dan empat ilustrasi `HeritageVector.vue` (`Karampuang`, `Pulau Sembilan`, `Tongke-Tongke`, `Balangnipa`), serta ikon iOS solid `180×180` (`20.2 KB`, `#FCF9F0`) agar area transparan tidak berubah hitam.
+
+### Diubah
+- **Konsolidasi Metadata Gambar (`app.vue`, `pages/informasi/index.vue`, `pages/informasi/[slug].vue`)**: Memperbarui `og:image`, `twitter:image`, `og:image:type` (`image/jpeg`), dimensi `1200×630`, dan `apple-touch-icon` (`sizes="180x180"`) di `app.vue`, serta menghapus override `ogImage`/`twitterImage` redundan di `/informasi` dan `/informasi/[slug]`.
+
+### Ditambahkan
 - **Komponen Badge Dokumen (`components/ui/DocumentBadges.vue`)**: Mengekstrak tampilan `kategori` dan `jenis_dokumen` ke komponen mandiri yang memecah `jenis_dokumen` dipisah koma menjadi badge terpisah (dengan trim, deduplikasi, dan penjaga nilai kosong) serta menyamakan ukuran `text-[11px]` dan gaya Title Case `kategori` di tabel desktop, kartu mobile, dan sidebar detail.
 
 ### Diubah
