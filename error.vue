@@ -30,9 +30,9 @@ useHead({
       content: computed(() =>
         is404.value
           ? (isFromPpid.value
-              ? 'Dokumen yang Anda cari tidak tersedia atau belum terbit.'
-              : 'Halaman yang Anda cari tidak ditemukan di portal Pemerintah Kabupaten Sinjai.')
-          : 'Terjadi gangguan saat memuat halaman.'
+              ? 'Dokumen ini tidak tersedia atau belum terbit.'
+              : 'Halaman tidak ditemukan di portal Pemkab Sinjai.')
+          : 'Halaman gagal dimuat.'
       ),
     },
   ],
@@ -42,20 +42,22 @@ useHead({
   ],
 })
 
-const handleBack = () => {
-  if (isFromPpid.value) {
-    clearError({ redirect: '/informasi' })
-  } else {
-    clearError({ redirect: '/' })
-  }
-}
+const handleDocs = () => clearError({ redirect: '/informasi' })
 
 const handleHome = () => clearError({ redirect: '/' })
 
+const handleReload = () => {
+  if (import.meta.client) {
+    window.location.reload()
+  }
+}
+
+const isPrimaryHome = computed(() => is404.value && !isFromPpid.value)
+
 const homeButtonClass = computed(() =>
-  isFromPpid.value
-    ? 'inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg transition-colors cursor-pointer border border-civic-line bg-white text-civic-ink hover:bg-civic-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2'
-    : 'inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg transition-colors cursor-pointer text-white bg-civic-emerald hover:bg-civic-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2'
+  isPrimaryHome.value
+    ? 'inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg transition-colors cursor-pointer text-white bg-civic-emerald hover:bg-civic-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2'
+    : 'inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg transition-colors cursor-pointer border border-civic-line bg-white text-civic-ink hover:bg-civic-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2'
 )
 </script>
 
@@ -65,30 +67,30 @@ const homeButtonClass = computed(() =>
       <!-- Logo -->
       <picture class="block">
         <source srcset="/sinjai.webp" type="image/webp" />
-        <img class="mx-auto h-14 w-auto" src="/sinjai.png" width="56" height="56" alt="Pemerintah Kabupaten Sinjai" decoding="async" />
+        <img class="mx-auto h-14 w-auto" src="/sinjai.png" width="56" height="56" alt="Lambang Daerah Sinjai" decoding="async" />
       </picture>
 
       <!-- Kode Error -->
-      <div>
-        <p class="font-display text-6xl sm:text-7xl font-bold text-civic-crimson tracking-[-0.025em] leading-none tabular-nums">
-          {{ error?.statusCode || '?' }}
+      <div v-if="error?.statusCode">
+        <p aria-hidden="true" class="font-display text-6xl sm:text-7xl font-bold text-civic-crimson tracking-[-0.025em] leading-none tabular-nums">
+          {{ error.statusCode }}
         </p>
       </div>
 
       <!-- Pesan -->
       <div class="space-y-2">
         <h1 class="font-display text-3xl font-bold text-civic-ink tracking-[-0.015em]">
-          {{ is404 ? (isFromPpid ? 'Dokumen Tidak Ditemukan' : 'Halaman Tidak Ditemukan') : 'Terjadi Kesalahan' }}
+          {{ is404 ? (isFromPpid ? 'Dokumen Tidak Ditemukan' : 'Halaman Tidak Ditemukan') : 'Halaman Gagal Dimuat' }}
         </h1>
         <p class="text-civic-muted text-sm max-w-sm mx-auto leading-relaxed">
           <template v-if="is404 && isFromPpid">
-            Dokumen ini tidak ada di arsip atau belum terbit.
+            Dokumen ini tidak tersedia di arsip atau belum terbit.
           </template>
           <template v-else-if="is404">
-            Alamat halaman ini tidak ada atau sudah berubah.
+            Periksa alamat tautan atau lanjutkan ke beranda dan daftar dokumen PPID.
           </template>
           <template v-else>
-            Server gagal memuat halaman ini. Muat ulang atau coba lagi nanti.
+            Terjadi gangguan saat memuat halaman ini. Muat ulang atau coba lagi nanti.
           </template>
         </p>
       </div>
@@ -96,13 +98,22 @@ const homeButtonClass = computed(() =>
       <!-- Tombol Aksi -->
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
         <button
-          v-if="isFromPpid"
+          v-if="!is404"
           type="button"
-          @click="handleBack"
+          @click="handleReload"
+          class="inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg text-white bg-civic-emerald hover:bg-civic-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2 transition-colors cursor-pointer"
+        >
+          Muat Ulang
+        </button>
+
+        <button
+          v-else-if="isFromPpid"
+          type="button"
+          @click="handleDocs"
           class="inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg text-white bg-civic-emerald hover:bg-civic-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2 transition-colors cursor-pointer"
         >
           <AppIcon name="list-ul" class="mr-2 text-xs" />
-          Kembali ke Daftar Dokumen
+          Daftar Dokumen
         </button>
 
         <button
@@ -111,7 +122,17 @@ const homeButtonClass = computed(() =>
           :class="homeButtonClass"
         >
           <AppIcon name="home" class="mr-2 text-xs" />
-          Kembali ke Beranda
+          Ke Beranda
+        </button>
+
+        <button
+          v-if="is404 && !isFromPpid"
+          type="button"
+          @click="handleDocs"
+          class="inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg transition-colors cursor-pointer border border-civic-line bg-white text-civic-ink hover:bg-civic-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
+        >
+          <AppIcon name="list-ul" class="mr-2 text-xs" />
+          Daftar Dokumen
         </button>
       </div>
     </div>

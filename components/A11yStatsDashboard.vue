@@ -326,7 +326,7 @@ const sortedFeatureList = computed(() => {
               <h2 class="font-sans text-sm font-bold text-civic-ink">Preferensi Fitur</h2>
             </div>
 
-            <div class="p-5 flex-1 flex flex-col justify-center">
+            <div class="p-5 flex-1">
               <div v-if="!sortedFeatureList.length" class="text-center py-6 text-civic-muted text-xs">
                 Belum ada fitur tercatat.
               </div>
@@ -353,17 +353,17 @@ const sortedFeatureList = computed(() => {
               <span role="status" aria-live="polite" class="font-mono font-medium text-[11px] text-civic-muted tabular-nums whitespace-nowrap shrink-0">Diperbarui {{ lastUpdated }}</span>
             </div>
 
-            <div tabindex="0" role="region" aria-label="Daftar domain" class="overflow-x-auto flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald">
-              <table aria-label="Daftar domain" class="w-full min-w-[480px] text-left text-xs text-civic-ink">
-                <thead class="text-[11px] uppercase bg-civic-paper text-civic-muted font-semibold border-b border-civic-line">
+            <div tabindex="0" role="region" aria-label="Daftar domain" class="overflow-x-auto overflow-y-auto lg:max-h-[306px] flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald">
+              <table aria-label="Daftar domain" class="w-full min-w-[480px] text-left text-xs text-civic-ink border-separate border-spacing-0">
+                <thead class="sticky top-0 z-10 text-[11px] uppercase bg-civic-paper text-civic-muted font-semibold">
                   <tr>
-                    <th scope="col" class="px-5 py-3">Domain</th>
-                    <th scope="col" class="px-4 py-3">Status</th>
-                    <th scope="col" class="px-4 py-3">Terakhir Aktif</th>
-                    <th scope="col" class="px-5 py-3 text-right">Tayangan</th>
+                    <th scope="col" class="px-5 py-3 bg-civic-paper border-b border-civic-line">Domain</th>
+                    <th scope="col" class="px-4 py-3 bg-civic-paper border-b border-civic-line">Status</th>
+                    <th scope="col" class="px-4 py-3 bg-civic-paper border-b border-civic-line">Terakhir Aktif</th>
+                    <th scope="col" class="px-5 py-3 bg-civic-paper border-b border-civic-line text-right">Tayangan</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-civic-line">
+                <tbody class="[&>tr:not(:last-child)>td]:border-b [&>tr:not(:last-child)>td]:border-civic-line">
                   <tr v-if="!stats?.domains?.length">
                     <td colspan="4" class="text-center py-8 text-civic-muted text-xs">
                       Belum ada domain yang mengirim data.

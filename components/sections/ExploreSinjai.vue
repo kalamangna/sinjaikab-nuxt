@@ -10,28 +10,20 @@
           Wisata Sinjai
         </h2>
         <p class="text-sm text-civic-muted leading-relaxed md:text-right">
-          Bahari, purbakala, dan religi.
+          Sejarah, pesisir, adat, dan bahari.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 items-stretch">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
         <article
           v-for="place in places"
           :key="place.title"
           class="h-full flex flex-col overflow-hidden rounded-xl bg-white border border-civic-line"
         >
-          <div class="aspect-[16/10] bg-civic-surface border-b border-civic-line overflow-hidden">
-            <img
-              :src="place.image"
-              :alt="place.alt"
-              width="800"
-              height="500"
-              class="w-full h-full object-cover block"
-              loading="lazy"
-              decoding="async"
-            />
+          <div class="aspect-[24/13] border-b border-civic-line overflow-hidden">
+            <UiHeritageVector :name="place.vector" class="w-full h-full block" />
           </div>
-          <div class="p-5 md:p-4 lg:p-6 flex flex-col gap-2 flex-1">
+          <div class="p-4 lg:p-5 flex flex-col gap-1.5 flex-1">
             <span class="text-xs font-semibold text-civic-gold">
               {{ place.category }}
             </span>
@@ -44,28 +36,6 @@
           </div>
         </article>
       </div>
-
-      <p class="text-xs text-civic-muted leading-relaxed">
-        Sumber foto (Wikimedia Commons):
-        <a
-          href="https://commons.wikimedia.org/wiki/File:Pulausembilan.jpg"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="underline hover:text-civic-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent rounded"
-        >Pulau Sembilan oleh Azhar2608 (CC BY-SA 4.0)<span class="sr-only"> (buka di tab baru)</span></a>,
-        <a
-          href="https://commons.wikimedia.org/wiki/File:Taman_Purbakala_Batupake_Gojeng,_Kab._Sinjai.jpg"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="underline hover:text-civic-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent rounded"
-        >Batupake Gojeng oleh Disbudpar Sulsel (Domain Publik)<span class="sr-only"> (buka di tab baru)</span></a>,
-        <a
-          href="https://commons.wikimedia.org/wiki/File:Masjid_Agung_Nujumul_Ittihad.jpg"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="underline hover:text-civic-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent rounded"
-        >Masjid Agung oleh Muhammad Arsy Habilah (CC BY 4.0)<span class="sr-only"> (buka di tab baru)</span></a>.
-      </p>
     </div>
   </section>
 </template>
@@ -73,25 +43,28 @@
 <script setup lang="ts">
 const places = [
   {
+    category: "Sejarah & Benteng",
+    title: "Benteng Balangnipa",
+    description: "Tepi Sungai Tangka.",
+    vector: "balangnipa",
+  },
+  {
+    category: "Ekologi & Pesisir",
+    title: "Mangrove Tongke-Tongke",
+    description: "Menara pandang dan jembatan ulin.",
+    vector: "tongke-tongke",
+  },
+  {
+    category: "Adat & Budaya",
+    title: "Saoraja Karampuang",
+    description: "Rumah adat di Tompobulu.",
+    vector: "karampuang",
+  },
+  {
     category: "Bahari & Kepulauan",
-    title: "Gugusan Pulau Sembilan",
-    description: "Wisata bahari di Teluk Bone.",
-    image: "/images/explore/pulau-sembilan.webp",
-    alt: "Perairan Pulau Sembilan dan perahu nelayan di Kabupaten Sinjai",
+    title: "Pulau Sembilan",
+    description: "Gugusan pulau di Teluk Bone.",
+    vector: "pulau-sembilan",
   },
-  {
-    category: "Sejarah & Purbakala",
-    title: "Taman Purbakala Batupake Gojeng",
-    description: "Situs megalitikum di Sinjai Utara.",
-    image: "/images/explore/batupake-gojeng.webp",
-    alt: "Pemandangan udara Taman Purbakala Batupake Gojeng di Kabupaten Sinjai",
-  },
-  {
-    category: "Religi & Arsitektur",
-    title: "Masjid Agung Nujumul Ittihad",
-    description: "Kubah hijau di pusat Sinjai Utara.",
-    image: "/images/explore/masjid-nujumul-ittihad.webp",
-    alt: "Fasad dan kubah hijau Masjid Agung Nujumul Ittihad di Kabupaten Sinjai",
-  },
-];
+] as const;
 </script>

@@ -7,7 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Ditambahkan
+- **Komponen `HeritageVector.vue` (`components/ui/HeritageVector.vue`)**: Menyediakan empat ilustrasi vektor Sinjai dari board Stitch (`balangnipa`, `tongke-tongke`, `karampuang`, `pulau-sembilan`) dengan warna token `civic-*` dan `aria-hidden="true"`.
+
 ### Diubah
+- **Seksi Wisata Sinjai (`components/sections/ExploreSinjai.vue`)**: Mengganti tiga foto Wikimedia dengan empat kartu vektor (`Benteng Balangnipa`, `Mangrove Tongke-Tongke`, `Saoraja Karampuang`, `Pulau Sembilan`) pada grid `sm:grid-cols-2 lg:grid-cols-4`, subjudul `Sejarah, pesisir, adat, dan bahari.`, serta menghapus kredit foto Wikimedia yang tidak lagi dipakai.
+- **Halaman Error dan 404 (`error.vue`)**: Menambahkan tombol `Muat Ulang` untuk error non-404, tombol `Daftar Dokumen` pada 404 umum, label `Ke Beranda`, judul `Halaman Gagal Dimuat`, pesan 404 yang menunjuk jalur lanjut, `aria-hidden` pada angka kode, dan `meta description` yang lebih ringkas.
+- **Tinggi Kartu Statistik Aksesibilitas (`components/A11yStatsDashboard.vue`)**: Menyamakan tinggi kartu `Preferensi Fitur` dan `Daftar Domain` pada `357px` dengan scroll internal tabel (`lg:max-h-[306px]`) dan header tabel sticky.
 - **Deskripsi Kartu Wisata dan Subjudul Informasi (`components/sections/ExploreSinjai.vue`, `pages/informasi/index.vue`)**: Meringkas tiga deskripsi destinasi `Wisata Sinjai` menjadi 1 baris (`Wisata bahari di Teluk Bone.`, `Situs megalitikum di Sinjai Utara.`, `Kubah hijau di pusat Sinjai Utara.`) dan memadatkan subjudul `/informasi` menjadi `Cari dan unduh dokumen resmi.`.
 - **Teks dan Tampilan Statistik Aksesibilitas (`components/A11yStatsDashboard.vue`, `pages/admin/a11y-stats.vue`, `server/api/a11y/stats.get.ts`)**: Merapikan teks UI/galat/meta, menampilkan label form `Kunci akses` persisten (`autocomplete="current-password"`), menambahkan keterangan sampel interaksi pada 3 metrik, menyamakan tinggi header 3 kartu (`49px`) dan format angka `id-ID`, membuat lencana interaksi 1 baris (`whitespace-nowrap`), menggunakan `civic-crimson/*` menggantikan `red-50`/`red-200`, serta mengikat status domain ke `is_active`.
 
