@@ -20,8 +20,10 @@
           <!-- Form Pencarian Dokumen Publik -->
           <form
             role="search"
+            action="/informasi"
+            method="get"
             @submit.prevent="submitSearch"
-            class="print:hidden flex items-stretch gap-2 p-1.5 sm:p-2 bg-white border border-civic-outline rounded-lg focus-within:ring-2 focus-within:ring-civic-gold-accent focus-within:border-civic-emerald transition-colors max-w-xl"
+            class="print:hidden flex items-stretch gap-2 p-1.5 sm:p-2 bg-white border border-civic-outline rounded-lg has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-civic-gold-accent focus-within:border-civic-emerald transition-colors max-w-xl"
           >
             <label for="hero-search" class="sr-only">
               Cari dokumen publik PPID
@@ -32,13 +34,15 @@
             <input
               id="hero-search"
               v-model="searchQuery"
+              name="search"
               type="search"
               placeholder="Cari: APBD, LHKPN"
               class="min-w-0 flex-1 bg-transparent px-1 py-2 text-base text-civic-ink placeholder:text-civic-muted focus:outline-none"
             />
             <button
               type="submit"
-              class="shrink-0 whitespace-nowrap min-h-11 px-3.5 min-[360px]:px-4 sm:px-7 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest text-white rounded-md font-semibold text-xs sm:text-sm uppercase tracking-[0.06em] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
+              :disabled="isSubmitting"
+              class="shrink-0 whitespace-nowrap min-h-11 px-3.5 min-[360px]:px-4 sm:px-7 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest disabled:opacity-75 disabled:cursor-wait text-white rounded-md font-semibold text-xs sm:text-sm uppercase tracking-[0.06em] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
             >
               Cari
             </button>
@@ -180,13 +184,20 @@ defineProps<{
 
 const { scrollToSection } = useScrollTo();
 const searchQuery = ref("");
+const isSubmitting = ref(false);
 
-const submitSearch = () => {
-  const query = searchQuery.value.trim();
-  if (query) {
-    navigateTo({ path: "/informasi", query: { search: query } });
-    return;
+const submitSearch = async () => {
+  if (isSubmitting.value) return;
+  isSubmitting.value = true;
+  try {
+    const query = searchQuery.value.trim();
+    if (query) {
+      await navigateTo({ path: "/informasi", query: { search: query } });
+      return;
+    }
+    await navigateTo("/informasi");
+  } finally {
+    isSubmitting.value = false;
   }
-  navigateTo("/informasi");
 };
 </script>

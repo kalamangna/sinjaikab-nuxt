@@ -17,13 +17,11 @@
           <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-[42px] text-white print:text-civic-ink tracking-[-0.02em] leading-[1.12] max-w-4xl break-words">
             {{ dokumen.judul }}
           </h1>
-          <div class="print:hidden mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-civic-on-dark/90">
-            <span>{{ dokumen.organization ? dokumen.organization.name : 'Pemerintah Kabupaten Sinjai' }}</span>
-            <span aria-hidden="true">·</span>
-            <span class="font-mono font-medium tabular-nums">{{ formatDate(dokumen.published_at || dokumen.created_at) }}</span>
-            <span aria-hidden="true">·</span>
-            <span class="font-mono font-medium tabular-nums">{{ dokumen.views_count || 0 }} kali dilihat</span>
-          </div>
+          <ul class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-civic-on-dark/90 print:text-civic-muted">
+            <li class="text-pretty">{{ formatOrgName(dokumen.organization?.name) }}</li>
+            <li class="tabular-nums">{{ formatDate(dokumen.published_at || dokumen.created_at) }}</li>
+            <li class="tabular-nums">{{ dokumen.views_count || 0 }} kali dilihat</li>
+          </ul>
         </template>
 
         <!-- Error / Tidak Ditemukan -->
@@ -44,7 +42,7 @@
     </section>
 
     <!-- Main Content Area -->
-    <div class="bg-civic-paper py-8 md:py-12 pb-20 md:pb-24">
+    <div class="bg-civic-paper py-8 md:py-12 pb-10 md:pb-12">
       <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl relative z-20">
         
         <!-- KONDISI 1: ERROR / NOT FOUND -->

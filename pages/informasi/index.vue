@@ -30,7 +30,7 @@
       </div>
     </section>
 
-    <div class="bg-civic-paper py-8 md:py-12 pb-20 md:pb-24">
+    <div class="bg-civic-paper py-8 md:py-12 pb-10 md:pb-12">
         <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl relative z-20">
             <!-- Notifikasi -->
             <div v-if="notification.message" 
@@ -90,6 +90,7 @@
                             valueKey="value" 
                             placeholder="Semua Tahun"
                             aria-label="Filter berdasarkan tahun"
+                            :searchable="false"
                             @change="applyFilters"
                             class="w-full"
                         />
@@ -98,6 +99,7 @@
                     <div class="lg:col-span-3 min-w-0 relative" style="z-index: 47;">
                         <div class="relative">
                             <input 
+                                ref="searchInputRef"
                                 type="text" 
                                 v-model="filters.search" 
                                 @input="handleSearchInput"
@@ -123,7 +125,14 @@
                     </div>
 
                     <div class="sm:col-span-2 lg:col-span-1">
-                        <button type="button" @click="resetFilters" class="w-full h-11 px-4 lg:px-2 xl:px-4 bg-civic-surface hover:bg-civic-variant text-civic-ink rounded-lg transition-colors flex items-center justify-center gap-2 lg:gap-0 xl:gap-2 font-semibold text-sm border border-civic-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-1" title="Reset Filter" aria-label="Reset filter">
+                        <button
+                            type="button"
+                            :disabled="!canReset"
+                            @click="resetFilters()"
+                            class="w-full h-11 px-4 lg:px-2 xl:px-2 bg-civic-surface enabled:hover:bg-civic-variant active:bg-civic-line disabled:opacity-45 disabled:cursor-not-allowed text-civic-ink rounded-lg transition-colors flex items-center justify-center gap-2 lg:gap-0 xl:gap-1.5 font-semibold text-sm whitespace-nowrap border border-civic-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-1"
+                            title="Reset Filter"
+                            aria-label="Reset filter"
+                        >
                             <i class="fas fa-undo-alt text-xs" aria-hidden="true"></i>
                             <span class="lg:sr-only xl:not-sr-only">Reset</span>
                         </button>
@@ -134,7 +143,7 @@
                 <div class="flex items-center gap-3">
                     <h2 class="font-display text-2xl sm:text-3xl font-bold text-civic-ink tracking-[-0.015em]">Daftar Dokumen</h2>
                 </div>
-                <div v-if="!isLoading && totalItems > 0" class="text-xs text-civic-muted font-mono font-medium tabular-nums">
+                <div v-if="totalItems > 0" class="text-xs text-civic-muted tabular-nums transition-opacity" :class="{ 'opacity-60': isLoading }">
                     Menampilkan <span class="font-semibold text-civic-ink">{{ (currentPage - 1) * Number(filters.per_page) + 1 }}–{{ Math.min(currentPage * Number(filters.per_page), totalItems) }}</span> dari <span class="font-semibold text-civic-ink">{{ totalItems }}</span> dokumen
                 </div>
                 <div v-else-if="isLoading && totalItems === 0" class="h-4 w-44 bg-civic-surface rounded animate-pulse motion-reduce:animate-none"></div>
@@ -150,7 +159,7 @@
 
                     <!-- KONDISI 1: DATA DOKUMEN ADA -->
                     <template v-if="items.length > 0">
-                        <div class="hidden lg:block overflow-x-auto relative z-10 w-full">
+                        <div tabindex="0" role="region" aria-label="Daftar dokumen informasi publik" class="hidden lg:block overflow-x-auto relative z-10 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-gold-accent">
                             <table aria-label="Daftar dokumen informasi publik" class="w-full bg-transparent table-fixed min-w-[860px] lg:min-w-full">
                                 <thead>
                                     <tr class="bg-civic-surface border-b border-civic-line text-left">
@@ -159,7 +168,7 @@
                                         <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-40 xl:w-56">Kategori &amp; Jenis</th>
                                         <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-36 xl:w-52">Instansi</th>
                                         <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-28 xl:w-36 text-center">Tgl. Publikasi</th>
-                                        <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-16 text-center">Aksi</th>
+                                        <th scope="col" class="print:hidden py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-16 text-center">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-civic-line">
@@ -184,15 +193,15 @@
                                         </td>
                                         <td class="py-4 px-3 xl:px-4 whitespace-normal align-middle">
                                             <span class="block text-xs font-medium text-civic-muted leading-snug">
-                                                {{ dokumen.organization ? dokumen.organization.name : 'Pemerintah Kabupaten Sinjai' }}
+                                                {{ formatOrgName(dokumen.organization?.name) }}
                                             </span>
                                         </td>
                                         <td class="py-4 px-3 xl:px-4 text-center align-middle">
-                                            <span class="font-mono font-medium text-xs text-civic-muted tabular-nums whitespace-nowrap">
+                                            <span class="text-xs font-medium text-civic-muted tabular-nums whitespace-nowrap">
                                                 {{ formatDate(dokumen.published_at || dokumen.created_at) }}
                                             </span>
                                         </td>
-                                        <td class="py-4 px-3 xl:px-4 text-center align-middle">
+                                        <td class="print:hidden py-4 px-3 xl:px-4 text-center align-middle">
                                             <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="inline-flex items-center justify-center w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 bg-white hover:bg-civic-emerald text-civic-ink hover:text-white border border-civic-line hover:border-civic-emerald rounded-lg text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-1" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">
                                                 <i class="fas fa-eye" aria-hidden="true"></i>
                                             </NuxtLink>
@@ -205,12 +214,12 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:hidden relative z-10 gap-px bg-civic-line">
                             <div v-for="dokumen in items" :key="'mob-'+dokumen.id" class="bg-white p-4 sm:p-5 flex flex-col justify-between gap-3">
                                 <div class="space-y-2.5">
-                                    <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="block text-sm sm:text-base font-semibold text-civic-ink hover:text-civic-emerald transition-colors leading-snug">
+                                    <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="block text-sm sm:text-base font-semibold text-civic-ink hover:text-civic-emerald transition-colors leading-snug rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent">
                                         {{ dokumen.judul }}
                                     </NuxtLink>
               
                                     <div class="text-xs text-civic-muted font-medium">
-                                        {{ dokumen.organization ? dokumen.organization.name : 'Pemerintah Kabupaten Sinjai' }}
+                                        {{ formatOrgName(dokumen.organization?.name) }}
                                     </div>
 
                                     <div class="flex items-center gap-1.5 flex-wrap">
@@ -224,10 +233,10 @@
                                 </div>
 
                                 <div class="flex items-center justify-between gap-2 pt-3 border-t border-civic-line">
-                                    <span class="font-mono font-medium text-[11px] text-civic-muted tabular-nums">
+                                    <span class="text-[11px] font-medium text-civic-muted tabular-nums">
                                         {{ formatDate(dokumen.published_at || dokumen.created_at) }}
                                     </span>
-                                    <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="inline-flex items-center justify-center min-h-11 px-4 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest text-white rounded-lg text-xs font-semibold transition-colors gap-1.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">
+                                    <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="print:hidden inline-flex items-center justify-center min-h-11 px-4 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest text-white rounded-lg text-xs font-semibold transition-colors gap-1.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">
                                         <i class="fas fa-eye text-[11px]" aria-hidden="true"></i>
                                         <span>Lihat Detail</span>
                                     </NuxtLink>
@@ -297,7 +306,7 @@
                             <button
                                 v-if="hasActiveFilters"
                                 type="button"
-                                @click="resetFilters"
+                                @click="resetFilters(true)"
                                 class="mt-5 inline-flex items-center justify-center gap-2 min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
                             >
                                 <i class="fas fa-undo-alt text-xs" aria-hidden="true"></i>
@@ -307,7 +316,7 @@
                     </div>
                     
                     <!-- Pagination -->
-                    <div v-if="showPagination && visiblePages.length > 1" class="print:hidden relative z-10 px-4 py-5 border-t border-civic-line bg-civic-paper flex justify-center">
+                    <div v-if="showPagination && visiblePages.length > 1" class="print:hidden relative z-10 px-4 py-5 border-t border-civic-line bg-civic-paper flex justify-center transition-opacity" :class="{ 'opacity-60 pointer-events-none': isLoading }">
                         <nav class="inline-flex items-center gap-1.5 max-w-full overflow-x-auto" aria-label="Navigasi Halaman">
                             <button 
                                 type="button"
@@ -518,12 +527,22 @@ const filters = ref({
 // Pisahkan teks input dari query aktif agar permintaan API tidak terkirim di tiap ketikan
 const appliedSearch = ref(String(route.query.search || '').trim())
 
+const searchInputRef = ref(null)
+
 const hasActiveFilters = computed(() =>
   Boolean(
     filters.value.kategori ||
     filters.value.jenis_dokumen ||
     filters.value.tahun ||
     String(filters.value.search || '').trim()
+  )
+)
+
+const canReset = computed(() =>
+  Boolean(
+    hasActiveFilters.value ||
+    Number(filters.value.page) > 1 ||
+    String(filters.value.per_page || '10') !== '10'
   )
 )
 
@@ -549,6 +568,8 @@ const cleanFilters = computed(() => {
   return p
 })
 
+const cleanFiltersKey = computed(() => JSON.stringify(cleanFilters.value))
+
 const persistentKategoriJenis = useState('ppid-kategori-jenis', () => ({}))
 
 const { data, pending: isLoading, refresh } = useAsyncData(
@@ -558,7 +579,8 @@ const { data, pending: isLoading, refresh } = useAsyncData(
     timeout: 10000
   }),
   { 
-    watch: [cleanFilters], 
+    // Pantau string ter-serialisasi agar pergantian referensi objek filters tidak memicu fetch ganda
+    watch: [cleanFiltersKey], 
     server: false,
     transform: (res) => {
       if (!res) return res
@@ -578,6 +600,7 @@ const { data, pending: isLoading, refresh } = useAsyncData(
             slug: item.slug,
             kategori: item.kategori,
             jenis_dokumen: item.jenis_dokumen,
+            tahun: item.tahun,
             file_path: item.file_path,
             published_at: item.published_at,
             created_at: item.created_at,
@@ -612,13 +635,58 @@ const kategori_jenis = computed(() => {
   return persistentKategoriJenis.value || {}
 })
 
-const currentYear = new Date().getFullYear()
-const availableYears = Array.from({ length: currentYear - 2000 + 1 }, (_, i) => currentYear - i)
+const currentYear = Number(
+  new Intl.DateTimeFormat('en-US', { year: 'numeric', timeZone: 'Asia/Makassar' }).format(new Date())
+)
+const availableYears = useState('ppid-available-years', () => [])
+const yearsLoadFailed = ref(false)
 
-const tahunOptions = [
-  { label: 'Semua Tahun', value: '' },
-  ...availableYears.map(y => ({ label: y.toString(), value: y.toString() }))
-]
+const fetchAvailableYears = async () => {
+  if (!import.meta.client || availableYears.value.length > 0) return
+  try {
+    const res = await $fetch(getPpidApiUrl('informasi-pemkab'), {
+      params: { per_page: 100 },
+      timeout: 8000,
+    })
+    const rows = Array.isArray(res?.data?.data) ? res.data.data : []
+    const yearSet = new Set()
+    for (const row of rows) {
+      const y = String(row?.tahun || '').trim()
+      if (/^\d{4}$/.test(y)) yearSet.add(y)
+    }
+    if (yearSet.size > 0) {
+      availableYears.value = Array.from(yearSet).sort((a, b) => Number(b) - Number(a))
+    } else {
+      yearsLoadFailed.value = true
+    }
+  } catch {
+    yearsLoadFailed.value = true
+  }
+}
+
+onMounted(() => {
+  fetchAvailableYears()
+})
+
+const tahunOptions = computed(() => {
+  const yearSet = new Set(availableYears.value)
+  if (Array.isArray(items.value)) {
+    for (const item of items.value) {
+      const y = String(item?.tahun || '').trim()
+      if (/^\d{4}$/.test(y)) yearSet.add(y)
+    }
+  }
+  const activeYear = String(filters.value.tahun || '').trim()
+  if (/^\d{4}$/.test(activeYear)) yearSet.add(activeYear)
+  if (yearSet.size === 0 && yearsLoadFailed.value) {
+    for (let i = 0; i < 3; i++) yearSet.add(String(currentYear - i))
+  }
+  const sorted = Array.from(yearSet).sort((a, b) => Number(b) - Number(a))
+  return [
+    { label: 'Semua Tahun', value: '' },
+    ...sorted.map(y => ({ label: y, value: y }))
+  ]
+})
 
 const kategoriOptions = computed(() => {
     const opts = [{ label: 'Semua Kategori', value: '' }]
@@ -687,7 +755,6 @@ const lastPage = computed(() => {
 })
 
 const showPagination = computed(() => {
-  if (isLoading.value) return false
   if (!items.value || items.value.length === 0) return false
   if (totalItems.value <= perPageNumber.value) return false
   if (lastPage.value <= 1) return false
@@ -729,10 +796,10 @@ const scrollToTable = () => {
 
 let searchDebounceTimeout = null
 
-const applyFilters = (shouldScroll = true) => {
+const applyFilters = (shouldScroll = false) => {
   filters.value.page = 1
   updateRoute()
-  if (shouldScroll !== false) scrollToTable()
+  if (shouldScroll === true) scrollToTable()
 }
 
 const commitSearch = (shouldScroll = false) => {
@@ -764,7 +831,8 @@ const clearSearch = () => {
   commitSearch(false)
 }
 
-const resetFilters = () => {
+const resetFilters = (focusSearch = false) => {
+  if (!canReset.value) return
   if (searchDebounceTimeout) {
     clearTimeout(searchDebounceTimeout)
     searchDebounceTimeout = null
@@ -778,8 +846,12 @@ const resetFilters = () => {
     per_page: '10',
     page: 1
   }
-  updateRoute()
-  scrollToTable()
+  if (Object.keys(route.query).length > 0) {
+    updateRoute()
+  }
+  if (focusSearch) {
+    nextTick(() => searchInputRef.value?.focus())
+  }
 }
 
 const changePage = (p) => {
@@ -810,15 +882,26 @@ watch(
       searchDebounceTimeout = null
     }
     const nextSearch = String(newQuery.search || '')
-    appliedSearch.value = nextSearch.trim()
-    filters.value = {
-      kategori: newQuery.kategori || '',
-      jenis_dokumen: newQuery.jenis_dokumen || '',
-      tahun: newQuery.tahun || '',
+    const nextFilters = {
+      kategori: String(newQuery.kategori || ''),
+      jenis_dokumen: String(newQuery.jenis_dokumen || ''),
+      tahun: String(newQuery.tahun || ''),
       search: nextSearch,
-      per_page: newQuery.per_page || '10',
+      per_page: String(newQuery.per_page || '10'),
       page: Number(newQuery.page) || 1
     }
+    const current = filters.value
+    const isSame =
+      String(current.kategori || '') === nextFilters.kategori &&
+      String(current.jenis_dokumen || '') === nextFilters.jenis_dokumen &&
+      String(current.tahun || '') === nextFilters.tahun &&
+      String(current.search || '') === nextFilters.search &&
+      String(current.per_page || '10') === nextFilters.per_page &&
+      (Number(current.page) || 1) === nextFilters.page
+    if (isSame && appliedSearch.value === nextSearch.trim()) return
+
+    appliedSearch.value = nextSearch.trim()
+    filters.value = nextFilters
   },
   { deep: true }
 )

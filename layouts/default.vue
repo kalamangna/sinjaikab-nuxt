@@ -10,12 +10,15 @@
     <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
       <slot />
     </main>
+    <UiSectionDivider variant="to-footer" :sky="footerSky" />
     <LazyUiFooter />
   </div>
 </template>
 
 <script setup lang="ts">
 // Layout standar halaman publik Portal Pemerintah Kabupaten Sinjai
+const route = useRoute();
+const footerSky = computed(() => (route.path === "/" ? "surface" : "paper"));
 </script>
 
 <style>

@@ -130,11 +130,14 @@ const services = [
       :initial-news="homeNews?.items || []"
     />
     <SectionsExploreSinjai />
+    <UiSectionDivider variant="to-forest" />
     <SectionsVisionMission />
     <SectionsPriorityPrograms />
+    <UiSectionDivider variant="from-emerald" />
     <SectionsFeaturedBanners
       :initial-satudata="homeSatuData || { datasetCount: 0, themeCount: 0, themes: [] }"
     />
+    <UiSectionDivider variant="to-services" />
     <SectionsServices :services="services" />
     <SectionsEmergencyContacts />
     <AppPlugins />
