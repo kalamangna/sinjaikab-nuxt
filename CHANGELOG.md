@@ -1,9 +1,8 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+Semua perubahan penting pada proyek ini dicatat di sini.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+Format ini berpedoman pada [Keep a Changelog](https://keepachangelog.com/id/1.0.0/), dan penomoran versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
@@ -12,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Layanan Digital Berorientasi Warga (`pages/index.vue`, `components/sections/Services.vue`)**: Mengganti `Satu Data`, `SPBE`, dan `Portal ASN` dengan `MPP Online` (`mpp-online.sinjaikab.go.id`), `RSUD Sinjai` (`rsud.sinjaikab.go.id`), dan `Bapenda` (`bapendana.sinjaikab.go.id`), memakai URL efektif `ppid.sinjaikab.go.id`, menyusun ulang dua baris layanan (layanan harian warga di baris 1, transparansi/hukum/kelembagaan di baris 2), dan memadatkan subjudul menjadi 1–2 kata.
 - **Kartu `SP4N LAPOR` (`components/sections/Services.vue`)**: Memadatkan judul ke `SP4N LAPOR`, deskripsi ke `Pengaduan layanan publik Pemkab Sinjai.`, padding `p-6`, dan `gap-6` agar tinggi sejajar grid kiri (`~250px`), menambahkan `active:bg-civic-emerald`, serta menampilkan `https://lapor.go.id/` pada mode cetak.
 - **Kotak CTA Portal Investasi (`components/sections/FeaturedBanners.vue`)**: Memperbarui subjudul berdasarkan isi live menjadi `Dokumen kajian, IPRO, dan peta potensi investasi.`, memendekkan label tombol menjadi `Buka Portal` (dengan `sr-only`: `Investasi (buka di tab baru)`), menambahkan `active:bg-civic-forest`, dan memindahkan `print:hidden` ke pembungkus kotak.
-- **Penyempurnaan `HeritageVector.vue` (`components/ui/HeritageVector.vue`)**: Menyebar ulang 9 pulau di `pulau-sembilan` dengan kontras lebih jelas sepanjang `y=162`, memindahkan dermaga kayu Larea-rea menjorok lurus dari pantai tengah ke laut depan lengkap dengan papan dan riak air, serta menghapus matahari dari `balangnipa` agar hanya tampil di dua ilustrasi pesisir/bahari (`tongke-tongke` dan `pulau-sembilan`).
+- **Pembaruan `HeritageVector.vue` (`components/ui/HeritageVector.vue`)**: Menyebar ulang 9 pulau di `pulau-sembilan` dengan kontras lebih jelas sepanjang `y=162`, memindahkan dermaga kayu Larea-rea menjorok lurus dari pantai tengah ke laut depan lengkap dengan papan dan riak air, serta menghapus matahari dari `balangnipa` agar hanya tampil di dua ilustrasi pesisir/bahari (`tongke-tongke` dan `pulau-sembilan`).
 
 ### Diperbaiki
 - **Posisi dan Garis Pembatas Seksi (`components/ui/SectionDivider.vue`, `components/sections/Services.vue`)**: Memindahkan `karampuang` rata tepi kiri layar agar selang-seling kiri–kanan dengan `pulau-sembilan`, `tongke-tongke`, dan `balangnipa`, menyelaraskan margin kanan `balangnipa` dengan padding kolom `Footer`/`EmergencyContacts` (`md:mr-6 xl:mr-[max(2rem,calc((100%-80rem)/2+2rem))]`), serta mengubah `border-b` `Services.vue` menjadi `print:border-b` agar garis merah `EmergencyContacts` tampil tunggal.
