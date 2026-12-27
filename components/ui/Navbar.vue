@@ -1,6 +1,6 @@
 <template>
   <header
-    class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-civic-line pt-[env(safe-area-inset-top)]"
+    class="print:hidden fixed top-0 left-0 right-0 z-50 bg-white border-b border-civic-line pt-[env(safe-area-inset-top)]"
     @keydown.escape="closeMobileMenu(true)"
   >
     <!-- Utility Bar Institusional (Desktop) -->

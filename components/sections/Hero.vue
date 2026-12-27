@@ -1,7 +1,7 @@
 <template>
   <section
     aria-label="Pengantar Portal Resmi Pemkab Sinjai"
-    class="bg-civic-surface-low border-b border-civic-line pt-[calc(4rem+1.25rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+1.75rem+env(safe-area-inset-top))] pb-8 md:pb-10"
+    class="bg-civic-surface-low print:bg-white border-b border-civic-line pt-[calc(4rem+1.25rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+1.75rem+env(safe-area-inset-top))] pb-8 md:pb-10 print:pt-6 print:pb-6"
   >
     <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl flex flex-col gap-6 md:gap-8">
       <!-- Grid Utama Hero: Pesan & Pencarian (Kiri) + Foto Pimpinan Resmi (Kanan) -->

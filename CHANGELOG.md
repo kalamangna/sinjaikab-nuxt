@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Diubah
+- **Adaptasi Sentuh, Safe-Area, dan Cetak (`components/ui/Navbar.vue`, `components/ui/Footer.vue`, `components/sections/Hero.vue`, `components/sections/LatestDocuments.vue`, `components/sections/FeaturedBanners.vue`, `pages/informasi/index.vue`)**: Menyembunyikan header tetap dan tautan aksi saat cetak (`print:hidden`), merapikan padding dan latar putih cetak di `Hero.vue`, `Footer.vue`, dan `/informasi`, menaikkan `pb` mobile footer menjadi `max(5rem, calc(4.5rem + env(safe-area-inset-bottom)))` agar copyright tidak tertutup tombol widget `a11y-sinjaikab`, menaikkan target sentuh tautan fallback `Buka Humas Sinjai` ke `min-h-11`, serta menambahkan feedback `:active` pada kartu berita.
+
 ### Ditambahkan
 - **Strip Warisan Budaya Takbenda (`components/sections/ExploreSinjai.vue`)**: Menampilkan empat penetapan WBTb Indonesia di bawah kartu wisata (`Marrimpa Salo` 2018, `Mappogau Sihanua` 2018, `Massulo Beppa` 2019, `Laha' Bete Sinjai` 2021) pada grid hairline `lg:grid-cols-4`, sambil menyatukan label `WBTb 2018` pada kartu `Saoraja Karampuang` agar tidak ada entri duplikat.
 

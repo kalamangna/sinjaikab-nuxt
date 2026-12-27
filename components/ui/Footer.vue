@@ -1,30 +1,30 @@
 <template>
-  <footer class="bg-civic-ink-soft text-civic-on-dark pt-14 md:pt-16 pb-[max(2rem,env(safe-area-inset-bottom))]">
+  <footer class="bg-civic-ink-soft text-civic-on-dark print:bg-white print:text-civic-ink print:border-t print:border-civic-line pt-14 md:pt-16 print:pt-6 pb-[max(5rem,calc(4.5rem+env(safe-area-inset-bottom)))] md:pb-[max(2rem,env(safe-area-inset-bottom))] print:pb-4">
     <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
-      <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-12 md:mb-14">
+      <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-12 md:mb-14 print:mb-6">
         <!-- Brand & Alamat -->
         <div class="lg:col-span-4">
           <NuxtLink
             to="/"
             @click.prevent="handleNavClick('/')"
-            class="inline-flex items-center mb-5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2 focus-visible:ring-offset-civic-ink-soft"
+            class="print:hidden inline-flex items-center mb-5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2 focus-visible:ring-offset-civic-ink-soft"
           >
             <UiBrandMark variant="dark" loading="lazy" />
           </NuxtLink>
 
-          <ul class="space-y-3 text-sm text-civic-on-dark/90 max-w-sm">
+          <ul class="space-y-3 text-sm text-civic-on-dark/90 print:text-civic-muted max-w-sm">
             <li class="flex items-start gap-2.5 leading-relaxed">
-              <AppIcon name="location-dot" class="text-civic-sage-light mt-1 shrink-0 text-sm" />
+              <AppIcon name="location-dot" class="text-civic-sage-light print:text-civic-emerald mt-1 shrink-0 text-sm" />
               <span>
                 Kantor Bupati Sinjai, Jl. Tanassang, Kel. Alehanuae, Kec. Sinjai Utara,
                 Kab. Sinjai, Sulawesi Selatan 92615
               </span>
             </li>
             <li class="flex items-center gap-2.5">
-              <AppIcon name="envelope" class="text-civic-sage-light shrink-0 text-sm" />
+              <AppIcon name="envelope" class="text-civic-sage-light print:text-civic-emerald shrink-0 text-sm" />
               <a
                 href="mailto:info@sinjaikab.go.id"
-                class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 text-civic-on-dark/90 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
+                class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 text-civic-on-dark/90 print:text-civic-ink hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
               >
                 info@sinjaikab.go.id
               </a>
@@ -33,7 +33,7 @@
         </div>
 
         <!-- Tautan Cepat (Portal Eksternal) -->
-        <nav aria-label="Tautan cepat" class="lg:col-span-4">
+        <nav aria-label="Tautan cepat" class="print:hidden lg:col-span-4">
           <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-civic-gold-accent mb-4">
             Tautan Cepat
           </h2>
@@ -53,7 +53,7 @@
         </nav>
 
         <!-- Media Sosial -->
-        <div class="md:col-span-2 lg:col-span-4 lg:flex lg:flex-col lg:items-end">
+        <div class="print:hidden md:col-span-2 lg:col-span-4 lg:flex lg:flex-col lg:items-end">
           <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-civic-gold-accent mb-4">
             Media Sosial
           </h2>
@@ -74,12 +74,12 @@
       </div>
 
       <div
-        class="pt-6 border-t border-white/15 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-civic-on-dark/80"
+        class="pt-6 border-t border-white/15 print:border-civic-line flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-civic-on-dark/80 print:text-civic-muted"
       >
-        <p class="font-mono font-medium tabular-nums text-civic-gold-accent">
+        <p class="font-mono font-medium tabular-nums text-civic-gold-accent print:text-civic-ink">
           &copy; {{ currentYear }} Pemerintah Kabupaten Sinjai
         </p>
-        <p class="text-civic-on-dark/80">
+        <p class="text-civic-on-dark/80 print:text-civic-muted">
           Dinas Komunikasi, Informatika dan Persandian
         </p>
       </div>
