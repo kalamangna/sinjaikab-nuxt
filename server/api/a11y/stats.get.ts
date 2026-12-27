@@ -15,7 +15,7 @@ export default defineEventHandler(async (event) => {
   if (!expectedSecret) {
     throw createError({
       statusCode: 503,
-      statusMessage: 'Kunci admin aksesibilitas belum dikonfigurasi pada server',
+      statusMessage: 'Kunci akses belum diatur di server.',
     });
   }
 
@@ -24,7 +24,7 @@ export default defineEventHandler(async (event) => {
   if (!providedKey || !safeEqual(providedKey, expectedSecret)) {
     throw createError({
       statusCode: 401,
-      statusMessage: 'Kunci otorisasi tidak valid',
+      statusMessage: 'Kunci akses salah.',
     });
   }
 

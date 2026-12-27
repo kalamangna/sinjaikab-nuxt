@@ -2,6 +2,15 @@
 import { isAllowedTelemetryDomain, normalizeDomain, recordTelemetry } from '../../utils/supabase';
 
 const ALLOWED_EVENT_TYPES = new Set(['impression', 'modal_open', 'feature_toggle', 'reset']);
+const ALLOWED_FEATURE_NAMES = new Set([
+  'dyslexiaFont',
+  'contrast',
+  'textSize',
+  'textSpacing',
+  'highlightLinks',
+  'cursor',
+  'pauseAnimations',
+]);
 
 export default defineEventHandler(async (event) => {
   // Enable CORS for all host websites embedding the widget
@@ -28,9 +37,31 @@ export default defineEventHandler(async (event) => {
       return '';
     }
 
-    if (body.type !== undefined && !ALLOWED_EVENT_TYPES.has(String(body.type))) {
+    const eventType = body.type !== undefined ? String(body.type) : 'impression';
+    if (!ALLOWED_EVENT_TYPES.has(eventType)) {
       setResponseStatus(event, 204);
       return '';
+    }
+
+    // Tolak nama fitur tak dikenal agar sampel 300 interaksi tidak tercemar spam
+    let cleanFeature: string | undefined;
+    let cleanValue: string | undefined;
+    if (body.feature !== undefined && body.feature !== null && body.feature !== '') {
+      const candidate = String(body.feature).trim();
+      if (!ALLOWED_FEATURE_NAMES.has(candidate)) {
+        setResponseStatus(event, 204);
+        return '';
+      }
+      cleanFeature = candidate;
+    } else if (eventType === 'feature_toggle') {
+      setResponseStatus(event, 204);
+      return '';
+    }
+
+    if (body.value !== undefined && body.value !== null) {
+      if (typeof body.value === 'string' || typeof body.value === 'number' || typeof body.value === 'boolean') {
+        cleanValue = String(body.value).trim().slice(0, 64);
+      }
     }
 
     const cleanDomain = normalizeDomain(body.domain);
@@ -40,8 +71,13 @@ export default defineEventHandler(async (event) => {
       return '';
     }
 
-    body.domain = cleanDomain;
-    await recordTelemetry(body);
+    await recordTelemetry({
+      domain: cleanDomain,
+      path: cleanPath,
+      type: eventType as 'impression' | 'modal_open' | 'feature_toggle' | 'reset',
+      feature: cleanFeature,
+      value: cleanValue,
+    });
     setResponseStatus(event, 204);
     return '';
   } catch {

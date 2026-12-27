@@ -4,6 +4,7 @@ import '~/assets/css/fontawesome.css';
 const accessKey = ref('');
 const isAuthenticated = ref(false);
 const authError = ref('');
+const refreshError = ref('');
 const loading = ref(false);
 const stats = ref<any>(null);
 const lastUpdated = ref('');
@@ -18,7 +19,7 @@ onMounted(() => {
 
 async function handleLogin() {
   if (!accessKey.value.trim()) {
-    authError.value = 'Kunci akses wajib diisi.';
+    authError.value = 'Isi kunci akses.';
     return;
   }
   authError.value = '';
@@ -28,6 +29,7 @@ async function handleLogin() {
 async function fetchStats() {
   loading.value = true;
   authError.value = '';
+  refreshError.value = '';
   try {
     const res: any = await $fetch(`/api/a11y/stats?_t=${Date.now()}`, {
       headers: {
@@ -42,16 +44,24 @@ async function fetchStats() {
       sessionStorage.setItem('a11y_admin_key', accessKey.value.trim());
     }
   } catch (err: any) {
-    isAuthenticated.value = false;
     const status = err?.statusCode || err?.response?.status;
+    const isAuthFailure = status === 401 || status === 403 || status === 503;
+
+    let message = err.data?.statusMessage || 'Data gagal dimuat. Periksa koneksi lalu coba lagi.';
     if (status === 401 || status === 403) {
-      authError.value = 'Kunci akses salah. Periksa kunci lalu ulangi.';
+      message = 'Kunci akses salah. Coba lagi.';
     } else if (status === 503) {
-      authError.value = err.data?.statusMessage || 'Kunci admin belum diatur di server.';
-    } else {
-      authError.value = err.data?.statusMessage || 'Gagal terhubung ke server. Coba lagi.';
+      message = err.data?.statusMessage || 'Kunci akses belum diatur di server.';
     }
-    sessionStorage.removeItem('a11y_admin_key');
+
+    // Pertahankan sesi dan data lama saat gangguan jaringan/5xx sementara
+    if (isAuthenticated.value && !isAuthFailure) {
+      refreshError.value = message;
+    } else {
+      isAuthenticated.value = false;
+      authError.value = message;
+      sessionStorage.removeItem('a11y_admin_key');
+    }
   } finally {
     loading.value = false;
   }
@@ -60,7 +70,12 @@ async function fetchStats() {
 function handleLogout() {
   isAuthenticated.value = false;
   accessKey.value = '';
+  refreshError.value = '';
   sessionStorage.removeItem('a11y_admin_key');
+}
+
+function formatNumber(value: unknown) {
+  return new Intl.NumberFormat('id-ID').format(Number(value) || 0);
 }
 
 function formatDate(isoStr: string) {
@@ -123,7 +138,7 @@ function getEventDescription(event: any) {
   if (type === 'feature_toggle') {
     const featName = getFeatureLabel(feat);
     const detail = val && val !== 'true' ? `: ${val}` : '';
-    return { label: `${featName}${detail}`, badge: 'bg-red-50 text-civic-crimson border-red-200' };
+    return { label: `${featName}${detail}`, badge: 'bg-civic-crimson/5 text-civic-crimson border-civic-crimson/25' };
   }
   return { label: type || 'Interaksi', badge: 'bg-civic-surface text-civic-muted border-civic-line' };
 }
@@ -160,8 +175,8 @@ const sortedFeatureList = computed(() => {
     </a>
     <!-- Header -->
     <header class="bg-white border-b border-civic-line sticky top-0 z-30 pt-[env(safe-area-inset-top)]">
-      <div class="max-w-5xl mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] h-16 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
+      <div class="max-w-5xl mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] h-16 flex items-center justify-between gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
           <picture class="shrink-0">
             <source srcset="/sinjai.webp" type="image/webp" />
             <img src="/sinjai.png" width="32" height="32" alt="Lambang Daerah Sinjai" class="h-8 w-auto object-contain" decoding="async" />
@@ -174,10 +189,10 @@ const sortedFeatureList = computed(() => {
           </div>
         </div>
 
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="flex items-center gap-1 sm:gap-2 shrink-0">
           <a
             href="/"
-            class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 [@media(pointer:fine)]:min-h-10 [@media(pointer:fine)]:min-w-0 px-3 text-xs font-semibold text-civic-muted hover:text-civic-ink hover:bg-civic-surface rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
+            class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 [@media(pointer:fine)]:min-h-10 [@media(pointer:fine)]:min-w-10 px-2 sm:px-3 text-xs font-semibold text-civic-muted hover:text-civic-ink hover:bg-civic-surface rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
           >
             <i class="fa-solid fa-arrow-left text-[10px]" aria-hidden="true"></i>
             <span class="sr-only sm:not-sr-only">Beranda</span>
@@ -189,7 +204,7 @@ const sortedFeatureList = computed(() => {
               @click="fetchStats"
               :disabled="loading"
               :aria-busy="loading ? 'true' : 'false'"
-              class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 [@media(pointer:fine)]:min-h-10 [@media(pointer:fine)]:min-w-0 px-3 text-xs font-semibold text-civic-ink bg-white hover:bg-civic-surface border border-civic-line rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
+              class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 [@media(pointer:fine)]:min-h-10 [@media(pointer:fine)]:min-w-10 px-2 sm:px-3 text-xs font-semibold text-civic-ink bg-white hover:bg-civic-surface border border-civic-line rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
               title="Segarkan data"
             >
               <i :class="['fa-solid fa-rotate-right text-[11px]', loading ? 'animate-spin motion-reduce:animate-none text-civic-emerald' : '']" aria-hidden="true"></i>
@@ -198,7 +213,7 @@ const sortedFeatureList = computed(() => {
             <button
               type="button"
               @click="handleLogout"
-              class="inline-flex items-center justify-center min-h-11 [@media(pointer:fine)]:min-h-10 px-2.5 sm:px-3 text-xs font-semibold text-civic-crimson hover:bg-red-50 border border-red-200 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
+              class="inline-flex items-center justify-center min-h-11 [@media(pointer:fine)]:min-h-10 px-2.5 sm:px-3 text-xs font-semibold text-civic-crimson hover:bg-civic-crimson/5 border border-civic-crimson/25 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
             >
               Keluar
             </button>
@@ -208,28 +223,28 @@ const sortedFeatureList = computed(() => {
     </header>
 
     <!-- Konten Utama -->
-    <main id="main-content" tabindex="-1" class="max-w-5xl mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] pt-8 pb-[max(2rem,env(safe-area-inset-bottom))] focus:outline-none">
+    <main id="main-content" tabindex="-1" class="max-w-5xl mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] pt-8 pb-[max(5rem,env(safe-area-inset-bottom))] focus:outline-none">
       <!-- Form Kunci Akses -->
       <div v-if="!isAuthenticated" class="max-w-sm mx-auto my-12 bg-white border border-civic-line rounded-xl p-6">
-        <h2 class="font-sans text-lg font-bold text-civic-ink text-center mb-1">Kunci Akses Admin</h2>
-        <p class="text-xs text-civic-muted text-center mb-5">Masukkan kunci akses untuk melihat data pemakaian widget.</p>
+        <h2 class="font-sans text-lg font-bold text-civic-ink text-center mb-1">Akses Statistik</h2>
+        <p class="text-xs text-civic-muted text-center mb-5">Masukkan kunci akses untuk melihat data widget.</p>
 
         <form @submit.prevent="handleLogin" class="space-y-3">
           <div>
-            <label for="a11y-access-key" class="sr-only">Kunci Akses Admin</label>
+            <label for="a11y-access-key" class="block text-xs font-semibold text-civic-ink mb-1.5">Kunci akses</label>
             <input
               id="a11y-access-key"
               v-model="accessKey"
               type="password"
-              placeholder="Kunci akses"
+              autocomplete="current-password"
               :aria-invalid="authError ? 'true' : undefined"
               :aria-describedby="authError ? 'a11y-access-key-error' : undefined"
-              class="w-full min-h-11 px-3.5 text-base sm:text-sm rounded-lg border border-civic-outline bg-white text-civic-ink placeholder:text-civic-muted focus:outline-none focus:border-civic-emerald focus:ring-2 focus:ring-civic-gold-accent/40 transition-colors"
+              class="w-full min-h-11 px-3.5 text-base sm:text-sm rounded-lg border border-civic-outline bg-white text-civic-ink focus:outline-none focus:border-civic-emerald focus:ring-2 focus:ring-civic-gold-accent/40 transition-colors"
               required
             />
           </div>
 
-          <p v-if="authError" id="a11y-access-key-error" role="alert" class="text-xs text-civic-crimson bg-red-50 border border-red-200 rounded-md p-2.5 text-center">
+          <p v-if="authError" id="a11y-access-key-error" role="alert" class="text-xs text-civic-crimson bg-civic-crimson/5 border border-civic-crimson/25 rounded-md p-2.5 text-center">
             {{ authError }}
           </p>
 
@@ -248,63 +263,83 @@ const sortedFeatureList = computed(() => {
 
       <!-- Tampilan Data -->
       <div v-else class="space-y-6">
-        <!-- 4 Metrik Ringkas -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-civic-line border border-civic-line rounded-lg overflow-hidden">
-          <div class="bg-white p-4 sm:p-5">
-            <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Website Terpasang</span>
-            <div class="mt-2 flex items-baseline gap-1.5">
-              <span class="text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums tracking-[-0.02em]">{{ stats?.totalDomains || 0 }}</span>
-              <span class="text-xs text-civic-muted">domain</span>
-            </div>
-          </div>
-
-          <div class="bg-white p-4 sm:p-5">
-            <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Total Tayangan</span>
-            <div class="mt-2 flex items-baseline gap-1.5">
-              <span class="text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums tracking-[-0.02em]">{{ stats?.totalImpressions || 0 }}</span>
-              <span class="text-xs text-civic-muted">kali</span>
-            </div>
-          </div>
-
-          <div class="bg-white p-4 sm:p-5">
-            <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Buka Panel</span>
-            <div class="mt-2 flex items-baseline gap-1.5">
-              <span class="text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums tracking-[-0.02em]">{{ stats?.totalModalOpens || 0 }}</span>
-              <span class="text-xs text-civic-muted">interaksi</span>
-            </div>
-          </div>
-
-          <div class="bg-white p-4 sm:p-5">
-            <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Fitur Digunakan</span>
-            <div class="mt-2 flex items-baseline gap-1.5">
-              <span class="text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums tracking-[-0.02em]">{{ totalFeatureUsage }}</span>
-              <span class="text-xs text-civic-muted">aktivasi</span>
-            </div>
-          </div>
+        <div
+          v-if="refreshError"
+          role="alert"
+          class="flex items-center justify-between gap-3 text-xs text-civic-crimson bg-civic-crimson/5 border border-civic-crimson/25 rounded-lg px-4 py-2.5"
+        >
+          <span>{{ refreshError }}</span>
+          <button
+            type="button"
+            @click="refreshError = ''"
+            aria-label="Tutup pesan galat"
+            class="shrink-0 min-h-8 min-w-8 inline-flex items-center justify-center rounded hover:bg-civic-crimson/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson"
+          >
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
         </div>
 
-        <!-- Grid: Distribusi Fitur & Website Terpasang -->
+        <!-- 4 Metrik Ringkas -->
+        <div class="space-y-2">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-civic-line border border-civic-line rounded-lg overflow-hidden">
+            <div class="bg-white p-4 sm:p-5">
+              <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Domain Terpasang</span>
+              <div class="mt-2 flex items-baseline gap-1.5">
+                <span class="text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums tracking-[-0.02em]">{{ formatNumber(stats?.totalDomains) }}</span>
+                <span class="text-xs text-civic-muted">domain</span>
+              </div>
+            </div>
+
+            <div class="bg-white p-4 sm:p-5">
+              <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Tayangan</span>
+              <div class="mt-2 flex items-baseline gap-1.5">
+                <span class="text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums tracking-[-0.02em]">{{ formatNumber(stats?.totalImpressions) }}</span>
+                <span class="text-xs text-civic-muted">kali</span>
+              </div>
+            </div>
+
+            <div class="bg-white p-4 sm:p-5">
+              <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Buka Panel</span>
+              <div class="mt-2 flex items-baseline gap-1.5">
+                <span class="text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums tracking-[-0.02em]">{{ formatNumber(stats?.totalModalOpens) }}</span>
+                <span class="text-xs text-civic-muted">kali</span>
+              </div>
+            </div>
+
+            <div class="bg-white p-4 sm:p-5">
+              <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Pemakaian Fitur</span>
+              <div class="mt-2 flex items-baseline gap-1.5">
+                <span class="text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums tracking-[-0.02em]">{{ formatNumber(totalFeatureUsage) }}</span>
+                <span class="text-xs text-civic-muted">kali</span>
+              </div>
+            </div>
+          </div>
+          <p v-if="stats?.totalEventsSampled" class="text-xs text-civic-muted">
+            Buka Panel, Pemakaian Fitur, dan Preferensi Fitur memakai sampel {{ formatNumber(stats.totalEventsSampled) }} interaksi terakhir.
+          </p>
+        </div>
+
+        <!-- Grid: Preferensi Fitur & Daftar Domain -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="bg-white border border-civic-line rounded-lg overflow-hidden flex flex-col">
             <div class="px-5 py-3.5 border-b border-civic-line bg-civic-surface">
               <h2 class="font-sans text-sm font-bold text-civic-ink">Preferensi Fitur</h2>
-              <p class="text-xs text-civic-muted mt-0.5">Jumlah pemakaian tiap fitur widget</p>
             </div>
 
             <div class="p-5 flex-1 flex flex-col justify-center">
               <div v-if="!sortedFeatureList.length" class="text-center py-6 text-civic-muted text-xs">
-                Belum ada penggunaan fitur.
+                Belum ada fitur tercatat.
               </div>
               <div v-else class="space-y-3.5">
                 <div v-for="item in sortedFeatureList" :key="item.key" class="space-y-1">
                   <div class="flex items-center justify-between text-xs">
                     <span class="font-medium text-civic-ink">{{ item.label }}</span>
-                    <span class="text-civic-muted text-[11px] tabular-nums">{{ item.count }}x ({{ item.percentage }}%)</span>
+                    <span class="text-civic-muted text-[11px] tabular-nums whitespace-nowrap">{{ formatNumber(item.count) }}x ({{ item.percentage }}%)</span>
                   </div>
                   <div aria-hidden="true" class="w-full bg-civic-surface rounded-full h-1.5 overflow-hidden">
                     <div
-                      class="bg-civic-emerald h-1.5 rounded-full transition-all duration-500"
-                      :style="{ width: `${item.percentage}%` }"
+                      class="bg-civic-emerald h-1.5 w-full rounded-full origin-left transition-transform duration-500 motion-reduce:transition-none"
+                      :style="{ transform: `scaleX(${item.percentage / 100})` }"
                     ></div>
                   </div>
                 </div>
@@ -313,16 +348,13 @@ const sortedFeatureList = computed(() => {
           </div>
 
           <div class="lg:col-span-2 bg-white border border-civic-line rounded-lg overflow-hidden flex flex-col">
-            <div class="px-5 py-3.5 border-b border-civic-line bg-civic-surface flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
-              <div>
-                <h2 class="font-sans text-sm font-bold text-civic-ink">Website Terpasang</h2>
-                <p class="text-xs text-civic-muted mt-0.5">Domain yang memuat widget</p>
-              </div>
-              <span class="font-mono font-medium text-[11px] text-civic-muted tabular-nums shrink-0">Diperbarui {{ lastUpdated }}</span>
+            <div class="px-5 py-3.5 border-b border-civic-line bg-civic-surface flex items-center justify-between gap-2">
+              <h2 class="font-sans text-sm font-bold text-civic-ink truncate">Daftar Domain</h2>
+              <span role="status" aria-live="polite" class="font-mono font-medium text-[11px] text-civic-muted tabular-nums whitespace-nowrap shrink-0">Diperbarui {{ lastUpdated }}</span>
             </div>
 
-            <div class="overflow-x-auto flex-1">
-              <table aria-label="Daftar website terpasang" class="w-full min-w-[480px] text-left text-xs text-civic-ink">
+            <div tabindex="0" role="region" aria-label="Daftar domain" class="overflow-x-auto flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald">
+              <table aria-label="Daftar domain" class="w-full min-w-[480px] text-left text-xs text-civic-ink">
                 <thead class="text-[11px] uppercase bg-civic-paper text-civic-muted font-semibold border-b border-civic-line">
                   <tr>
                     <th scope="col" class="px-5 py-3">Domain</th>
@@ -334,7 +366,7 @@ const sortedFeatureList = computed(() => {
                 <tbody class="divide-y divide-civic-line">
                   <tr v-if="!stats?.domains?.length">
                     <td colspan="4" class="text-center py-8 text-civic-muted text-xs">
-                      Belum ada website terdaftar.
+                      Belum ada domain yang mengirim data.
                     </td>
                   </tr>
                   <tr
@@ -354,16 +386,27 @@ const sortedFeatureList = computed(() => {
                       </a>
                     </td>
                     <td class="px-4 py-3">
-                      <span class="inline-flex items-center gap-1.5 text-xs text-civic-emerald font-semibold">
-                        <span class="w-1.5 h-1.5 rounded-full bg-civic-emerald" aria-hidden="true"></span>
-                        Aktif
+                      <span
+                        :class="[
+                          'inline-flex items-center gap-1.5 text-xs font-semibold',
+                          dom.is_active === false ? 'text-civic-muted' : 'text-civic-emerald'
+                        ]"
+                      >
+                        <span
+                          :class="[
+                            'w-1.5 h-1.5 rounded-full',
+                            dom.is_active === false ? 'bg-civic-muted' : 'bg-civic-emerald'
+                          ]"
+                          aria-hidden="true"
+                        ></span>
+                        {{ dom.is_active === false ? 'Nonaktif' : 'Aktif' }}
                       </span>
                     </td>
                     <td class="px-4 py-3 text-[11px] text-civic-muted tabular-nums whitespace-nowrap">
                       {{ formatDate(dom.last_active_at) }}
                     </td>
                     <td class="px-5 py-3 text-right font-semibold text-civic-ink tabular-nums">
-                      {{ dom.total_impressions || 1 }}
+                      {{ formatNumber(dom.total_impressions) }}
                     </td>
                   </tr>
                 </tbody>
@@ -376,13 +419,13 @@ const sortedFeatureList = computed(() => {
         <div class="bg-white border border-civic-line rounded-lg overflow-hidden">
           <div class="px-5 py-3.5 border-b border-civic-line bg-civic-surface flex items-center justify-between gap-2">
             <div>
-              <h2 class="font-sans text-sm font-bold text-civic-ink">Riwayat Interaksi Terkini</h2>
+              <h2 class="font-sans text-sm font-bold text-civic-ink">Riwayat Interaksi</h2>
             </div>
-            <span class="text-[11px] text-civic-muted tabular-nums shrink-0">30 interaksi terakhir</span>
+            <span class="text-[11px] text-civic-muted tabular-nums shrink-0">30 terakhir</span>
           </div>
 
-          <div class="overflow-x-auto">
-            <table aria-label="Riwayat interaksi terkini" class="w-full min-w-[520px] text-left text-xs text-civic-ink">
+          <div tabindex="0" role="region" aria-label="Riwayat interaksi" class="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald">
+            <table aria-label="Riwayat interaksi" class="w-full min-w-[520px] text-left text-xs text-civic-ink">
               <thead class="text-[11px] uppercase bg-civic-paper text-civic-muted font-semibold border-b border-civic-line">
                 <tr>
                   <th scope="col" class="px-5 py-3 w-28">Waktu</th>
@@ -394,15 +437,15 @@ const sortedFeatureList = computed(() => {
               <tbody class="divide-y divide-civic-line">
                 <tr v-if="!stats?.recentEvents?.length">
                   <td colspan="4" class="text-center py-8 text-civic-muted text-xs">
-                    Belum ada interaksi.
+                    Belum ada interaksi tercatat.
                   </td>
                 </tr>
                 <tr
                   v-for="(evt, idx) in stats?.recentEvents"
-                  :key="idx"
+                  :key="evt.id || `${evt.created_at}-${evt.domain}-${idx}`"
                   class="hover:bg-civic-paper transition-colors"
                 >
-                  <td class="px-5 py-2.5 text-civic-muted text-[11px] tabular-nums whitespace-nowrap">
+                  <td class="px-5 py-2.5 text-civic-muted text-[11px] tabular-nums whitespace-nowrap" :title="formatDate(evt.created_at)">
                     {{ formatRelativeTime(evt.created_at) }}
                   </td>
                   <td class="px-4 py-2.5 font-medium text-civic-ink whitespace-nowrap">
@@ -411,7 +454,7 @@ const sortedFeatureList = computed(() => {
                   <td class="px-4 py-2.5">
                     <span
                       :class="[
-                        'inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium border',
+                        'inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium border whitespace-nowrap',
                         getEventDescription(evt).badge
                       ]"
                     >

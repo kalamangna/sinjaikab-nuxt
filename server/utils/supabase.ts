@@ -11,6 +11,7 @@ interface TelemetryPayload {
 }
 
 // In-memory fallback cache when Supabase credentials are not configured yet
+const MAX_MEMORY_DOMAINS = 200;
 const memoryDomains = new Map<string, { domain: string; first_seen_at: string; last_active_at: string; total_impressions: number }>();
 const memoryEvents: Array<TelemetryPayload & { created_at: string; id: number }> = [];
 let eventIdCounter = 1;
@@ -65,6 +66,8 @@ export async function recordTelemetry(payload: TelemetryPayload) {
 
   const cleanDomain = normalizeDomain(payload.domain);
   const cleanPath = (payload.path || '/').trim().slice(0, 500);
+  const cleanFeature = payload.feature ? String(payload.feature).trim().slice(0, 64) : undefined;
+  const cleanValue = payload.value !== undefined && payload.value !== null ? String(payload.value).trim().slice(0, 64) : undefined;
   const nowIso = new Date().toISOString();
 
   // Exclude admin dashboard
@@ -88,8 +91,8 @@ export async function recordTelemetry(payload: TelemetryPayload) {
         body: {
           domain: cleanDomain,
           event_type: payload.type || 'impression',
-          feature_name: payload.feature || null,
-          feature_value: payload.value || null,
+          feature_name: cleanFeature || null,
+          feature_value: cleanValue || null,
           path: cleanPath,
           created_at: nowIso,
         },
@@ -136,7 +139,7 @@ export async function recordTelemetry(payload: TelemetryPayload) {
   if (existing) {
     existing.last_active_at = nowIso;
     if (payload.type === 'impression') existing.total_impressions++;
-  } else {
+  } else if (memoryDomains.size < MAX_MEMORY_DOMAINS) {
     memoryDomains.set(cleanDomain, {
       domain: cleanDomain,
       first_seen_at: nowIso,
@@ -149,6 +152,8 @@ export async function recordTelemetry(payload: TelemetryPayload) {
     ...payload,
     domain: cleanDomain,
     path: cleanPath,
+    feature: cleanFeature,
+    value: cleanValue,
     created_at: nowIso,
     id: eventIdCounter++,
   });

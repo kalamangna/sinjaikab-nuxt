@@ -16,7 +16,7 @@
               {{ pageTitle }}
             </h1>
             <p class="text-civic-on-dark/90 print:text-civic-muted text-sm sm:text-base md:text-lg leading-relaxed">
-              Cari dan unduh dokumen resmi Pemerintah Kabupaten Sinjai.
+              Cari dan unduh dokumen resmi.
             </p>
           </div>
           <div

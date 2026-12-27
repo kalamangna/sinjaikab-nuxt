@@ -5,7 +5,7 @@ definePageMeta({
 
 useSeoMeta({
   title: 'Statistik Aksesibilitas',
-  description: 'Dashboard statistik dan telemetri pemakaian widget aksesibilitas web Pemerintah Kabupaten Sinjai.',
+  description: 'Data pemakaian widget aksesibilitas Pemkab Sinjai.',
   robots: 'noindex, nofollow',
 });
 </script>

@@ -23,23 +23,30 @@ interface HomeSatuDataSummary {
   themes: Array<{ name: string; count: number }>;
 }
 
-const [{ data: homeDocs }, { data: homeNews }, { data: homeSatuData }] = await Promise.all([
-  useAsyncData<{ count: number; items: HomeDocItem[] }>(
-    "home-docs",
-    () => $fetch("/api/home-docs"),
-    { default: () => ({ count: 0, items: [] }) }
-  ),
-  useAsyncData<{ items: HomeNewsItem[] }>(
-    "home-news",
-    () => $fetch("/api/home-news"),
-    { default: () => ({ items: [] }) }
-  ),
-  useAsyncData<HomeSatuDataSummary>(
-    "home-satudata",
-    () => $fetch("/api/home-satudata"),
-    { default: () => ({ datasetCount: 0, themeCount: 0, themes: [] }) }
-  ),
-]);
+const docsAsync = useAsyncData<{ count: number; items: HomeDocItem[] }>(
+  "home-docs",
+  () => $fetch("/api/home-docs"),
+  { lazy: true, default: () => ({ count: 0, items: [] }) }
+);
+const newsAsync = useAsyncData<{ items: HomeNewsItem[] }>(
+  "home-news",
+  () => $fetch("/api/home-news"),
+  { lazy: true, default: () => ({ items: [] }) }
+);
+const satuDataAsync = useAsyncData<HomeSatuDataSummary>(
+  "home-satudata",
+  () => $fetch("/api/home-satudata"),
+  { lazy: true, default: () => ({ datasetCount: 0, themeCount: 0, themes: [] }) }
+);
+
+// Tunggu hanya saat SSR/prerender agar navigasi klien dari /informasi ke / tidak terblokir API lambat
+if (import.meta.server) {
+  await Promise.all([docsAsync, newsAsync, satuDataAsync]);
+}
+
+const { data: homeDocs } = docsAsync;
+const { data: homeNews } = newsAsync;
+const { data: homeSatuData } = satuDataAsync;
 
 useHead({
   link: [

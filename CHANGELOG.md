@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Diubah
+- **Deskripsi Kartu Wisata dan Subjudul Informasi (`components/sections/ExploreSinjai.vue`, `pages/informasi/index.vue`)**: Meringkas tiga deskripsi destinasi `Wisata Sinjai` menjadi 1 baris (`Wisata bahari di Teluk Bone.`, `Situs megalitikum di Sinjai Utara.`, `Kubah hijau di pusat Sinjai Utara.`) dan memadatkan subjudul `/informasi` menjadi `Cari dan unduh dokumen resmi.`.
+- **Teks dan Tampilan Statistik Aksesibilitas (`components/A11yStatsDashboard.vue`, `pages/admin/a11y-stats.vue`, `server/api/a11y/stats.get.ts`)**: Merapikan teks UI/galat/meta, menampilkan label form `Kunci akses` persisten (`autocomplete="current-password"`), menambahkan keterangan sampel interaksi pada 3 metrik, menyamakan tinggi header 3 kartu (`49px`) dan format angka `id-ID`, membuat lencana interaksi 1 baris (`whitespace-nowrap`), menggunakan `civic-crimson/*` menggantikan `red-50`/`red-200`, serta mengikat status domain ke `is_active`.
+
+### Diperbaiki
+- **Jeda Navigasi Klien ke Beranda (`pages/index.vue`)**: Mengubah pengambilan `home-docs`, `home-news`, dan `home-satudata` menjadi `lazy: true` dengan `await Promise.all` hanya saat `import.meta.server` agar perpindahan klien dari `/informasi` ke `/` tidak menunggu API lambat.
+- **Ketahanan Sesi, Aksesibilitas, dan Validasi Telemetri (`components/A11yStatsDashboard.vue`, `server/api/a11y/telemetry.post.ts`, `server/utils/supabase.ts`)**: Mempertahankan sesi dan data saat `Segarkan` gagal karena jaringan/`5xx` (alert `role="alert"` dapat ditutup), mengganti progress bar ke `scaleX` dengan `motion-reduce:transition-none`, menambahkan `tabindex="0" role="region"` pada wrapper tabel serta `role="status"` pada `Diperbarui`, menambal fallback `total_impressions || 1` menjadi `0`, dan memvalidasi allowlist `feature`, batas panjang `value` (64 karakter), serta batas `MAX_MEMORY_DOMAINS = 200`.
+
 ### Ditambahkan
 - **Scroll-Spy Navigasi dan Backdrop Menu Mobile (`components/ui/Navbar.vue`)**: Menambahkan pemantauan posisi gulir (`scroll` & `resize` dengan `requestAnimationFrame`) untuk menyorot menu aktif (`aria-current="page"` di `/informasi/*` dan `aria-current="location"` di `#data-investasi` dan `#layanan`), backdrop `bg-civic-ink/30` tanpa blur untuk menutup drawer saat ketuk luar, serta garis pemisah di atas tombol `PORTAL BERITA`.
 
