@@ -6,7 +6,7 @@
     <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-8">
         <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
-          Kontak Darurat Siaga 24 Jam
+          Kontak Darurat
         </h2>
         <p class="text-sm text-civic-muted">
           Pilih nomor untuk menelepon.

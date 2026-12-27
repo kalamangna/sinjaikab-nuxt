@@ -6,6 +6,7 @@ const props = defineProps({
 })
 
 const route = useRoute()
+const config = useRuntimeConfig()
 
 const is404 = computed(() => props.error?.statusCode === 404)
 const isFromPpid = computed(() => route.path.startsWith('/informasi/'))
@@ -21,7 +22,24 @@ useHead({
           : 'Halaman Tidak Ditemukan (404) - Pemerintah Kabupaten Sinjai')
       : 'Terjadi Kesalahan - Pemerintah Kabupaten Sinjai'
   ),
-  meta: [{ name: 'robots', content: 'noindex, nofollow' }],
+  meta: [
+    { name: 'robots', content: 'noindex, nofollow' },
+    { name: 'theme-color', content: '#004129' },
+    {
+      name: 'description',
+      content: computed(() =>
+        is404.value
+          ? (isFromPpid.value
+              ? 'Dokumen yang Anda cari tidak tersedia atau belum terbit.'
+              : 'Halaman yang Anda cari tidak ditemukan di portal Pemerintah Kabupaten Sinjai.')
+          : 'Terjadi gangguan saat memuat halaman.'
+      ),
+    },
+  ],
+  link: [
+    { rel: 'icon', type: 'image/png', href: `${config.app.baseURL}sinjai.png` },
+    { rel: 'apple-touch-icon', href: `${config.app.baseURL}sinjai.png` },
+  ],
 })
 
 const handleBack = () => {

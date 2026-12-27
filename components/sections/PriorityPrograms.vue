@@ -6,7 +6,7 @@
     <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
       <div class="flex flex-wrap items-end justify-between gap-2 mb-6">
         <h2 class="font-display font-bold text-3xl sm:text-4xl text-white print:text-civic-ink tracking-[-0.015em]">
-          Program Prioritas Daerah
+          Program Prioritas
         </h2>
         <span class="font-mono text-xs font-medium text-civic-gold-bright print:text-civic-muted tabular-nums">
           2025–2030

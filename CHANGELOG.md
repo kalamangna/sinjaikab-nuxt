@@ -8,6 +8,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Ditambahkan
+- **Komponen `BrandMark.vue` (`components/ui/BrandMark.vue`)**: Menyatukan lockup lambang dan wordmark `Pemkab Sinjai` / `Portal Resmi` untuk header dan footer (`variant: "light" | "dark"`, `leading-tight`, ukuran mobile seragam).
+
+### Diubah
+- **Penyeragaman 10 Heading Beranda (`components/sections/*`)**: Menetapkan ukuran dan tracking seragam `Cormorant 36px w700 ls=-0.015em` di seluruh `h2` seksi (termasuk mempromosikan `Visi Daerah` dari `12px uppercase` dan menyamakan `Jelajah Sinjai` dari `44px`), serta meringkas seluruh judul menjadi 2 kata agar tampil 1 baris dari `320px` sampai desktop (`Berita Terbaru`, `Dokumen Terbaru`, `Jelajah Sinjai`, `Visi Daerah`, `Misi Daerah`, `Program Prioritas`, `Satu Data`, `Peluang Investasi`, `Layanan Digital`, `Kontak Darurat`).
+- **Tombol Darurat dan Label Drawer (`components/ui/Navbar.vue`)**: Menggabungkan 2 tautan duplikat `Darurat` menjadi 1 tombol merah `civic-crimson` dengan ikon telepon yang sejajar tinggi/gaya dengan `PORTAL BERITA` (`min-h-11 [@media(pointer:fine)]:min-h-10`, `uppercase tracking-[0.06em] font-bold`), menghapus `Siaga 110 / 119` dari utility bar desktop dan `Darurat` dari drawer mobile, serta menyelaraskan label drawer (`Berita & Dokumen`, `Jelajah`, `Visi & Misi`).
+- **Resolusi Lambang WebP (`public/sinjai.webp`)**: Mengonversi ulang dari `public/sinjai.png` (`500×500`) menjadi `200×200` RGBA WebP (`11,8 KB`, alpha lossless) menggantikan berkas lama `100×100`.
+- **Keterbacaan Font Mobile (`Navbar.vue`, `Hero.vue`, `LatestDocuments.vue`, `VisionMission.vue`, `FeaturedBanners.vue`, `Footer.vue`, `A11yStatsDashboard.vue`, `pages/informasi/*`)**: Menambahkan `font-medium` eksplisit pada elemen `Spline Sans Mono`, mengganti label non-data ke `font-sans`, menaikkan ukuran brand mobile (`19px`/`22px`), cuplikan berita (`13px`), nama pejabat hero (`13px` di mobile), dan 4 label `Rincian Dokumen` (`text-xs`).
+- **Alamat Resmi dan Metadata (`components/ui/Footer.vue`, `app.vue`, `error.vue`, `pages/informasi/[slug].vue`)**: Melengkapi singkatan wilayah administratif (`Kel. Alehanuae, Kec. Sinjai Utara, Kab. Sinjai`), memperluas `defaultDescription` beranda ke 142 karakter, menambahkan `theme-color`, `description`, dan ikon pada `error.vue`, serta mengganti `H3` duplikat pratinjau Google Drive menjadi `Berkas di Google Drive`.
+
+- **Pengetatan CSP (`vercel.json`)**: Menghapus direktif `'unsafe-eval'` dari `script-src` setelah verifikasi nol pemakaian `eval()`/`new Function` di aplikasi maupun widget `a11y-sinjaikab`.
+
+### Diperbaiki
+- **Anti-Cache Respons Kosong Proxy Beranda (`server/api/home-satudata.get.ts`, `server/api/home-news.get.ts`)**: Memindahkan logika fetch ke `defineCachedFunction` yang melempar error saat upstream gagal/kosong agar cache stale terakhir terjaga dan handler luar mengirim `Cache-Control: no-store` untuk fallback kosong.
+
+### Ditambahkan
 - **Proxy Berita Humas dan Satu Data (`server/api/home-news.get.ts`, `server/api/home-satudata.get.ts`)**: Menarik RSS `humas.sinjaikab.go.id/v1/rss` (cache 15 menit, validasi host `https://`) dan katalog DCAT `satudata.sinjaikab.go.id/api/dataset` untuk menampilkan data live di beranda.
 - **Seksi Jelajah Identitas Sinjai (`components/sections/ExploreSinjai.vue`, `public/images/explore/*.webp`)**: Menampilkan tiga kartu destinasi daerah (Gugusan Pulau Sembilan, Taman Purbakala Batupake Gojeng, dan Masjid Agung Nujumul Ittihad) memakai foto WebP sementara `800×500` berlisensi terbuka dari Wikimedia Commons beserta atribusi sumber.
 - **Tipografi Self-Host Gateway (`assets/css/fonts.css`, `public/fonts/`)**: Memuat variable font lokal `Cormorant`, `Merriweather Sans`, dan `Spline Sans Mono` (`181,5 KB` total) dengan preload khusus `Cormorant` dan `Merriweather Sans`.

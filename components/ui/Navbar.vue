@@ -15,14 +15,6 @@
           </span>
         </div>
         <div class="flex items-center gap-3 shrink-0 font-medium">
-          <NuxtLink
-            :to="isHome ? '#kontak-darurat' : '/#kontak-darurat'"
-            @click.prevent="onNavClick('#kontak-darurat')"
-            class="hidden lg:inline-flex items-center gap-1.5 min-h-8 px-1 text-white hover:text-civic-gold-bright transition-colors whitespace-nowrap rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright"
-          >
-            <AppIcon name="phone" class="text-[10px]" />
-            <span class="font-mono tabular-nums">Siaga 110 / 119</span>
-          </NuxtLink>
           <a
             href="https://ppidkab.sinjaikab.go.id/"
             target="_blank"
@@ -51,35 +43,9 @@
       <NuxtLink
         to="/"
         @click.prevent="onNavClick('/')"
-        class="flex items-center gap-2 min-[360px]:gap-3 min-h-11 shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+        class="inline-flex items-center min-h-11 shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
       >
-        <div
-          class="bg-civic-paper p-1 rounded-lg border border-civic-line shrink-0"
-        >
-          <picture>
-            <source srcset="/sinjai.webp" type="image/webp" />
-            <img
-              src="/sinjai.png"
-              alt="Lambang Daerah Kabupaten Sinjai"
-              width="36"
-              height="36"
-              class="h-7 min-[360px]:h-8 md:h-9 w-auto object-contain"
-              decoding="async"
-            />
-          </picture>
-        </div>
-        <div class="flex flex-col leading-none">
-          <span
-            class="font-display font-bold text-[17px] min-[360px]:text-xl md:text-[22px] tracking-[-0.01em] text-civic-ink leading-none whitespace-nowrap"
-          >
-            Pemkab Sinjai
-          </span>
-          <span
-            class="text-[11px] font-semibold text-civic-emerald uppercase tracking-[0.1em] min-[360px]:tracking-[0.12em] mt-0.5 min-[360px]:mt-1 whitespace-nowrap"
-          >
-            Portal Resmi
-          </span>
-        </div>
+        <UiBrandMark />
       </NuxtLink>
 
       <!-- Navigasi Desktop (mulai lg agar tablet 768px tetap lega) -->
@@ -123,13 +89,6 @@
         >
           Layanan
         </NuxtLink>
-        <NuxtLink
-          :to="isHome ? '#kontak-darurat' : '/#kontak-darurat'"
-          @click.prevent="onNavClick('#kontak-darurat')"
-          class="py-2 text-sm font-medium whitespace-nowrap text-civic-muted hover:text-civic-ink transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
-        >
-          Darurat
-        </NuxtLink>
       </div>
 
       <!-- Aksi Utama & Tombol Menu Mobile/Tablet -->
@@ -137,11 +96,10 @@
         <NuxtLink
           :to="isHome ? '#kontak-darurat' : '/#kontak-darurat'"
           @click.prevent="onNavClick('#kontak-darurat')"
-          class="lg:hidden inline-flex items-center justify-center gap-1 min-[360px]:gap-1.5 min-h-11 px-2 min-[360px]:px-2.5 bg-civic-emerald hover:bg-civic-forest text-white rounded-lg font-mono text-[11px] min-[360px]:text-xs font-semibold tabular-nums whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
-          aria-label="Kontak darurat 110 atau 119"
+          class="inline-flex items-center justify-center gap-1.5 lg:gap-2 min-h-11 [@media(pointer:fine)]:min-h-10 px-2.5 min-[360px]:px-3 lg:px-4 xl:px-5 bg-civic-crimson hover:bg-civic-crimson/90 active:bg-civic-crimson/85 text-white rounded-lg text-[11px] min-[360px]:text-xs uppercase tracking-[0.05em] min-[360px]:tracking-[0.06em] font-bold transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson focus-visible:ring-offset-2"
         >
-          <AppIcon name="phone" class="text-[10px] min-[360px]:text-[11px]" />
-          <span>110/119</span>
+          <AppIcon name="phone" class="text-[11px] min-[360px]:text-xs" />
+          <span>Darurat</span>
         </NuxtLink>
         <a
           href="https://humas.sinjaikab.go.id/"
@@ -195,21 +153,21 @@
           @click.prevent="onNavClick('#berita-ppid')"
           class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium text-civic-ink hover:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
         >
-          Berita &amp; PPID
+          Berita &amp; Dokumen
         </NuxtLink>
         <NuxtLink
           :to="isHome ? '#jelajah' : '/#jelajah'"
           @click.prevent="onNavClick('#jelajah')"
           class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium text-civic-ink hover:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
         >
-          Jelajah Sinjai
+          Jelajah
         </NuxtLink>
         <NuxtLink
           :to="isHome ? '#visi-misi' : '/#visi-misi'"
           @click.prevent="onNavClick('#visi-misi')"
           class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium text-civic-ink hover:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
         >
-          Visi &amp; Pilar
+          Visi &amp; Misi
         </NuxtLink>
         <NuxtLink
           :to="isHome ? '#data-investasi' : '/#data-investasi'"
@@ -224,13 +182,6 @@
           class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium text-civic-ink hover:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
         >
           Layanan
-        </NuxtLink>
-        <NuxtLink
-          :to="isHome ? '#kontak-darurat' : '/#kontak-darurat'"
-          @click.prevent="onNavClick('#kontak-darurat')"
-          class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium text-civic-ink hover:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
-        >
-          Darurat
         </NuxtLink>
         <a
           href="https://humas.sinjaikab.go.id/"

@@ -20,9 +20,9 @@
           <div class="print:hidden mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-civic-on-dark/90">
             <span>{{ dokumen.organization ? dokumen.organization.name : 'Pemerintah Kabupaten Sinjai' }}</span>
             <span aria-hidden="true">·</span>
-            <span class="font-mono tabular-nums">{{ formatDate(dokumen.published_at || dokumen.created_at) }}</span>
+            <span class="font-mono font-medium tabular-nums">{{ formatDate(dokumen.published_at || dokumen.created_at) }}</span>
             <span aria-hidden="true">·</span>
-            <span class="font-mono tabular-nums">{{ dokumen.views_count || 0 }} kali dilihat</span>
+            <span class="font-mono font-medium tabular-nums">{{ dokumen.views_count || 0 }} kali dilihat</span>
           </div>
         </template>
 
@@ -108,7 +108,7 @@
                       <div class="w-14 h-14 rounded-xl bg-civic-variant border border-civic-line flex items-center justify-center text-civic-emerald mb-4">
                         <i class="fas fa-file-pdf text-2xl" aria-hidden="true"></i>
                       </div>
-                      <h3 class="font-sans text-base font-semibold text-civic-ink mb-5 max-w-md line-clamp-2">{{ dokumen.judul }}</h3>
+                      <h3 class="font-sans text-base font-semibold text-civic-ink mb-5">Berkas di Google Drive</h3>
                       <button 
                         @click="showGoogleDrivePreview = true" 
                         type="button" 
@@ -184,13 +184,13 @@
               <div class="px-5">
                 <ul class="divide-y divide-civic-line">
                   <li class="py-4 flex flex-col gap-1">
-                    <span class="text-[11px] font-medium text-civic-muted uppercase tracking-wider">Instansi</span>
+                    <span class="text-xs font-medium text-civic-muted uppercase tracking-wider">Instansi</span>
                     <span class="text-sm font-semibold text-civic-ink">
                       {{ dokumen.organization ? dokumen.organization.name : 'Pemerintah Kabupaten Sinjai' }}
                     </span>
                   </li>
                   <li class="py-4 flex flex-col gap-2">
-                    <span class="text-[11px] font-medium text-civic-muted uppercase tracking-wider">Kategori &amp; Jenis</span>
+                    <span class="text-xs font-medium text-civic-muted uppercase tracking-wider">Kategori &amp; Jenis</span>
                     <div class="flex flex-wrap items-center gap-1.5">
                       <span v-if="dokumen.kategori" class="px-2 py-0.5 bg-civic-surface text-civic-ink font-semibold uppercase tracking-[0.04em] rounded text-[11px] border border-civic-line">
                         {{ dokumen.kategori }}
@@ -201,7 +201,7 @@
                     </div>
                   </li>
                   <li class="py-4 flex flex-col gap-1">
-                    <span class="text-[11px] font-medium text-civic-muted uppercase tracking-wider">Sifat Akses</span>
+                    <span class="text-xs font-medium text-civic-muted uppercase tracking-wider">Sifat Akses</span>
                     <span v-if="dokumen.visibility === 'public'" class="inline-flex items-center gap-1.5 text-sm font-semibold text-civic-emerald">
                       <span aria-hidden="true" class="w-2 h-2 rounded-full bg-civic-emerald"></span>
                       Publik
@@ -212,7 +212,7 @@
                     </span>
                   </li>
                   <li class="py-4 flex flex-col gap-1">
-                    <span class="text-[11px] font-medium text-civic-muted uppercase tracking-wider">Tanggal Publikasi</span>
+                    <span class="text-xs font-medium text-civic-muted uppercase tracking-wider">Tanggal Publikasi</span>
                     <span class="font-mono text-sm font-medium text-civic-ink tabular-nums">
                       {{ formatDate(dokumen.published_at || dokumen.created_at) }}
                     </span>

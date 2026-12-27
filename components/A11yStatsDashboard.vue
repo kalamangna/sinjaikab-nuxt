@@ -318,7 +318,7 @@ const sortedFeatureList = computed(() => {
                 <h2 class="font-sans text-sm font-bold text-civic-ink">Website Terpasang</h2>
                 <p class="text-xs text-civic-muted mt-0.5">Domain yang memuat widget</p>
               </div>
-              <span class="font-mono text-[11px] text-civic-muted tabular-nums shrink-0">Diperbarui {{ lastUpdated }}</span>
+              <span class="font-mono font-medium text-[11px] text-civic-muted tabular-nums shrink-0">Diperbarui {{ lastUpdated }}</span>
             </div>
 
             <div class="overflow-x-auto flex-1">

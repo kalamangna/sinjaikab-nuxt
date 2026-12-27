@@ -7,38 +7,17 @@
           <NuxtLink
             to="/"
             @click.prevent="handleNavClick('/')"
-            class="inline-flex items-center gap-3 mb-5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2 focus-visible:ring-offset-civic-ink-soft"
+            class="inline-flex items-center mb-5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2 focus-visible:ring-offset-civic-ink-soft"
           >
-            <div class="bg-civic-paper p-1 rounded-lg shrink-0">
-              <picture>
-                <source srcset="/sinjai.webp" type="image/webp" />
-                <img
-                  src="/sinjai.png"
-                  alt="Lambang Daerah Kabupaten Sinjai"
-                  width="36"
-                  height="36"
-                  class="h-8 md:h-9 w-auto object-contain"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-            </div>
-            <div class="flex flex-col leading-none">
-              <span class="font-display font-bold text-xl md:text-[22px] tracking-[-0.01em] text-white leading-none">
-                Pemkab Sinjai
-              </span>
-              <span class="text-[11px] font-semibold text-civic-gold-accent uppercase tracking-[0.12em] mt-1">
-                Portal Resmi
-              </span>
-            </div>
+            <UiBrandMark variant="dark" loading="lazy" />
           </NuxtLink>
 
           <ul class="space-y-3 text-sm text-civic-on-dark/90 max-w-sm">
             <li class="flex items-start gap-2.5 leading-relaxed">
               <AppIcon name="location-dot" class="text-civic-sage-light mt-1 shrink-0 text-sm" />
               <span>
-                Kantor Bupati Sinjai, Jl. Tanassang, Alehanuae, Sinjai Utara,
-                Sinjai, Sulawesi Selatan 92615
+                Kantor Bupati Sinjai, Jl. Tanassang, Kel. Alehanuae, Kec. Sinjai Utara,
+                Kab. Sinjai, Sulawesi Selatan 92615
               </span>
             </li>
             <li class="flex items-center gap-2.5">
@@ -113,7 +92,7 @@
       <div
         class="pt-6 border-t border-white/15 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-civic-on-dark/80"
       >
-        <p class="font-mono tabular-nums text-civic-gold-accent">
+        <p class="font-mono font-medium tabular-nums text-civic-gold-accent">
           &copy; {{ currentYear }} Pemerintah Kabupaten Sinjai
         </p>
         <p class="text-civic-on-dark/80">

@@ -71,7 +71,7 @@
           <figcaption class="bg-civic-ink-soft print:bg-white print:border-t print:border-civic-line text-civic-on-dark print:text-civic-ink px-4 py-3">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-2 lg:gap-4 text-center">
               <div>
-                <p class="text-xs font-bold tracking-[-0.01em] leading-snug text-balance xl:whitespace-nowrap">
+                <p class="text-[13px] md:text-xs font-bold tracking-[-0.01em] leading-snug text-balance xl:whitespace-nowrap">
                   Dra. Hj. Ratnawati Arif, M.Si.
                 </p>
                 <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-civic-gold-accent print:text-civic-emerald mt-0.5">
@@ -79,7 +79,7 @@
                 </p>
               </div>
               <div>
-                <p class="text-xs font-bold tracking-[-0.01em] leading-snug text-balance xl:whitespace-nowrap">
+                <p class="text-[13px] md:text-xs font-bold tracking-[-0.01em] leading-snug text-balance xl:whitespace-nowrap">
                   Andi Mahyanto Mazda, S.H., M.H.
                 </p>
                 <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-civic-gold-accent print:text-civic-emerald mt-0.5">
@@ -87,7 +87,7 @@
                 </p>
               </div>
             </div>
-            <p class="mt-2 text-center font-mono text-[11px] text-civic-on-dark/80 print:text-civic-muted tabular-nums">
+            <p class="mt-2 text-center font-mono font-medium text-[11px] text-civic-on-dark/80 print:text-civic-muted tabular-nums">
               Periode 2025–2030
             </p>
           </figcaption>

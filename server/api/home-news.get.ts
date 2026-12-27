@@ -110,27 +110,37 @@ const parseHumasRss = (xml: string, limit = 4): HomeNewsItem[] => {
   return items;
 };
 
-export default defineCachedEventHandler(
+const fetchHomeNews = defineCachedFunction(
   async () => {
-    try {
-      const xml = await $fetch<string>("https://humas.sinjaikab.go.id/v1/rss", {
-        timeout: 6000,
-        responseType: "text",
-        headers: {
-          Accept: "application/rss+xml, application/xml, text/xml",
-        },
-      });
-      if (typeof xml !== "string" || !xml.includes("<item")) {
-        return { items: [] as HomeNewsItem[] };
-      }
-      return { items: parseHumasRss(xml, 4) };
-    } catch {
-      return { items: [] as HomeNewsItem[] };
+    const xml = await $fetch<string>("https://humas.sinjaikab.go.id/v1/rss", {
+      timeout: 6000,
+      responseType: "text",
+      headers: {
+        Accept: "application/rss+xml, application/xml, text/xml",
+      },
+    });
+    if (typeof xml !== "string" || !xml.includes("<item")) {
+      throw new Error("Feed RSS Humas kosong");
     }
+    const items = parseHumasRss(xml, 4);
+    if (items.length === 0) {
+      throw new Error("Tidak ada item berita valid");
+    }
+    return { items };
   },
   {
     maxAge: 900,
     staleMaxAge: 3600,
     name: "home-news",
+    getKey: () => "rss",
   }
 );
+
+export default defineEventHandler(async (event) => {
+  try {
+    return await fetchHomeNews();
+  } catch {
+    setResponseHeader(event, "Cache-Control", "no-store");
+    return { items: [] as HomeNewsItem[] };
+  }
+});

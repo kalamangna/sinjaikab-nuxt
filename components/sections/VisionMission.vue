@@ -5,21 +5,24 @@
   >
     <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl flex flex-col gap-10 md:gap-12">
       <!-- Baris Visi -->
-      <div class="pb-8 md:pb-10 border-b border-white/20 print:border-civic-line">
-        <div class="flex flex-col gap-3 max-w-4xl">
-          <h2 class="font-mono text-xs font-medium uppercase tracking-[0.1em] text-civic-gold-bright print:text-civic-emerald">
-            Visi Pembangunan Daerah 2025–2030
+      <div class="pb-8 md:pb-10 border-b border-white/20 print:border-civic-line flex flex-col gap-4">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white print:text-civic-ink tracking-[-0.015em]">
+            Visi Daerah
           </h2>
-          <blockquote class="font-display italic font-bold text-3xl sm:text-4xl lg:text-[3rem] leading-[1.1] tracking-[-0.015em] text-white print:text-civic-ink text-balance">
-            &ldquo;Sinjai Maju, Sejahtera, Mandiri dan Berkeadilan&rdquo;
-          </blockquote>
+          <span class="font-mono text-xs font-medium text-civic-gold-bright print:text-civic-muted tabular-nums">
+            2025–2030
+          </span>
         </div>
+        <blockquote class="max-w-4xl font-display italic font-bold text-3xl sm:text-4xl lg:text-[3rem] leading-[1.1] tracking-[-0.015em] text-white print:text-civic-ink text-balance">
+          &ldquo;Sinjai Maju, Sejahtera, Mandiri dan Berkeadilan&rdquo;
+        </blockquote>
       </div>
 
       <!-- Daftar 8 Misi Resmi (2 Kolom) -->
       <div>
         <h2 class="font-display font-bold text-3xl sm:text-4xl text-white print:text-civic-ink tracking-[-0.015em] mb-6">
-          8 Misi Pembangunan Daerah
+          Misi Daerah
         </h2>
         <ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
           <li

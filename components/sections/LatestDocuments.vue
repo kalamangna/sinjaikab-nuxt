@@ -1,7 +1,7 @@
 <template>
   <section
     id="berita-ppid"
-    aria-label="Berita Resmi dan Dokumen PPID Terbaru"
+    aria-label="Berita dan Dokumen Terbaru"
     class="scroll-mt-[calc(4rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+env(safe-area-inset-top))] py-12 md:py-16 bg-civic-paper"
   >
     <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
@@ -9,8 +9,8 @@
         <!-- Kiri: Berita & Pengumuman Resmi (RSS Humas Sinjai) -->
         <div class="lg:col-span-7 flex flex-col gap-6">
           <div class="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-civic-line">
-            <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.02em]">
-              Berita &amp; Pengumuman Resmi
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
+              Berita Terbaru
             </h2>
             <a
               href="https://humas.sinjaikab.go.id/"
@@ -52,14 +52,14 @@
                   <time
                     v-if="featuredNews.pubDate"
                     :datetime="featuredNews.pubDate"
-                    class="font-mono text-xs text-civic-gold tabular-nums block"
+                    class="font-mono font-medium text-xs text-civic-gold tabular-nums block"
                   >
                     {{ formatDate(featuredNews.pubDate) }}
                   </time>
                   <h3 class="font-sans font-semibold text-base text-civic-ink group-hover:text-civic-emerald leading-snug transition-colors line-clamp-3">
                     {{ featuredNews.title }}
                   </h3>
-                  <p v-if="featuredNews.description" class="text-xs sm:text-sm text-civic-muted leading-relaxed line-clamp-3">
+                  <p v-if="featuredNews.description" class="text-[13px] sm:text-sm text-civic-muted leading-relaxed line-clamp-3">
                     {{ featuredNews.description }}
                   </p>
                 </div>
@@ -137,8 +137,8 @@
         <!-- Kanan: 3 Dokumen PPID Terbaru (Data Nyata) -->
         <div class="lg:col-span-5 flex flex-col gap-6">
           <div class="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-civic-line">
-            <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.02em]">
-              Dokumen PPID Terbaru
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
+              Dokumen Terbaru
             </h2>
             <NuxtLink
               to="/informasi"
@@ -167,7 +167,7 @@
                   <time
                     v-if="doc.date"
                     :datetime="doc.date"
-                    class="font-mono text-civic-muted tabular-nums shrink-0"
+                    class="font-mono font-medium text-civic-muted tabular-nums shrink-0"
                   >
                     {{ formatDate(doc.date) }}
                   </time>

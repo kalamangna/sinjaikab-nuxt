@@ -24,7 +24,7 @@
             class="print:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-civic-emerald border border-white/20 text-xs text-civic-on-dark self-start md:self-auto shrink-0"
           >
             <span aria-hidden="true" class="w-2 h-2 rounded-full bg-civic-gold-bright"></span>
-            <span class="font-mono tabular-nums">{{ totalItems }} Dokumen</span>
+            <span class="font-mono font-medium tabular-nums">{{ totalItems }} Dokumen</span>
           </div>
         </div>
       </div>
@@ -134,7 +134,7 @@
                 <div class="flex items-center gap-3">
                     <h2 class="font-display text-2xl sm:text-3xl font-bold text-civic-ink tracking-[-0.015em]">Daftar Dokumen</h2>
                 </div>
-                <div v-if="!isLoading && totalItems > 0" class="text-xs text-civic-muted font-mono tabular-nums">
+                <div v-if="!isLoading && totalItems > 0" class="text-xs text-civic-muted font-mono font-medium tabular-nums">
                     Menampilkan <span class="font-semibold text-civic-ink">{{ (currentPage - 1) * Number(filters.per_page) + 1 }}–{{ Math.min(currentPage * Number(filters.per_page), totalItems) }}</span> dari <span class="font-semibold text-civic-ink">{{ totalItems }}</span> dokumen
                 </div>
                 <div v-else-if="isLoading && totalItems === 0" class="h-4 w-44 bg-civic-surface rounded animate-pulse motion-reduce:animate-none"></div>
@@ -164,7 +164,7 @@
                                 </thead>
                                 <tbody class="divide-y divide-civic-line">
                                     <tr v-for="(dokumen, index) in items" :key="dokumen.id" class="transition-colors hover:bg-civic-paper">
-                                        <td class="py-4 px-3 xl:px-4 text-center align-middle font-mono text-xs text-civic-muted tabular-nums">
+                                        <td class="py-4 px-3 xl:px-4 text-center align-middle font-mono font-medium text-xs text-civic-muted tabular-nums">
                                             {{ String((currentPage - 1) * Number(filters.per_page) + index + 1).padStart(2, '0') }}
                                         </td>
                                         <td class="py-4 px-4 xl:px-5 whitespace-normal align-middle">
@@ -188,7 +188,7 @@
                                             </span>
                                         </td>
                                         <td class="py-4 px-3 xl:px-4 text-center align-middle">
-                                            <span class="font-mono text-xs text-civic-muted tabular-nums whitespace-nowrap">
+                                            <span class="font-mono font-medium text-xs text-civic-muted tabular-nums whitespace-nowrap">
                                                 {{ formatDate(dokumen.published_at || dokumen.created_at) }}
                                             </span>
                                         </td>
@@ -224,7 +224,7 @@
                                 </div>
 
                                 <div class="flex items-center justify-between gap-2 pt-3 border-t border-civic-line">
-                                    <span class="font-mono text-[11px] text-civic-muted tabular-nums">
+                                    <span class="font-mono font-medium text-[11px] text-civic-muted tabular-nums">
                                         {{ formatDate(dokumen.published_at || dokumen.created_at) }}
                                     </span>
                                     <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="inline-flex items-center justify-center min-h-11 px-4 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest text-white rounded-lg text-xs font-semibold transition-colors gap-1.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">

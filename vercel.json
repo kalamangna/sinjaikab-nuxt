@@ -100,7 +100,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://www.googletagmanager.com https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://ppidkab.sinjaikab.go.id https://www.google-analytics.com https://region1.google-analytics.com https://vitals.vercel-insights.com https://cdn.jsdelivr.net https://*.supabase.co; frame-src 'self' https://drive.google.com https://docs.google.com https://ppidkab.sinjaikab.go.id; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self' https://ppidkab.sinjaikab.go.id https://www.google-analytics.com https://region1.google-analytics.com https://vitals.vercel-insights.com https://cdn.jsdelivr.net https://*.supabase.co; frame-src 'self' https://drive.google.com https://docs.google.com https://ppidkab.sinjaikab.go.id; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
         }
       ]
     },

@@ -5,7 +5,8 @@ const route = useRoute();
 const isAdminRoute = computed(() => route.path.startsWith("/admin"));
 
 const defaultTitle = "Pemerintah Kabupaten Sinjai";
-const defaultDescription = "Portal resmi Pemerintah Kabupaten Sinjai.";
+const defaultDescription =
+  "Portal resmi Pemerintah Kabupaten Sinjai untuk berita daerah, dokumen PPID, satu data, peluang investasi, layanan digital, dan kontak darurat.";
 const robotsMeta = computed(() =>
   isAdminRoute.value
     ? "noindex, nofollow"
@@ -143,7 +144,7 @@ useHead({
                   description: defaultDescription,
                   address: {
                     "@type": "PostalAddress",
-                    streetAddress: "Jl. Tanassang, Alehanuae, Sinjai Utara",
+                    streetAddress: "Jl. Tanassang, Kel. Alehanuae, Kec. Sinjai Utara",
                     addressLocality: "Kabupaten Sinjai",
                     addressRegion: "Sulawesi Selatan",
                     postalCode: "92615",

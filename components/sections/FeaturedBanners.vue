@@ -1,7 +1,7 @@
 <template>
   <section
     id="data-investasi"
-    aria-label="Sinjai dalam Data dan Potensi Investasi Daerah"
+    aria-label="Satu Data dan Peluang Investasi Daerah"
     class="scroll-mt-[calc(4rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+env(safe-area-inset-top))] py-14 md:py-20 bg-civic-paper"
   >
     <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
@@ -10,7 +10,7 @@
         <div class="lg:col-span-5 flex flex-col gap-5">
           <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-civic-line">
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
-              Sinjai dalam Data
+              Satu Data
             </h2>
             <a
               href="https://satudata.sinjaikab.go.id/"
@@ -73,7 +73,7 @@
               v-if="satuData.themeCount > satuData.themes.length"
               class="pt-2 mt-auto border-t border-civic-line text-xs text-civic-muted"
             >
-              <span class="font-mono tabular-nums">{{ satuData.themeCount - satuData.themes.length }}</span> kategori lainnya ada di Portal Satu Data.
+              <span class="font-mono font-medium tabular-nums">{{ satuData.themeCount - satuData.themes.length }}</span> kategori lainnya ada di Portal Satu Data.
             </p>
           </div>
           <div
@@ -93,7 +93,7 @@
         <div class="lg:col-span-7 flex flex-col gap-5">
           <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-civic-line">
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
-              Potensi &amp; Peluang Investasi
+              Peluang Investasi
             </h2>
             <a
               href="https://potensi-investasi.sinjaikab.go.id/"
@@ -112,7 +112,7 @@
               :key="item.title"
               class="h-full p-5 sm:p-6 rounded-xl bg-white border border-dashed border-civic-outline/60 flex flex-col justify-center gap-2"
             >
-              <span class="block font-mono text-[11px] font-medium text-civic-gold">
+              <span class="block text-xs font-semibold text-civic-gold">
                 {{ item.sector }}
               </span>
               <h3 class="font-sans font-semibold text-sm sm:text-base text-civic-ink leading-snug">
