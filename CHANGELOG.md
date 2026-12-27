@@ -6,6 +6,18 @@ Format ini berpedoman pada [Keep a Changelog](https://keepachangelog.com/id/1.0.
 
 ## [Unreleased]
 
+### Ditambahkan
+- **Komponen Badge Dokumen (`components/ui/DocumentBadges.vue`)**: Mengekstrak tampilan `kategori` dan `jenis_dokumen` ke komponen mandiri yang memecah `jenis_dokumen` dipisah koma menjadi badge terpisah (dengan trim, deduplikasi, dan penjaga nilai kosong) serta menyamakan ukuran `text-[11px]` dan gaya Title Case `kategori` di tabel desktop, kartu mobile, dan sidebar detail.
+
+### Diubah
+- **Spacing Hero Halaman Informasi dan Detail (`pages/informasi/index.vue`, `pages/informasi/[slug].vue`)**: Menyamakan jarak atas hero desktop dengan beranda (`md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))]`) dan merapatkan padding bawah mobile ke `pb-8 md:pb-12` agar ruang atas dan bawah seimbang.
+- **Lebar Kolom Tabel Informasi (`pages/informasi/index.vue`)**: Menyesuaikan lebar kolom `table-fixed` (`Kategori & Jenis` `w-52 xl:w-64`, `Instansi` `w-44 xl:w-56`, `Tgl. Publikasi` `w-36 whitespace-nowrap`, dan `Aksi` `w-20`) agar tombol sentuh `w-11` tidak overflow, menyinkronkan lebar dan padding tabel skeleton, serta menghapus class mati `min-w-[860px]`.
+- **Urutan Tampilan Mobile Detail Dokumen (`pages/informasi/[slug].vue`)**: Menukar urutan mobile sehingga `Pratinjau Berkas` tampil lebih dulu (`order-2`) diikuti `Rincian Dokumen` (`order-3`), selaras dengan urutan DOM dan fokus keyboard.
+
+### Diperbaiki
+- **Hover dan Active State Dropdown Filter (`components/CustomSelect.vue`)**: Menyatukan sorotan hover mouse dan navigasi keyboard ke satu state `activeIndex` (`bg-civic-emerald text-white`), menghilangkan konflik bingkai emas ganda dan kontras centang `1.29:1` pada opsi terpilih saat di-hover, menambahkan `@mouseleave` untuk membersihkan sorotan saat kursor keluar, serta mengganti transisi chevron ke `transition-[transform,color]`.
+- **Format Instansi Halaman Detail (`pages/informasi/[slug].vue`)**: Menerapkan `formatOrgName()` pada sidebar `Rincian Dokumen` dan `creator.name` JSON-LD agar nama OPD huruf kapital maupun berspasi akhir tampil konsisten.
+
 ### Diubah
 - **Tata Letak dan Kartu Layanan Hero (`components/sections/Hero.vue`)**: Memindahkan empat kartu layanan esensial ke kolom kiri sebagai grid `2×2` di bawah form pencarian `w-full` agar tinggi kolom kiri sejajar kartu foto kanan tanpa memotong foto maupun membungkus nama pejabat, menaikkan jarak atas dari navbar (`4rem + 2rem` mobile / `6.5rem + 3rem` desktop), mengganti `Satu Data Sinjai` menjadi `MPP Online` (`https://mpp.sinjaikab.go.id/`, ikon `building-columns`), serta menghapus subjudul `Pengaduan publik` dan `Data terbuka daerah` agar hanya data live (`{{ docCount }} dokumen resmi` dan `110 / 119 / 123`) yang tampil.
 - **Layanan Digital Berorientasi Warga (`pages/index.vue`, `components/sections/Services.vue`)**: Mengganti `Satu Data`, `SPBE`, dan `Portal ASN` dengan `MPP Online` (`mpp-online.sinjaikab.go.id`), `RSUD Sinjai` (`rsud.sinjaikab.go.id`), dan `Bapenda` (`bapendana.sinjaikab.go.id`), memakai URL efektif `ppid.sinjaikab.go.id`, menyusun ulang dua baris layanan (layanan harian warga di baris 1, transparansi/hukum/kelembagaan di baris 2), dan memadatkan subjudul menjadi 1–2 kata.

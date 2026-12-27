@@ -1,7 +1,7 @@
 <template>
   <div class="w-full min-h-screen bg-civic-paper">
     <!-- Header Dokumen -->
-    <section class="bg-civic-forest text-white print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+2.5rem+env(safe-area-inset-top))] pb-10 md:pb-12">
+    <section class="bg-civic-forest text-white print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))] pb-8 md:pb-12">
       <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
         <Breadcrumbs
           theme="dark"
@@ -58,7 +58,7 @@
 
         <!-- KONDISI 2: DATA DOKUMEN SIAP -->
         <div v-else-if="dokumen" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          <!-- Kolom Kiri (Desktop): Deskripsi & Pratinjau; Mobile: Deskripsi (order-1), Pratinjau (order-3) -->
+          <!-- Kolom Kiri (Desktop): Deskripsi & Pratinjau; Mobile: Deskripsi (order-1), Pratinjau (order-2) -->
           <div class="contents lg:flex lg:flex-col lg:col-span-8 lg:gap-6">
             <!-- Deskripsi Dokumen -->
             <div v-if="dokumen.deskripsi" class="order-1 lg:order-none bg-white rounded-xl border border-civic-line overflow-hidden">
@@ -78,7 +78,7 @@
             </div>
 
             <!-- Pratinjau Dokumen -->
-            <div class="print:hidden order-3 lg:order-none bg-white rounded-xl border border-civic-line overflow-hidden">
+            <div class="print:hidden order-2 lg:order-none bg-white rounded-xl border border-civic-line overflow-hidden">
               <div class="border-b border-civic-line bg-civic-surface px-5 sm:px-6 py-4 flex justify-between items-center flex-wrap gap-3">
                 <h2 class="font-sans text-base font-semibold text-civic-ink flex items-center gap-2">
                   <i class="fas fa-eye text-civic-emerald text-base" aria-hidden="true"></i>
@@ -171,9 +171,9 @@
             </div>
           </div>
 
-          <!-- Kolom Kanan (Desktop): Sidebar Metadata & Kembali; Mobile: Metadata (order-2), Dokumen Terkait (order-4), Kembali (order-5) -->
+          <!-- Kolom Kanan (Desktop): Sidebar Metadata & Kembali; Mobile: Metadata (order-3), Dokumen Terkait (order-4), Kembali (order-5) -->
           <div class="contents lg:flex lg:flex-col lg:col-span-4 lg:gap-4 lg:sticky lg:top-[calc(6.5rem+1.5rem+env(safe-area-inset-top))] lg:self-start">
-            <div class="print:break-inside-avoid order-2 lg:order-none bg-white rounded-xl border border-civic-line overflow-hidden">
+            <div class="print:break-inside-avoid order-3 lg:order-none bg-white rounded-xl border border-civic-line overflow-hidden">
               <div class="border-b border-civic-line bg-civic-surface px-5 py-4">
                 <h2 class="font-sans text-base font-semibold text-civic-ink">
                   Rincian Dokumen
@@ -184,19 +184,12 @@
                   <li class="py-4 flex flex-col gap-1">
                     <span class="text-xs font-medium text-civic-muted uppercase tracking-wider">Instansi</span>
                     <span class="text-sm font-semibold text-civic-ink">
-                      {{ dokumen.organization ? dokumen.organization.name : 'Pemerintah Kabupaten Sinjai' }}
+                      {{ formatOrgName(dokumen.organization?.name) }}
                     </span>
                   </li>
                   <li class="py-4 flex flex-col gap-2">
                     <span class="text-xs font-medium text-civic-muted uppercase tracking-wider">Kategori &amp; Jenis</span>
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <span v-if="dokumen.kategori" class="px-2 py-0.5 bg-civic-surface text-civic-ink font-semibold uppercase tracking-[0.04em] rounded text-[11px] border border-civic-line">
-                        {{ dokumen.kategori }}
-                      </span>
-                      <span v-if="dokumen.jenis_dokumen" class="px-2 py-0.5 bg-civic-variant text-civic-emerald font-medium rounded text-xs border border-civic-line">
-                        {{ dokumen.jenis_dokumen }}
-                      </span>
-                    </div>
+                    <UiDocumentBadges :category="dokumen.kategori" :types="dokumen.jenis_dokumen" />
                   </li>
                   <li class="py-4 flex flex-col gap-1">
                     <span class="text-xs font-medium text-civic-muted uppercase tracking-wider">Sifat Akses</span>
@@ -681,7 +674,7 @@ const structuredData = computed(() => {
     creator: doc.organization?.name
       ? {
           '@type': 'GovernmentOrganization',
-          name: doc.organization.name,
+          name: formatOrgName(doc.organization.name),
         }
       : undefined,
     encodingFormat: doc.file_path?.toLowerCase().endsWith('.pdf') ? 'application/pdf' : undefined,

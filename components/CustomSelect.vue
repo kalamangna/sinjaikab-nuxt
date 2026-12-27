@@ -22,7 +22,7 @@
         </span>
         
         <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-            <svg class="h-4 w-4 text-civic-muted group-hover:text-civic-emerald transition-transform duration-200" 
+            <svg class="h-4 w-4 text-civic-muted group-hover:text-civic-emerald transition-[transform,color] duration-200" 
                  :class="open ? 'rotate-180 text-civic-emerald' : ''" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">
                 <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
             </svg>
@@ -64,6 +64,7 @@
               role="listbox"
               :aria-label="ariaLabel || placeholder"
               :aria-activedescendant="activeOptionId"
+              @mouseleave="activeIndex = -1"
               class="max-h-[min(18rem,45dvh)] py-1 text-sm overflow-auto outline-none focus:outline-none [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-civic-line [&::-webkit-scrollbar-thumb]:rounded-full" tabindex="-1">
               <li v-for="(item, index) in filteredData" :key="item.value"
                   :id="`${listboxId}-option-${index}`"
@@ -71,16 +72,21 @@
                   :aria-selected="String(modelValue) === String(item.value) ? 'true' : 'false'"
                   @click="select(item)" 
                   @mouseenter="activeIndex = index"
-                  class="mx-1 my-0.5 rounded-md text-civic-ink cursor-pointer select-none relative py-2.5 pl-3 pr-9 transition-colors duration-150 group/item outline-none"
+                  class="mx-1 my-0.5 rounded-md cursor-pointer select-none relative py-2.5 pl-3 pr-9 transition-colors duration-150 outline-none"
                   :class="[
-                    String(modelValue) === String(item.value) ? 'bg-civic-variant text-civic-emerald font-semibold' : 'hover:bg-civic-emerald hover:text-white',
-                    index === activeIndex && String(modelValue) !== String(item.value) ? 'ring-2 ring-inset ring-civic-gold-accent/60 bg-civic-surface-low' : ''
+                    String(modelValue) === String(item.value) ? 'font-semibold' : '',
+                    index === activeIndex
+                      ? 'bg-civic-emerald text-white'
+                      : String(modelValue) === String(item.value)
+                        ? 'bg-civic-variant text-civic-emerald'
+                        : 'text-civic-ink'
                   ]">
                   
                   <span class="block truncate">{{ item.label }}</span>
 
                   <span v-if="String(modelValue) === String(item.value)" 
-                        class="absolute inset-y-0 right-0 flex items-center pr-3 text-civic-emerald group-hover/item:text-white">
+                        class="absolute inset-y-0 right-0 flex items-center pr-3 transition-colors duration-150"
+                        :class="index === activeIndex ? 'text-white' : 'text-civic-emerald'">
                       <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">
                           <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                       </svg>
