@@ -8,7 +8,7 @@ export default defineNuxtConfig({
           src: "https://cdn.jsdelivr.net/gh/kalamangna/a11y-sinjaikab@main/dist/widget.min.js",
           "data-position": "bottom-left",
           "data-lang": "id",
-          "data-color": "#046C3B",
+          "data-color": "#004129",
           defer: true,
         },
       ],

@@ -9,6 +9,7 @@ export default defineEventHandler(() => {
       id: item.id,
       slug: item.slug,
       judul: item.judul,
+      kategori: item.kategori || "",
       date: item.updated_at || "",
     })),
   };

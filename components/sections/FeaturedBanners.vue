@@ -1,30 +1,148 @@
 <template>
   <section
-    aria-label="Potensi Investasi Daerah"
-    class="py-10 md:py-12 bg-civic-paper"
+    id="data-investasi"
+    aria-label="Sinjai dalam Data dan Potensi Investasi Daerah"
+    class="scroll-mt-[calc(4rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+env(safe-area-inset-top))] py-14 md:py-20 bg-civic-paper"
   >
     <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
-      <div class="bg-white border border-civic-line rounded-lg p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div class="space-y-2.5 max-w-2xl">
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-civic-ink tracking-[-0.02em]">
-            Peta Potensi &amp; Peluang Investasi
-          </h2>
-          <p class="text-sm sm:text-base text-civic-muted leading-relaxed">
-            Lihat sektor unggulan dan peluang investasi di Kabupaten Sinjai.
-          </p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <!-- Kiri: Sinjai dalam Data (Data nyata dari Satu Data & PPID) -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-civic-line">
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
+              Sinjai dalam Data
+            </h2>
+            <a
+              href="https://satudata.sinjaikab.go.id/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-9 text-xs sm:text-sm font-semibold text-civic-emerald hover:text-civic-forest transition-colors whitespace-nowrap rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
+            >
+              <span>Portal Satu Data<span class="sr-only"> (buka di tab baru)</span></span>
+              <AppIcon name="arrow-up-right-from-square" class="text-[11px]" />
+            </a>
+          </div>
+
+          <ul class="grid grid-cols-2 gap-3">
+            <li class="p-4 sm:p-5 rounded-xl bg-civic-surface-low border border-civic-line flex flex-col gap-1.5">
+              <span class="text-xs font-medium text-civic-muted">Dataset Terbuka</span>
+              <span class="font-mono text-2xl sm:text-3xl font-semibold text-civic-emerald tabular-nums leading-none">
+                <template v-if="satuData.datasetCount > 0">{{ satuData.datasetCount }}</template>
+                <template v-else><span aria-hidden="true">–</span><span class="sr-only">Belum tersedia</span></template>
+              </span>
+              <span class="text-[11px] text-civic-muted">Satu Data</span>
+            </li>
+            <li class="p-4 sm:p-5 rounded-xl bg-civic-surface-low border border-civic-line flex flex-col gap-1.5">
+              <span class="text-xs font-medium text-civic-muted">Kategori Data</span>
+              <span class="font-mono text-2xl sm:text-3xl font-semibold text-civic-emerald tabular-nums leading-none">
+                <template v-if="satuData.themeCount > 0">{{ satuData.themeCount }}</template>
+                <template v-else><span aria-hidden="true">–</span><span class="sr-only">Belum tersedia</span></template>
+              </span>
+              <span class="text-[11px] text-civic-muted">Satu Data</span>
+            </li>
+          </ul>
+
+          <div
+            v-if="satuData.themes.length > 0"
+            class="p-4 sm:p-5 rounded-xl bg-civic-surface-low border border-civic-line flex flex-col gap-3 flex-1"
+          >
+            <p class="text-xs font-semibold text-civic-gold">
+              Kategori Dataset Terbanyak
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm">
+              <li
+                v-for="theme in satuData.themes"
+                :key="theme.name"
+                class="flex flex-col gap-1.5"
+              >
+                <div class="flex items-center justify-between gap-3">
+                  <span class="text-civic-ink truncate">{{ theme.name }}</span>
+                  <span class="font-mono text-xs font-medium text-civic-emerald tabular-nums shrink-0 whitespace-nowrap">
+                    {{ theme.count }} dataset
+                  </span>
+                </div>
+                <div aria-hidden="true" class="w-full h-1 rounded-full bg-civic-variant overflow-hidden">
+                  <div
+                    class="h-full rounded-full bg-civic-emerald"
+                    :style="{ width: `${themePercent(theme.count)}%` }"
+                  ></div>
+                </div>
+              </li>
+            </ul>
+            <p
+              v-if="satuData.themeCount > satuData.themes.length"
+              class="pt-2 mt-auto border-t border-civic-line text-xs text-civic-muted"
+            >
+              <span class="font-mono tabular-nums">{{ satuData.themeCount - satuData.themes.length }}</span> kategori lainnya ada di Portal Satu Data.
+            </p>
+          </div>
+          <div
+            v-else
+            class="p-4 sm:p-5 rounded-xl bg-civic-surface-low border border-dashed border-civic-outline/60 flex flex-col gap-1.5"
+          >
+            <p class="text-xs font-semibold text-civic-gold">
+              Daftar Kategori Belum Tersedia
+            </p>
+            <p class="text-xs sm:text-sm text-civic-muted leading-relaxed">
+              Katalog sedang tidak merespons. Buka Portal Satu Data untuk melihat seluruh kategori.
+            </p>
+          </div>
         </div>
 
-        <div class="shrink-0">
-          <a
-            href="https://potensi-investasi.sinjaikab.go.id/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 min-h-11 w-full sm:w-auto px-4 sm:px-6 py-2.5 bg-civic-emerald hover:bg-civic-emerald-dark text-white rounded-lg font-semibold text-[13px] sm:text-sm whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
-          >
-            <AppIcon name="map-location-dot" class="text-sm" />
-            <span>Kunjungi Portal Investasi<span class="sr-only"> (buka di tab baru)</span></span>
-            <AppIcon name="arrow-up-right-from-square" class="text-xs opacity-90" />
-          </a>
+        <!-- Kanan: Potensi & Peluang Investasi -->
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-civic-line">
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
+              Potensi &amp; Peluang Investasi
+            </h2>
+            <a
+              href="https://potensi-investasi.sinjaikab.go.id/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-9 text-xs sm:text-sm font-semibold text-civic-emerald hover:text-civic-forest transition-colors whitespace-nowrap rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
+            >
+              <span>Portal Investasi<span class="sr-only"> (buka di tab baru)</span></span>
+              <AppIcon name="arrow-up-right-from-square" class="text-[11px]" />
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch flex-1">
+            <article
+              v-for="item in investmentSlots"
+              :key="item.title"
+              class="h-full p-5 sm:p-6 rounded-xl bg-white border border-dashed border-civic-outline/60 flex flex-col justify-center gap-2"
+            >
+              <span class="block font-mono text-[11px] font-medium text-civic-gold">
+                {{ item.sector }}
+              </span>
+              <h3 class="font-sans font-semibold text-sm sm:text-base text-civic-ink leading-snug">
+                {{ item.title }}
+              </h3>
+              <p class="text-xs sm:text-sm text-civic-muted leading-relaxed">
+                {{ item.description }}
+              </p>
+            </article>
+          </div>
+
+          <div class="p-5 rounded-xl bg-civic-surface border border-civic-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-xs font-semibold text-civic-gold">
+                Portal Potensi Investasi
+              </p>
+              <p class="text-xs sm:text-sm text-civic-muted leading-snug">
+                Peta wilayah dan sektor unggulan Kabupaten Sinjai.
+              </p>
+            </div>
+            <a
+              href="https://potensi-investasi.sinjaikab.go.id/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 min-h-11 px-4 bg-civic-emerald hover:bg-civic-forest text-white rounded-lg font-semibold text-xs sm:text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2 shrink-0"
+            >
+              <span>Buka Portal Investasi<span class="sr-only"> (buka di tab baru)</span></span>
+              <AppIcon name="arrow-up-right-from-square" class="text-[11px]" />
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -32,5 +150,66 @@
 </template>
 
 <script setup lang="ts">
-// Seksi Peta Potensi & Peluang Investasi resmi Kabupaten Sinjai
+import { ref, watch, onMounted } from "vue";
+
+interface SatuDataSummary {
+  datasetCount: number;
+  themeCount: number;
+  themes: Array<{ name: string; count: number }>;
+}
+
+const props = defineProps<{
+  initialSatudata: SatuDataSummary;
+}>();
+
+const satuData = ref<SatuDataSummary>(props.initialSatudata);
+
+const themePercent = (count: number) => {
+  if (satuData.value.datasetCount <= 0) return 0;
+  return Math.max(4, Math.min(100, Math.round((count / satuData.value.datasetCount) * 100)));
+};
+
+watch(
+  () => props.initialSatudata,
+  (val) => {
+    if (satuData.value.datasetCount === 0 && val.datasetCount > 0) {
+      satuData.value = val;
+    }
+  }
+);
+
+onMounted(async () => {
+  if (satuData.value.datasetCount > 0) return;
+  try {
+    const res = await $fetch<SatuDataSummary>("/api/home-satudata", { timeout: 8000 });
+    if (res?.datasetCount > 0) {
+      satuData.value = res;
+    }
+  } catch {
+    // Tetap tampilkan fallback ringkas jika Satu Data tidak merespons
+  }
+});
+
+const investmentSlots = [
+  {
+    sector: "Perikanan & Kelautan",
+    title: "Pengalengan Ikan Muara Lappa",
+    description: "Pengolahan dan pengalengan hasil laut.",
+  },
+  {
+    sector: "Pesisir & Pulau Sembilan",
+    title: "Budidaya & Olahan Rumput Laut",
+    description: "Budidaya dan pengolahan hasil pesisir.",
+  },
+  {
+    sector: "Pertanian & Perkebunan",
+    title: "Pengolahan Pala Sinjai",
+    description: "Minyak atsiri dan produk turunan pala.",
+  },
+  {
+    sector: "Infrastruktur & Pelabuhan",
+    title: "Terminal Serbaguna Pasimarannu",
+    description: "Pengembangan dermaga logistik laut.",
+  },
+];
 </script>

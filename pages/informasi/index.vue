@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Header Halaman -->
-    <section class="bg-civic-emerald-dark text-white print:bg-white print:text-civic-ink pt-24 sm:pt-28 md:pt-32 pb-10 md:pb-12">
+    <section class="bg-civic-forest text-white print:bg-white print:text-civic-ink pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+2.5rem+env(safe-area-inset-top))] pb-10 md:pb-12">
       <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
         <Breadcrumbs
           theme="dark"
@@ -12,19 +12,19 @@
         />
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div class="max-w-2xl">
-            <h1 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-white print:text-civic-ink tracking-[-0.03em] mb-3">
+            <h1 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white print:text-civic-ink tracking-[-0.02em] mb-3">
               {{ pageTitle }}
             </h1>
-            <p class="text-emerald-100 print:text-civic-muted text-sm sm:text-base md:text-lg leading-relaxed">
+            <p class="text-civic-on-dark/90 print:text-civic-muted text-sm sm:text-base md:text-lg leading-relaxed">
               Cari dan unduh dokumen resmi Pemerintah Kabupaten Sinjai.
             </p>
           </div>
           <div
             v-if="!isLoading && totalItems > 0"
-            class="print:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-950/60 border border-emerald-400/30 text-xs text-emerald-50 self-start md:self-auto shrink-0"
+            class="print:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-civic-emerald border border-white/20 text-xs text-civic-on-dark self-start md:self-auto shrink-0"
           >
-            <span aria-hidden="true" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span class="tabular-nums">{{ totalItems }} Dokumen</span>
+            <span aria-hidden="true" class="w-2 h-2 rounded-full bg-civic-gold-bright"></span>
+            <span class="font-mono tabular-nums">{{ totalItems }} Dokumen</span>
           </div>
         </div>
       </div>
@@ -37,25 +37,25 @@
                  :role="notification.type === 'red' ? 'alert' : 'status'"
                  aria-live="polite"
                  :class="[
-                   'mb-6 px-4 py-3.5 rounded-lg flex items-start border',
-                   notification.type === 'red' ? 'bg-red-50 border-red-200 text-civic-crimson' : 'bg-emerald-50 border-emerald-200 text-civic-emerald'
+                   'mb-6 px-4 py-3.5 rounded-xl flex items-start border',
+                   notification.type === 'red' ? 'bg-red-50 border-red-200 text-civic-crimson' : 'bg-civic-variant border-civic-line text-civic-emerald'
                  ]">
                 <div class="flex-shrink-0 mt-0.5">
                     <i :class="notification.type === 'red' ? 'fas fa-exclamation-circle text-civic-crimson text-base' : 'fas fa-check-circle text-civic-emerald text-base'" aria-hidden="true"></i>
                 </div>
                 <div class="ml-3 flex-1">
-                    <p class="text-sm font-semibold" :class="notification.type === 'red' ? 'text-red-900' : 'text-emerald-900'">
+                    <p class="text-sm font-semibold" :class="notification.type === 'red' ? 'text-civic-crimson' : 'text-civic-emerald'">
                         {{ notification.type === 'red' ? 'Perhatian' : 'Berhasil' }}
                     </p>
-                    <p class="mt-0.5 text-sm">{{ notification.message }}</p>
+                    <p class="mt-0.5 text-sm text-civic-ink">{{ notification.message }}</p>
                 </div>
-                <button type="button" @click="notification.message = ''" aria-label="Tutup notifikasi" class="ml-auto -mr-2 -my-2 min-w-11 min-h-11 flex items-center justify-center text-stone-500 hover:text-civic-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald rounded">
+                <button type="button" @click="notification.message = ''" aria-label="Tutup notifikasi" class="ml-auto -mr-2 -my-2 min-w-11 min-h-11 flex items-center justify-center text-civic-muted hover:text-civic-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent rounded">
                     <i class="fas fa-times" aria-hidden="true"></i>
                 </button>
             </div>
 
             <!-- Bilah Filter -->
-            <div class="print:hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center bg-white p-4 sm:p-5 rounded-lg border border-civic-line mb-8 relative z-50">
+            <div class="print:hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center bg-white p-4 sm:p-5 rounded-xl border border-civic-line mb-8 relative z-50">
                     <div class="lg:col-span-3 min-w-0 relative" style="z-index: 50;">
                         <CustomSelect 
                             v-model="filters.kategori" 
@@ -103,8 +103,8 @@
                                 @input="handleSearchInput"
                                 @keydown.enter.prevent="submitSearchNow"
                                 aria-label="Cari dokumen"
-                                placeholder="Cari judul atau instansi" 
-                                class="w-full h-11 pl-9 pr-11 border border-stone-300 rounded-lg focus:ring-2 focus:ring-civic-emerald/20 focus:border-civic-emerald outline-none transition-colors text-base sm:text-sm bg-white text-civic-ink placeholder:text-civic-muted"
+                                placeholder="Cari judul dokumen" 
+                                class="w-full h-11 pl-9 pr-11 border border-civic-outline rounded-lg focus:ring-2 focus:ring-civic-gold-accent/40 focus:border-civic-emerald outline-none transition-colors text-base sm:text-sm bg-white text-civic-ink placeholder:text-civic-muted"
                             >
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-civic-muted">
                                 <i class="fas fa-search text-xs" aria-hidden="true"></i>
@@ -113,7 +113,7 @@
                                 v-if="filters.search" 
                                 @click="clearSearch" 
                                 type="button" 
-                                class="absolute inset-y-0 right-0 min-w-11 flex items-center justify-center text-stone-500 hover:text-civic-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald rounded-r-lg transition-colors"
+                                class="absolute inset-y-0 right-0 min-w-11 flex items-center justify-center text-civic-muted hover:text-civic-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent rounded-r-lg transition-colors"
                                 title="Hapus teks pencarian"
                                 aria-label="Hapus teks pencarian"
                             >
@@ -123,29 +123,29 @@
                     </div>
 
                     <div class="sm:col-span-2 lg:col-span-1">
-                        <button type="button" @click="resetFilters" class="w-full h-11 px-4 lg:px-2 xl:px-4 bg-civic-surface hover:bg-stone-200 text-civic-ink rounded-lg transition-colors flex items-center justify-center gap-2 lg:gap-0 xl:gap-2 font-semibold text-sm border border-stone-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1" title="Reset Filter" aria-label="Reset filter">
+                        <button type="button" @click="resetFilters" class="w-full h-11 px-4 lg:px-2 xl:px-4 bg-civic-surface hover:bg-civic-variant text-civic-ink rounded-lg transition-colors flex items-center justify-center gap-2 lg:gap-0 xl:gap-2 font-semibold text-sm border border-civic-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-1" title="Reset Filter" aria-label="Reset filter">
                             <i class="fas fa-undo-alt text-xs" aria-hidden="true"></i>
                             <span class="lg:sr-only xl:not-sr-only">Reset</span>
                         </button>
                     </div>
             </div>
 
-            <div id="daftar-dokumen" class="scroll-mt-24 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4 relative z-10">
+            <div id="daftar-dokumen" class="scroll-mt-[calc(4rem+1rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+1rem+env(safe-area-inset-top))] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4 relative z-10">
                 <div class="flex items-center gap-3">
-                    <h2 class="font-display text-xl sm:text-2xl font-bold text-civic-ink tracking-[-0.02em]">Daftar Dokumen</h2>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-civic-ink tracking-[-0.015em]">Daftar Dokumen</h2>
                 </div>
-                <div v-if="!isLoading && totalItems > 0" class="text-xs text-civic-muted tabular-nums">
+                <div v-if="!isLoading && totalItems > 0" class="text-xs text-civic-muted font-mono tabular-nums">
                     Menampilkan <span class="font-semibold text-civic-ink">{{ (currentPage - 1) * Number(filters.per_page) + 1 }}–{{ Math.min(currentPage * Number(filters.per_page), totalItems) }}</span> dari <span class="font-semibold text-civic-ink">{{ totalItems }}</span> dokumen
                 </div>
-                <div v-else-if="isLoading && totalItems === 0" class="h-4 w-44 bg-stone-200 rounded animate-pulse motion-reduce:animate-none"></div>
+                <div v-else-if="isLoading && totalItems === 0" class="h-4 w-44 bg-civic-surface rounded animate-pulse motion-reduce:animate-none"></div>
             </div>
 
             <!-- Daftar Dokumen -->
-            <div class="bg-white rounded-lg border border-civic-line overflow-hidden relative min-h-[380px]" style="z-index: 10;" :aria-busy="isLoading ? 'true' : 'false'">
+            <div class="bg-white rounded-xl border border-civic-line overflow-hidden relative min-h-[380px]" style="z-index: 10;" :aria-busy="isLoading ? 'true' : 'false'">
                     <!-- Overlay Loading -->
                     <div v-if="isLoading && items.length > 0" role="status" aria-live="polite" class="absolute inset-0 z-50 flex flex-col items-center justify-center bg-white/80 rounded-lg">
                         <i class="fas fa-circle-notch fa-spin text-3xl text-civic-emerald mb-2.5" aria-hidden="true"></i>
-                        <p class="text-civic-ink font-semibold text-sm">Memuat ulang daftar dokumen...</p>
+                        <p class="text-civic-ink font-semibold text-sm">Memuat dokumen...</p>
                     </div>
 
                     <!-- KONDISI 1: DATA DOKUMEN ADA -->
@@ -157,44 +157,43 @@
                                         <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-12 xl:w-14 text-center">No</th>
                                         <th scope="col" class="py-3.5 px-4 xl:px-5 font-semibold text-civic-muted text-[11px] tracking-wider uppercase min-w-0">Judul Dokumen</th>
                                         <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-40 xl:w-56">Kategori &amp; Jenis</th>
-                                        <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-36 xl:w-52">Sumber</th>
-                                        <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-28 xl:w-36 text-center">Tanggal</th>
+                                        <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-36 xl:w-52">Instansi</th>
+                                        <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-28 xl:w-36 text-center">Tgl. Publikasi</th>
                                         <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-16 text-center">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-civic-line">
                                     <tr v-for="(dokumen, index) in items" :key="dokumen.id" class="transition-colors hover:bg-civic-paper">
-                                        <td class="py-4 px-4 text-center align-middle text-xs text-civic-muted tabular-nums">
+                                        <td class="py-4 px-3 xl:px-4 text-center align-middle font-mono text-xs text-civic-muted tabular-nums">
                                             {{ String((currentPage - 1) * Number(filters.per_page) + index + 1).padStart(2, '0') }}
                                         </td>
-                                        <td class="py-4 px-5 whitespace-normal align-middle">
-                                            <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="block text-sm lg:text-base font-semibold text-civic-ink hover:text-civic-emerald transition-colors leading-snug rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald">
+                                        <td class="py-4 px-4 xl:px-5 whitespace-normal align-middle">
+                                            <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="block text-sm lg:text-[15px] font-semibold text-civic-ink hover:text-civic-emerald transition-colors leading-snug rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent">
                                                 {{ dokumen.judul }}
                                             </NuxtLink>
                                         </td>
-                                        <td class="py-4 px-4 whitespace-normal align-middle">
+                                        <td class="py-4 px-3 xl:px-4 whitespace-normal align-middle">
                                             <div class="flex flex-wrap gap-1.5">
-                                                <span class="inline-block px-2 py-0.5 bg-civic-surface text-civic-ink text-[11px] font-bold uppercase tracking-[0.04em] rounded border border-civic-line">
+                                                <span class="inline-block px-2 py-0.5 bg-civic-surface text-civic-ink text-[11px] font-semibold uppercase tracking-[0.04em] rounded border border-civic-line">
                                                     {{ dokumen.kategori }}
                                                 </span>
-                                                <span v-if="dokumen.jenis_dokumen" class="inline-block px-2 py-0.5 bg-emerald-50 text-civic-emerald text-xs font-medium rounded border border-emerald-200">
+                                                <span v-if="dokumen.jenis_dokumen" class="inline-block px-2 py-0.5 bg-civic-variant text-civic-emerald text-xs font-medium rounded border border-civic-line">
                                                     {{ dokumen.jenis_dokumen }}
                                                 </span>
                                             </div>
                                         </td>
-                                        <td class="py-4 px-4 whitespace-normal align-middle">
-                                            <span v-if="dokumen.organization" class="block text-xs font-medium text-civic-muted leading-snug">
-                                                {{ dokumen.organization.name }}
+                                        <td class="py-4 px-3 xl:px-4 whitespace-normal align-middle">
+                                            <span class="block text-xs font-medium text-civic-muted leading-snug">
+                                                {{ dokumen.organization ? dokumen.organization.name : 'Pemerintah Kabupaten Sinjai' }}
                                             </span>
-                                            <span v-else class="text-xs text-civic-muted italic">Pemerintah Kabupaten Sinjai</span>
                                         </td>
-                                        <td class="py-4 px-4 text-center align-middle">
-                                            <span class="text-xs text-civic-muted tabular-nums whitespace-nowrap">
+                                        <td class="py-4 px-3 xl:px-4 text-center align-middle">
+                                            <span class="font-mono text-xs text-civic-muted tabular-nums whitespace-nowrap">
                                                 {{ formatDate(dokumen.published_at || dokumen.created_at) }}
                                             </span>
                                         </td>
-                                        <td class="py-4 px-4 text-center align-middle">
-                                            <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="inline-flex items-center justify-center w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 bg-white hover:bg-civic-emerald text-civic-ink hover:text-white border border-stone-300 hover:border-civic-emerald rounded-lg text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">
+                                        <td class="py-4 px-3 xl:px-4 text-center align-middle">
+                                            <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="inline-flex items-center justify-center w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 bg-white hover:bg-civic-emerald text-civic-ink hover:text-white border border-civic-line hover:border-civic-emerald rounded-lg text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-1" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">
                                                 <i class="fas fa-eye" aria-hidden="true"></i>
                                             </NuxtLink>
                                         </td>
@@ -210,25 +209,25 @@
                                         {{ dokumen.judul }}
                                     </NuxtLink>
               
-                                    <div v-if="dokumen.organization" class="text-xs text-civic-muted font-medium">
-                                        {{ dokumen.organization.name }}
+                                    <div class="text-xs text-civic-muted font-medium">
+                                        {{ dokumen.organization ? dokumen.organization.name : 'Pemerintah Kabupaten Sinjai' }}
                                     </div>
 
                                     <div class="flex items-center gap-1.5 flex-wrap">
-                                        <span class="px-2 py-0.5 bg-civic-surface text-civic-ink font-bold uppercase tracking-[0.04em] rounded text-[11px] border border-civic-line">
+                                        <span class="px-2 py-0.5 bg-civic-surface text-civic-ink font-semibold uppercase tracking-[0.04em] rounded text-[11px] border border-civic-line">
                                             {{ dokumen.kategori }}
                                         </span>
-                                        <span v-if="dokumen.jenis_dokumen" class="px-2 py-0.5 bg-emerald-50 text-civic-emerald font-medium rounded text-[11px] border border-emerald-200">
+                                        <span v-if="dokumen.jenis_dokumen" class="px-2 py-0.5 bg-civic-variant text-civic-emerald font-medium rounded text-[11px] border border-civic-line">
                                             {{ dokumen.jenis_dokumen }}
                                         </span>
                                     </div>
                                 </div>
 
                                 <div class="flex items-center justify-between gap-2 pt-3 border-t border-civic-line">
-                                    <span class="text-[11px] text-civic-muted tabular-nums">
+                                    <span class="font-mono text-[11px] text-civic-muted tabular-nums">
                                         {{ formatDate(dokumen.published_at || dokumen.created_at) }}
                                     </span>
-                                    <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="inline-flex items-center justify-center min-h-11 px-4 bg-civic-emerald hover:bg-civic-emerald-dark active:bg-civic-emerald-dark text-white rounded-lg text-xs font-semibold transition-colors gap-1.5 shrink-0" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">
+                                    <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="inline-flex items-center justify-center min-h-11 px-4 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest text-white rounded-lg text-xs font-semibold transition-colors gap-1.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">
                                         <i class="fas fa-eye text-[11px]" aria-hidden="true"></i>
                                         <span>Lihat Detail</span>
                                     </NuxtLink>
@@ -248,19 +247,19 @@
                                         <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-12 xl:w-14 text-center">No</th>
                                         <th class="py-3.5 px-4 xl:px-5 font-semibold text-civic-muted text-[11px] tracking-wider uppercase min-w-0">Judul Dokumen</th>
                                         <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-40 xl:w-56">Kategori &amp; Jenis</th>
-                                        <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-36 xl:w-52">Sumber</th>
-                                        <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-28 xl:w-36 text-center">Tanggal</th>
+                                        <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-36 xl:w-52">Instansi</th>
+                                        <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-28 xl:w-36 text-center">Tgl. Publikasi</th>
                                         <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-16 text-center">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-civic-line">
                                     <tr v-for="n in 5" :key="'skel-row-' + n" class="animate-pulse motion-reduce:animate-none">
-                                        <td class="py-5 px-4 text-center"><div class="h-3.5 w-6 bg-stone-200 rounded mx-auto"></div></td>
-                                        <td class="py-5 px-5"><div class="h-4 bg-stone-200 rounded w-4/5"></div></td>
-                                        <td class="py-5 px-4"><div class="flex gap-1.5"><div class="h-5 w-24 bg-stone-200 rounded"></div><div class="h-5 w-16 bg-emerald-100 rounded"></div></div></td>
-                                        <td class="py-5 px-4"><div class="h-3.5 w-32 bg-stone-200 rounded"></div></td>
-                                        <td class="py-5 px-4 text-center"><div class="h-3.5 w-20 bg-stone-200 rounded mx-auto"></div></td>
-                                        <td class="py-5 px-4 text-center"><div class="w-9 h-9 bg-stone-200 rounded-lg mx-auto"></div></td>
+                                        <td class="py-5 px-4 text-center"><div class="h-3.5 w-6 bg-civic-surface rounded mx-auto"></div></td>
+                                        <td class="py-5 px-5"><div class="h-4 bg-civic-surface rounded w-4/5"></div></td>
+                                        <td class="py-5 px-4"><div class="flex gap-1.5"><div class="h-5 w-24 bg-civic-surface rounded"></div><div class="h-5 w-16 bg-civic-variant rounded"></div></div></td>
+                                        <td class="py-5 px-4"><div class="h-3.5 w-32 bg-civic-surface rounded"></div></td>
+                                        <td class="py-5 px-4 text-center"><div class="h-3.5 w-20 bg-civic-surface rounded mx-auto"></div></td>
+                                        <td class="py-5 px-4 text-center"><div class="w-9 h-9 bg-civic-surface rounded-lg mx-auto"></div></td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -269,15 +268,15 @@
                         <!-- Skeleton Mobile Cards -->
                         <div aria-hidden="true" class="grid grid-cols-1 md:grid-cols-2 lg:hidden relative z-10 gap-px bg-civic-line">
                             <div v-for="n in 4" :key="'skel-mob-' + n" class="bg-white p-5 space-y-3 animate-pulse motion-reduce:animate-none">
-                                <div class="h-4 bg-stone-200 rounded w-4/5"></div>
-                                <div class="h-3 bg-stone-200 rounded w-1/3"></div>
+                                <div class="h-4 bg-civic-surface rounded w-4/5"></div>
+                                <div class="h-3 bg-civic-surface rounded w-1/3"></div>
                                 <div class="flex gap-2">
-                                    <div class="h-5 w-20 bg-stone-200 rounded"></div>
-                                    <div class="h-5 w-16 bg-emerald-100 rounded"></div>
+                                    <div class="h-5 w-20 bg-civic-surface rounded"></div>
+                                    <div class="h-5 w-16 bg-civic-variant rounded"></div>
                                 </div>
                                 <div class="pt-2 flex justify-between items-center border-t border-civic-line">
-                                    <div class="h-3 w-24 bg-stone-200 rounded"></div>
-                                    <div class="h-9 w-28 bg-stone-200 rounded-lg"></div>
+                                    <div class="h-3 w-24 bg-civic-surface rounded"></div>
+                                    <div class="h-9 w-28 bg-civic-surface rounded-lg"></div>
                                 </div>
                             </div>
                         </div>
@@ -286,20 +285,20 @@
                     <!-- KONDISI 3: BELUM ADA DATA -->
                     <div v-else class="py-20 px-4 text-center relative z-10">
                         <div class="flex flex-col items-center justify-center">
-                            <div class="w-14 h-14 bg-civic-surface rounded-lg flex items-center justify-center mb-4 border border-civic-line">
-                                <i class="fas fa-folder-open text-2xl text-stone-400" aria-hidden="true"></i>
+                            <div class="w-14 h-14 bg-civic-surface rounded-xl flex items-center justify-center mb-4 border border-civic-line">
+                                <i class="fas fa-folder-open text-2xl text-civic-muted" aria-hidden="true"></i>
                             </div>
-                            <h3 class="font-display text-lg font-bold text-civic-ink mb-1">
+                            <h3 class="font-sans text-lg font-semibold text-civic-ink mb-1">
                                 {{ hasActiveFilters ? 'Dokumen Tidak Ditemukan' : 'Belum Ada Dokumen' }}
                             </h3>
                             <p class="text-sm text-civic-muted max-w-sm">
-                                {{ hasActiveFilters ? 'Ubah kata kunci atau reset filter yang aktif.' : 'Coba muat ulang halaman beberapa saat lagi.' }}
+                                {{ hasActiveFilters ? 'Ubah kata kunci atau reset filter.' : 'Muat ulang halaman nanti.' }}
                             </p>
                             <button
                                 v-if="hasActiveFilters"
                                 type="button"
                                 @click="resetFilters"
-                                class="mt-5 inline-flex items-center justify-center gap-2 min-h-11 px-5 bg-civic-emerald hover:bg-civic-emerald-dark text-white rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+                                class="mt-5 inline-flex items-center justify-center gap-2 min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
                             >
                                 <i class="fas fa-undo-alt text-xs" aria-hidden="true"></i>
                                 <span>Reset Filter</span>
@@ -314,7 +313,7 @@
                                 type="button"
                                 @click="changePage(currentPage - 1)" 
                                 :disabled="currentPage === 1" 
-                                class="w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 flex items-center justify-center rounded-lg border border-stone-300 bg-white text-xs font-semibold text-civic-ink hover:bg-civic-surface disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
+                                class="w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 flex items-center justify-center rounded-lg border border-civic-line bg-white text-xs font-semibold text-civic-ink hover:bg-civic-surface disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
                                 title="Halaman Sebelumnya"
                                 aria-label="Halaman Sebelumnya"
                             >
@@ -334,10 +333,10 @@
                                     type="button"
                                     @click="changePage(page)" 
                                     :class="[
-                                        'w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 flex items-center justify-center text-xs sm:text-sm font-semibold tabular-nums rounded-lg border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald', 
+                                        'w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 flex items-center justify-center font-mono text-xs sm:text-sm font-semibold tabular-nums rounded-lg border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent', 
                                         page === currentPage 
                                             ? 'bg-civic-emerald border-civic-emerald text-white' 
-                                            : 'bg-white border-stone-300 text-civic-ink hover:bg-civic-surface'
+                                            : 'bg-white border-civic-line text-civic-ink hover:bg-civic-surface'
                                     ]"
                                     :title="'Halaman ' + page"
                                     :aria-label="'Halaman ' + page"
@@ -351,7 +350,7 @@
                                 type="button"
                                 @click="changePage(currentPage + 1)" 
                                 :disabled="currentPage === lastPage" 
-                                class="w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 flex items-center justify-center rounded-lg border border-stone-300 bg-white text-xs font-semibold text-civic-ink hover:bg-civic-surface disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
+                                class="w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 flex items-center justify-center rounded-lg border border-civic-line bg-white text-xs font-semibold text-civic-ink hover:bg-civic-surface disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
                                 title="Halaman Selanjutnya"
                                 aria-label="Halaman Selanjutnya"
                             >
@@ -528,15 +527,6 @@ const hasActiveFilters = computed(() =>
   )
 )
 
-const getDownloadUrl = (dokumen) => {
-  if (!dokumen || !dokumen.file_path) return '#'
-  if (dokumen.file_path.startsWith('http://') || dokumen.file_path.startsWith('https://')) {
-    return dokumen.file_path
-  }
-  return `https://ppidkab.sinjaikab.go.id/storage/${dokumen.file_path}`
-}
-
-
 const formatDate = (dateStr) => {
   if (!dateStr) return ''
   const date = new Date(dateStr)
@@ -606,10 +596,6 @@ if (data.value?.kategori_jenis && Object.keys(data.value.kategori_jenis).length 
 }
 
 onMounted(() => {
-  if (import.meta.client) {
-    window.scrollTo({ top: 0, behavior: 'instant' })
-  }
-
   const currentFilterStr = JSON.stringify(cleanFilters.value)
   const cachedFilterStr = data.value?._filtersHash
 

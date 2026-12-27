@@ -13,13 +13,13 @@
       />
       <AppIcon
         name="arrow-up-right-from-square"
-        class="text-[11px] text-stone-400 group-hover:text-civic-emerald transition-colors duration-200 shrink-0"
+        class="text-[11px] text-civic-muted group-hover:text-civic-emerald transition-colors duration-200 shrink-0"
       />
     </div>
 
     <div>
-      <h3 class="font-display font-semibold text-sm sm:text-base text-civic-ink group-hover:text-civic-emerald transition-colors leading-tight mb-1">
-        {{ title }}
+      <h3 class="font-sans font-semibold text-sm sm:text-[15px] text-civic-ink group-hover:text-civic-emerald transition-colors leading-tight mb-1">
+        {{ title }}<span class="sr-only"> (buka di tab baru)</span>
       </h3>
       <p class="text-xs text-civic-muted leading-snug">
         {{ description }}

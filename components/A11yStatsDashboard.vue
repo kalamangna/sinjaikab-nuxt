@@ -47,7 +47,7 @@ async function fetchStats() {
     if (status === 401 || status === 403) {
       authError.value = 'Kunci akses salah. Periksa kunci lalu ulangi.';
     } else if (status === 503) {
-      authError.value = err.data?.statusMessage || 'Kunci admin server belum dikonfigurasi.';
+      authError.value = err.data?.statusMessage || 'Kunci admin belum diatur di server.';
     } else {
       authError.value = err.data?.statusMessage || 'Gagal terhubung ke server. Coba lagi.';
     }
@@ -118,8 +118,8 @@ function getEventDescription(event: any) {
   const val = event.feature_value || event.value;
 
   if (type === 'impression') return { label: 'Tayangan Widget', badge: 'bg-civic-surface text-civic-muted border-civic-line' };
-  if (type === 'modal_open') return { label: 'Buka Panel', badge: 'bg-emerald-50 text-civic-emerald border-emerald-200' };
-  if (type === 'reset') return { label: 'Reset Opsi', badge: 'bg-amber-50 text-civic-gold border-amber-200' };
+  if (type === 'modal_open') return { label: 'Buka Panel', badge: 'bg-civic-variant text-civic-emerald border-civic-line' };
+  if (type === 'reset') return { label: 'Reset Opsi', badge: 'bg-civic-surface-low text-civic-gold border-civic-gold-accent/40' };
   if (type === 'feature_toggle') {
     const featName = getFeatureLabel(feat);
     const detail = val && val !== 'true' ? `: ${val}` : '';
@@ -167,7 +167,7 @@ const sortedFeatureList = computed(() => {
             <img src="/sinjai.png" width="32" height="32" alt="Lambang Daerah Sinjai" class="h-8 w-auto object-contain" decoding="async" />
           </picture>
           <div class="flex items-center gap-2 min-w-0">
-            <h1 class="font-display font-bold text-sm sm:text-base text-civic-ink truncate">Statistik Aksesibilitas</h1>
+            <h1 class="font-sans font-bold text-sm sm:text-base text-civic-ink truncate">Statistik Aksesibilitas</h1>
             <span class="hidden sm:inline-block text-[11px] font-medium text-civic-muted bg-civic-surface border border-civic-line px-2 py-0.5 rounded-md shrink-0">
               a11y-sinjaikab
             </span>
@@ -189,7 +189,7 @@ const sortedFeatureList = computed(() => {
               @click="fetchStats"
               :disabled="loading"
               :aria-busy="loading ? 'true' : 'false'"
-              class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 [@media(pointer:fine)]:min-h-10 [@media(pointer:fine)]:min-w-0 px-3 text-xs font-semibold text-civic-ink bg-white hover:bg-civic-surface border border-stone-300 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
+              class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 [@media(pointer:fine)]:min-h-10 [@media(pointer:fine)]:min-w-0 px-3 text-xs font-semibold text-civic-ink bg-white hover:bg-civic-surface border border-civic-line rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
               title="Segarkan data"
             >
               <i :class="['fa-solid fa-rotate-right text-[11px]', loading ? 'animate-spin motion-reduce:animate-none text-civic-emerald' : '']" aria-hidden="true"></i>
@@ -210,8 +210,8 @@ const sortedFeatureList = computed(() => {
     <!-- Konten Utama -->
     <main id="main-content" tabindex="-1" class="max-w-5xl mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] pt-8 pb-[max(2rem,env(safe-area-inset-bottom))] focus:outline-none">
       <!-- Form Kunci Akses -->
-      <div v-if="!isAuthenticated" class="max-w-sm mx-auto my-12 bg-white border border-civic-line border-t-[3px] border-t-civic-emerald rounded-lg p-6">
-        <h2 class="font-display text-lg font-bold text-civic-ink text-center mb-1">Kunci Akses Admin</h2>
+      <div v-if="!isAuthenticated" class="max-w-sm mx-auto my-12 bg-white border border-civic-line rounded-xl p-6">
+        <h2 class="font-sans text-lg font-bold text-civic-ink text-center mb-1">Kunci Akses Admin</h2>
         <p class="text-xs text-civic-muted text-center mb-5">Masukkan kunci akses untuk melihat data pemakaian widget.</p>
 
         <form @submit.prevent="handleLogin" class="space-y-3">
@@ -224,7 +224,7 @@ const sortedFeatureList = computed(() => {
               placeholder="Kunci akses"
               :aria-invalid="authError ? 'true' : undefined"
               :aria-describedby="authError ? 'a11y-access-key-error' : undefined"
-              class="w-full min-h-11 px-3.5 text-base sm:text-sm rounded-lg border border-stone-300 bg-white text-civic-ink placeholder:text-civic-muted focus:outline-none focus:border-civic-emerald focus:ring-2 focus:ring-civic-emerald/20 transition-colors"
+              class="w-full min-h-11 px-3.5 text-base sm:text-sm rounded-lg border border-civic-outline bg-white text-civic-ink placeholder:text-civic-muted focus:outline-none focus:border-civic-emerald focus:ring-2 focus:ring-civic-gold-accent/40 transition-colors"
               required
             />
           </div>
@@ -236,7 +236,7 @@ const sortedFeatureList = computed(() => {
           <button
             type="submit"
             :disabled="loading"
-            class="w-full min-h-11 bg-civic-emerald hover:bg-civic-emerald-dark disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+            class="w-full min-h-11 bg-civic-emerald hover:bg-civic-forest disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
           >
             <span v-if="!loading">Lihat Statistik</span>
             <span v-else class="flex items-center justify-center gap-1.5">
@@ -287,13 +287,13 @@ const sortedFeatureList = computed(() => {
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="bg-white border border-civic-line rounded-lg overflow-hidden flex flex-col">
             <div class="px-5 py-3.5 border-b border-civic-line bg-civic-surface">
-              <h2 class="font-display text-sm font-bold text-civic-ink">Preferensi Fitur</h2>
+              <h2 class="font-sans text-sm font-bold text-civic-ink">Preferensi Fitur</h2>
               <p class="text-xs text-civic-muted mt-0.5">Jumlah pemakaian tiap fitur widget</p>
             </div>
 
             <div class="p-5 flex-1 flex flex-col justify-center">
               <div v-if="!sortedFeatureList.length" class="text-center py-6 text-civic-muted text-xs">
-                Belum ada fitur dipakai.
+                Belum ada penggunaan fitur.
               </div>
               <div v-else class="space-y-3.5">
                 <div v-for="item in sortedFeatureList" :key="item.key" class="space-y-1">
@@ -313,16 +313,16 @@ const sortedFeatureList = computed(() => {
           </div>
 
           <div class="lg:col-span-2 bg-white border border-civic-line rounded-lg overflow-hidden flex flex-col">
-            <div class="px-5 py-3.5 border-b border-civic-line bg-civic-surface flex items-center justify-between gap-2">
+            <div class="px-5 py-3.5 border-b border-civic-line bg-civic-surface flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
               <div>
-                <h2 class="font-display text-sm font-bold text-civic-ink">Website Terpasang</h2>
+                <h2 class="font-sans text-sm font-bold text-civic-ink">Website Terpasang</h2>
                 <p class="text-xs text-civic-muted mt-0.5">Domain yang memuat widget</p>
               </div>
-              <span class="text-[11px] text-civic-muted tabular-nums shrink-0">Diperbarui {{ lastUpdated }}</span>
+              <span class="font-mono text-[11px] text-civic-muted tabular-nums shrink-0">Diperbarui {{ lastUpdated }}</span>
             </div>
 
             <div class="overflow-x-auto flex-1">
-              <table aria-label="Daftar website terpasang" class="w-full text-left text-xs text-civic-ink">
+              <table aria-label="Daftar website terpasang" class="w-full min-w-[480px] text-left text-xs text-civic-ink">
                 <thead class="text-[11px] uppercase bg-civic-paper text-civic-muted font-semibold border-b border-civic-line">
                   <tr>
                     <th scope="col" class="px-5 py-3">Domain</th>
@@ -334,7 +334,7 @@ const sortedFeatureList = computed(() => {
                 <tbody class="divide-y divide-civic-line">
                   <tr v-if="!stats?.domains?.length">
                     <td colspan="4" class="text-center py-8 text-civic-muted text-xs">
-                      Belum ada domain.
+                      Belum ada website terdaftar.
                     </td>
                   </tr>
                   <tr
@@ -350,7 +350,7 @@ const sortedFeatureList = computed(() => {
                         class="hover:text-civic-emerald inline-flex items-center gap-1.5 transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
                       >
                         <span>{{ dom.domain }}<span class="sr-only"> (buka di tab baru)</span></span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-stone-400" aria-hidden="true"></i>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-civic-muted" aria-hidden="true"></i>
                       </a>
                     </td>
                     <td class="px-4 py-3">
@@ -376,13 +376,13 @@ const sortedFeatureList = computed(() => {
         <div class="bg-white border border-civic-line rounded-lg overflow-hidden">
           <div class="px-5 py-3.5 border-b border-civic-line bg-civic-surface flex items-center justify-between gap-2">
             <div>
-              <h2 class="font-display text-sm font-bold text-civic-ink">Riwayat Interaksi Terkini</h2>
+              <h2 class="font-sans text-sm font-bold text-civic-ink">Riwayat Interaksi Terkini</h2>
             </div>
-            <span class="text-[11px] text-civic-muted tabular-nums shrink-0">30 terakhir</span>
+            <span class="text-[11px] text-civic-muted tabular-nums shrink-0">30 interaksi terakhir</span>
           </div>
 
           <div class="overflow-x-auto">
-            <table aria-label="Riwayat interaksi terkini" class="w-full text-left text-xs text-civic-ink">
+            <table aria-label="Riwayat interaksi terkini" class="w-full min-w-[520px] text-left text-xs text-civic-ink">
               <thead class="text-[11px] uppercase bg-civic-paper text-civic-muted font-semibold border-b border-civic-line">
                 <tr>
                   <th scope="col" class="px-5 py-3 w-28">Waktu</th>

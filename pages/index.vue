@@ -9,13 +9,37 @@ interface HomeDocItem {
   kategori?: string;
 }
 
-const { data: homeDocs } = await useAsyncData<{ count: number; items: HomeDocItem[] }>(
-  "home-docs",
-  () => $fetch("/api/home-docs"),
-  {
-    default: () => ({ count: 0, items: [] }),
-  }
-);
+interface HomeNewsItem {
+  title: string;
+  link: string;
+  description: string;
+  pubDate: string;
+  image: string;
+}
+
+interface HomeSatuDataSummary {
+  datasetCount: number;
+  themeCount: number;
+  themes: Array<{ name: string; count: number }>;
+}
+
+const [{ data: homeDocs }, { data: homeNews }, { data: homeSatuData }] = await Promise.all([
+  useAsyncData<{ count: number; items: HomeDocItem[] }>(
+    "home-docs",
+    () => $fetch("/api/home-docs"),
+    { default: () => ({ count: 0, items: [] }) }
+  ),
+  useAsyncData<{ items: HomeNewsItem[] }>(
+    "home-news",
+    () => $fetch("/api/home-news"),
+    { default: () => ({ items: [] }) }
+  ),
+  useAsyncData<HomeSatuDataSummary>(
+    "home-satudata",
+    () => $fetch("/api/home-satudata"),
+    { default: () => ({ datasetCount: 0, themeCount: 0, themes: [] }) }
+  ),
+]);
 
 useHead({
   link: [
@@ -24,7 +48,7 @@ useHead({
       as: "image",
       href: `${config.app.baseURL}bupati-wakil-sinjai-mobile.webp`,
       imageSrcset: `${config.app.baseURL}bupati-wakil-sinjai-mobile.webp 720w, ${config.app.baseURL}bupati-wakil-sinjai.webp 1200w`,
-      imageSizes: "(max-width: 1023px) 100vw, 576px",
+      imageSizes: "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 520px",
       type: "image/webp",
       fetchpriority: "high",
     },
@@ -43,7 +67,7 @@ const services = [
     name: "ppid",
     label: "PPID",
     href: "https://ppidkab.sinjaikab.go.id/",
-    voice: "Situs resmi PPID",
+    voice: "Arsip dokumen publik",
     icon: "fa-solid fa-circle-info",
   },
   {
@@ -57,14 +81,14 @@ const services = [
     name: "jdih",
     label: "JDIH",
     href: "https://jdih.sinjaikab.go.id/",
-    voice: "Produk dan peraturan hukum",
+    voice: "Produk hukum daerah",
     icon: "fa-solid fa-gavel",
   },
   {
     name: "lpse",
     label: "LPSE",
     href: "https://spse.inaproc.id/sinjaikab/",
-    voice: "Pengadaan barang dan jasa",
+    voice: "Pengadaan barang/jasa",
     icon: "fa-solid fa-cart-shopping",
   },
   {
@@ -94,11 +118,17 @@ const services = [
 <template>
   <div class="bg-civic-paper">
     <SectionsHero :service-count="services.length" :doc-count="homeDocs?.count || 0" />
-    <SectionsLatestDocuments :initial-docs="homeDocs?.items || []" />
-    <SectionsServices :services="services" />
+    <SectionsLatestDocuments
+      :initial-docs="homeDocs?.items || []"
+      :initial-news="homeNews?.items || []"
+    />
+    <SectionsExploreSinjai />
     <SectionsVisionMission />
     <SectionsPriorityPrograms />
-    <SectionsFeaturedBanners />
+    <SectionsFeaturedBanners
+      :initial-satudata="homeSatuData || { datasetCount: 0, themeCount: 0, themes: [] }"
+    />
+    <SectionsServices :services="services" />
     <SectionsEmergencyContacts />
     <AppPlugins />
   </div>

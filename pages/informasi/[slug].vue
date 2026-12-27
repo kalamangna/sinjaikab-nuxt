@@ -1,7 +1,7 @@
 <template>
   <div class="w-full min-h-screen bg-civic-paper">
     <!-- Header Dokumen -->
-    <section class="bg-civic-emerald-dark text-white print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-24 sm:pt-28 md:pt-32 pb-10 md:pb-12">
+    <section class="bg-civic-forest text-white print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+2.5rem+env(safe-area-inset-top))] pb-10 md:pb-12">
       <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
         <Breadcrumbs
           theme="dark"
@@ -14,20 +14,20 @@
 
         <!-- Dokumen Selesai Dimuat -->
         <template v-if="dokumen">
-          <h1 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl lg:text-[42px] text-white print:text-civic-ink tracking-[-0.025em] leading-[1.15] max-w-4xl break-words">
+          <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-[42px] text-white print:text-civic-ink tracking-[-0.02em] leading-[1.12] max-w-4xl break-words">
             {{ dokumen.judul }}
           </h1>
-          <div class="print:hidden mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-emerald-100">
+          <div class="print:hidden mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-civic-on-dark/90">
             <span>{{ dokumen.organization ? dokumen.organization.name : 'Pemerintah Kabupaten Sinjai' }}</span>
             <span aria-hidden="true">·</span>
-            <span class="tabular-nums">{{ formatDate(dokumen.published_at || dokumen.created_at) }}</span>
+            <span class="font-mono tabular-nums">{{ formatDate(dokumen.published_at || dokumen.created_at) }}</span>
             <span aria-hidden="true">·</span>
-            <span class="tabular-nums">{{ dokumen.views_count || 0 }} kali dilihat</span>
+            <span class="font-mono tabular-nums">{{ dokumen.views_count || 0 }} kali dilihat</span>
           </div>
         </template>
 
         <!-- Error / Tidak Ditemukan -->
-        <h1 v-else-if="isError" class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-white tracking-[-0.02em] leading-tight max-w-4xl">
+        <h1 v-else-if="isError" class="font-display font-bold text-3xl sm:text-4xl text-white tracking-[-0.02em] leading-tight max-w-4xl">
           Dokumen Tidak Ditemukan
         </h1>
 
@@ -48,13 +48,12 @@
       <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl relative z-20">
         
         <!-- KONDISI 1: ERROR / NOT FOUND -->
-        <div v-if="isError" class="bg-white rounded-lg border border-civic-line p-8 md:p-14 text-center max-w-xl mx-auto">
-          <div class="w-14 h-14 bg-red-50 text-civic-crimson rounded-lg border border-red-200 flex items-center justify-center mx-auto mb-5 text-2xl">
+        <div v-if="isError" class="bg-white rounded-xl border border-civic-line p-8 md:p-14 text-center max-w-xl mx-auto">
+          <div class="w-14 h-14 bg-red-50 text-civic-crimson rounded-xl border border-red-200 flex items-center justify-center mx-auto mb-5 text-2xl">
             <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
           </div>
-          <h2 class="font-display text-2xl font-bold text-civic-ink mb-2">Dokumen Tidak Ditemukan</h2>
           <p class="text-sm text-civic-muted mb-6">Dokumen ini tidak ada di arsip atau alamatnya sudah berubah.</p>
-          <button @click="goBack" type="button" class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-emerald-dark text-white font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
+          <button @click="goBack" type="button" class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2">
             <i class="fas fa-arrow-left mr-2 text-xs" aria-hidden="true"></i> Kembali ke Daftar Dokumen
           </button>
         </div>
@@ -64,16 +63,16 @@
           <!-- Kolom Kiri (Desktop): Deskripsi & Pratinjau; Mobile: Deskripsi (order-1), Pratinjau (order-3) -->
           <div class="contents lg:flex lg:flex-col lg:col-span-8 lg:gap-6">
             <!-- Deskripsi Dokumen -->
-            <div v-if="dokumen.deskripsi" class="order-1 lg:order-none bg-white rounded-lg border border-civic-line overflow-hidden">
+            <div v-if="dokumen.deskripsi" class="order-1 lg:order-none bg-white rounded-xl border border-civic-line overflow-hidden">
               <div class="border-b border-civic-line bg-civic-surface px-5 sm:px-6 py-4">
-                <h2 class="font-display text-lg font-bold text-civic-ink flex items-center gap-2">
+                <h2 class="font-sans text-base font-semibold text-civic-ink flex items-center gap-2">
                   <i class="fas fa-info-circle text-civic-emerald text-base" aria-hidden="true"></i>
-                  <span>Deskripsi Dokumen</span>
+                  <span>Deskripsi</span>
                 </h2>
               </div>
               <div class="p-5 sm:p-6 overflow-x-auto">
                 <div
-                  class="max-w-none text-civic-ink leading-relaxed text-sm sm:text-base break-words [&_p]:mb-3 [&_p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-3 [&_li]:mb-1 [&_h2]:font-display [&_h2]:font-bold [&_h2]:text-lg [&_h2]:mt-5 [&_h2]:mb-2 [&_h3]:font-display [&_h3]:font-bold [&_h3]:text-base [&_h3]:mt-4 [&_h3]:mb-2 [&_h4]:font-semibold [&_h4]:mt-3 [&_h4]:mb-1 [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_a]:text-civic-emerald [&_a]:underline [&_a]:break-words [&_blockquote]:border-l-2 [&_blockquote]:border-civic-line [&_blockquote]:pl-4 [&_blockquote]:text-civic-muted [&_table]:w-full [&_table]:border-collapse [&_table]:my-3 [&_th]:border [&_th]:border-civic-line [&_th]:bg-civic-surface [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_td]:border [&_td]:border-civic-line [&_td]:px-3 [&_td]:py-2"
+                  class="max-w-none text-civic-ink leading-relaxed text-sm sm:text-base break-words [&_p]:mb-3 [&_p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-3 [&_li]:mb-1 [&_h2]:font-sans [&_h2]:font-semibold [&_h2]:text-lg [&_h2]:mt-5 [&_h2]:mb-2 [&_h3]:font-sans [&_h3]:font-semibold [&_h3]:text-base [&_h3]:mt-4 [&_h3]:mb-2 [&_h4]:font-semibold [&_h4]:mt-3 [&_h4]:mb-1 [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_a]:text-civic-emerald [&_a]:underline [&_a]:break-words [&_blockquote]:border-l-2 [&_blockquote]:border-civic-line [&_blockquote]:pl-4 [&_blockquote]:text-civic-muted [&_table]:w-full [&_table]:border-collapse [&_table]:my-3 [&_th]:border [&_th]:border-civic-line [&_th]:bg-civic-surface [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_td]:border [&_td]:border-civic-line [&_td]:px-3 [&_td]:py-2"
                 >
                   <div v-html="sanitizedDescription"></div>
                 </div>
@@ -81,22 +80,22 @@
             </div>
 
             <!-- Pratinjau Dokumen -->
-            <div class="print:hidden order-3 lg:order-none bg-white rounded-lg border border-civic-line overflow-hidden">
+            <div class="print:hidden order-3 lg:order-none bg-white rounded-xl border border-civic-line overflow-hidden">
               <div class="border-b border-civic-line bg-civic-surface px-5 sm:px-6 py-4 flex justify-between items-center flex-wrap gap-3">
-                <h2 class="font-display text-lg font-bold text-civic-ink flex items-center gap-2">
+                <h2 class="font-sans text-base font-semibold text-civic-ink flex items-center gap-2">
                   <i class="fas fa-eye text-civic-emerald text-base" aria-hidden="true"></i>
-                  <span>Pratinjau Dokumen</span>
+                  <span>Pratinjau Berkas</span>
                 </h2>
               </div>
               <div class="p-0 h-[65svh] min-h-[340px] max-h-[600px] lg:h-[720px] lg:max-h-none xl:h-[780px] w-full bg-civic-surface">
                 <template v-if="dokumen.file_path">
                   <div v-if="isGoogleDriveFolder(dokumen.file_path) || isExternalWebpage(dokumen.file_path)" class="w-full h-full flex flex-col items-center justify-center bg-civic-surface p-6 sm:p-8 text-center">
-                    <div class="w-14 h-14 rounded-lg bg-white border border-civic-line flex items-center justify-center text-civic-muted mb-4">
+                    <div class="w-14 h-14 rounded-xl bg-white border border-civic-line flex items-center justify-center text-civic-muted mb-4">
                       <i class="fas fa-external-link-alt text-xl" aria-hidden="true"></i>
                     </div>
-                    <h3 class="font-display text-lg font-bold text-civic-ink mb-1">Tautan Eksternal</h3>
-                    <p class="text-civic-muted text-sm max-w-sm mb-5">Halaman ini tidak memuat pratinjau tautan eksternal. Buka di tab baru.</p>
-                    <a :href="dokumen.file_path.startsWith('http') ? dokumen.file_path : getDownloadUrl(dokumen)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-emerald-dark text-white font-semibold rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
+                    <h3 class="font-sans text-base font-semibold text-civic-ink mb-1">Tautan Eksternal</h3>
+                    <p class="text-civic-muted text-sm max-w-sm mb-5">Tautan eksternal tidak mendukung pratinjau. Buka langsung di tab baru.</p>
+                    <a :href="getDownloadUrl(dokumen)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2">
                       Buka Tautan<span class="sr-only"> (buka di tab baru)</span> <i class="fas fa-external-link-alt ml-2 text-xs" aria-hidden="true"></i>
                     </a>
                   </div>
@@ -104,16 +103,16 @@
                     <img :src="getStorageUrl(dokumen.file_path)" :alt="dokumen.judul" loading="lazy" decoding="async" class="max-w-full max-h-full object-contain rounded-lg border border-civic-line bg-white">
                   </div>
                   <!-- Google Drive File: On-Demand Preview -->
-                  <div v-else-if="isGoogleDriveFile(dokumen.file_path) && !showGoogleDrivePreview" class="w-full h-full flex flex-col items-center justify-center bg-civic-surface p-6 sm:p-8 text-center">
-                    <div class="w-full max-w-lg border border-dashed border-stone-300 bg-white rounded-lg p-8 sm:p-10 flex flex-col items-center">
-                      <div class="w-14 h-14 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-civic-emerald mb-4">
+                  <div v-else-if="isGoogleDriveFile(dokumen.file_path) && !showGoogleDrivePreview" class="w-full h-full flex flex-col items-center justify-center bg-civic-surface p-4 sm:p-8 text-center">
+                    <div class="w-full max-w-lg border border-dashed border-civic-outline/60 bg-white rounded-xl p-5 sm:p-10 flex flex-col items-center">
+                      <div class="w-14 h-14 rounded-xl bg-civic-variant border border-civic-line flex items-center justify-center text-civic-emerald mb-4">
                         <i class="fas fa-file-pdf text-2xl" aria-hidden="true"></i>
                       </div>
-                      <h3 class="font-display text-base sm:text-lg font-bold text-civic-ink mb-5 max-w-md line-clamp-2">{{ dokumen.judul }}</h3>
+                      <h3 class="font-sans text-base font-semibold text-civic-ink mb-5 max-w-md line-clamp-2">{{ dokumen.judul }}</h3>
                       <button 
                         @click="showGoogleDrivePreview = true" 
                         type="button" 
-                        class="min-h-11 px-5 bg-civic-emerald hover:bg-civic-emerald-dark text-white font-semibold rounded-lg text-sm transition-colors inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+                        class="min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg text-sm transition-colors inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
                       >
                         <i class="fas fa-eye text-xs" aria-hidden="true"></i>
                         <span>Lihat Pratinjau</span>
@@ -138,8 +137,8 @@
                   </ClientOnly>
                 </template>
                 <div v-else class="w-full h-full flex items-center justify-center text-civic-muted flex-col gap-2">
-                  <i class="fas fa-ban text-3xl text-stone-400" aria-hidden="true"></i>
-                  <p class="text-sm">Berkas dokumen belum diunggah.</p>
+                  <i class="fas fa-ban text-3xl text-civic-muted" aria-hidden="true"></i>
+                  <p class="text-sm">Berkas belum tersedia.</p>
                 </div>
               </div>
 
@@ -150,21 +149,21 @@
                      target="_blank" 
                      rel="noopener noreferrer"
                      :download="(!isGoogleDriveFolder(dokumen.file_path) && !isExternalWebpage(dokumen.file_path)) ? (dokumen.judul || 'dokumen') : undefined"
-                     class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-emerald-dark text-white font-semibold rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
+                     class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2">
                     <i :class="[(isGoogleDriveFolder(dokumen.file_path) || isExternalWebpage(dokumen.file_path)) ? 'fa-external-link-alt' : 'fa-cloud-download-alt', 'fas mr-2 text-xs']" aria-hidden="true"></i> 
                     {{ (isGoogleDriveFolder(dokumen.file_path) || isExternalWebpage(dokumen.file_path)) ? 'Buka Tautan' : 'Unduh Dokumen' }}<span class="sr-only"> (buka di tab baru)</span>
                   </a>
                 </template>
-                <span v-else class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-surface text-stone-500 border border-civic-line font-semibold rounded-lg cursor-not-allowed text-sm">
-                  <i class="fas fa-ban mr-2 text-xs" aria-hidden="true"></i> Berkas Tidak Tersedia
+                <span v-else class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-surface text-civic-muted border border-civic-line font-semibold rounded-lg cursor-not-allowed text-sm">
+                  <i class="fas fa-ban mr-2 text-xs" aria-hidden="true"></i> Berkas Belum Tersedia
                 </span>
 
                 <button type="button" @click="copyShareLink(dokumen)" 
                    :class="[
-                     'inline-flex items-center justify-center min-h-11 px-5 border font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2',
+                     'inline-flex items-center justify-center min-h-11 px-5 border font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2',
                      isCopied 
-                       ? 'bg-emerald-50 border-emerald-300 text-civic-emerald' 
-                       : 'bg-white hover:bg-civic-surface border-stone-300 text-civic-ink'
+                       ? 'bg-civic-variant border-civic-emerald text-civic-emerald' 
+                       : 'bg-white hover:bg-civic-surface border-civic-line text-civic-ink'
                    ]">
                   <i :class="[isCopied ? 'fas fa-check text-civic-emerald' : 'fas fa-share-alt', 'mr-2 text-xs']" aria-hidden="true"></i> 
                   {{ isCopied ? 'Tautan Disalin' : 'Salin Tautan' }}
@@ -175,17 +174,17 @@
           </div>
 
           <!-- Kolom Kanan (Desktop): Sidebar Metadata & Kembali; Mobile: Metadata (order-2), Dokumen Terkait (order-4), Kembali (order-5) -->
-          <div class="contents lg:flex lg:flex-col lg:col-span-4 lg:gap-4 lg:sticky lg:top-24 lg:self-start">
-            <div class="print:break-inside-avoid order-2 lg:order-none bg-white rounded-lg border border-civic-line overflow-hidden border-t-[3px] border-t-civic-emerald">
-              <div class="border-b border-civic-line px-5 py-4">
-                <h2 class="font-display text-base font-bold text-civic-ink">
-                  Metadata Dokumen
+          <div class="contents lg:flex lg:flex-col lg:col-span-4 lg:gap-4 lg:sticky lg:top-[calc(6.5rem+1.5rem+env(safe-area-inset-top))] lg:self-start">
+            <div class="print:break-inside-avoid order-2 lg:order-none bg-white rounded-xl border border-civic-line overflow-hidden">
+              <div class="border-b border-civic-line bg-civic-surface px-5 py-4">
+                <h2 class="font-sans text-base font-semibold text-civic-ink">
+                  Rincian Dokumen
                 </h2>
               </div>
               <div class="px-5">
                 <ul class="divide-y divide-civic-line">
                   <li class="py-4 flex flex-col gap-1">
-                    <span class="text-[11px] font-medium text-civic-muted uppercase tracking-wider">Sumber</span>
+                    <span class="text-[11px] font-medium text-civic-muted uppercase tracking-wider">Instansi</span>
                     <span class="text-sm font-semibold text-civic-ink">
                       {{ dokumen.organization ? dokumen.organization.name : 'Pemerintah Kabupaten Sinjai' }}
                     </span>
@@ -193,10 +192,10 @@
                   <li class="py-4 flex flex-col gap-2">
                     <span class="text-[11px] font-medium text-civic-muted uppercase tracking-wider">Kategori &amp; Jenis</span>
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <span v-if="dokumen.kategori" class="px-2 py-0.5 bg-civic-surface text-civic-ink font-bold uppercase tracking-[0.04em] rounded text-[11px] border border-civic-line">
+                      <span v-if="dokumen.kategori" class="px-2 py-0.5 bg-civic-surface text-civic-ink font-semibold uppercase tracking-[0.04em] rounded text-[11px] border border-civic-line">
                         {{ dokumen.kategori }}
                       </span>
-                      <span v-if="dokumen.jenis_dokumen" class="px-2 py-0.5 bg-emerald-50 text-civic-emerald font-medium rounded text-xs border border-emerald-200">
+                      <span v-if="dokumen.jenis_dokumen" class="px-2 py-0.5 bg-civic-variant text-civic-emerald font-medium rounded text-xs border border-civic-line">
                         {{ dokumen.jenis_dokumen }}
                       </span>
                     </div>
@@ -214,7 +213,7 @@
                   </li>
                   <li class="py-4 flex flex-col gap-1">
                     <span class="text-[11px] font-medium text-civic-muted uppercase tracking-wider">Tanggal Publikasi</span>
-                    <span class="text-sm font-medium text-civic-ink tabular-nums">
+                    <span class="font-mono text-sm font-medium text-civic-ink tabular-nums">
                       {{ formatDate(dokumen.published_at || dokumen.created_at) }}
                     </span>
                   </li>
@@ -223,9 +222,9 @@
             </div>
 
             <!-- Dokumen Terkait (Kategori Sama) -->
-            <div v-if="relatedDocs.length > 0" class="print:hidden order-4 lg:order-none bg-white rounded-lg border border-civic-line overflow-hidden">
-              <div class="border-b border-civic-line px-5 py-4">
-                <h2 class="font-display text-base font-bold text-civic-ink">
+            <div v-if="relatedDocs.length > 0" class="print:hidden order-4 lg:order-none bg-white rounded-xl border border-civic-line overflow-hidden">
+              <div class="border-b border-civic-line bg-civic-surface px-5 py-4">
+                <h2 class="font-sans text-base font-semibold text-civic-ink">
                   Dokumen Terkait
                 </h2>
               </div>
@@ -233,18 +232,18 @@
                 <li v-for="item in relatedDocs" :key="item.id || item.slug">
                   <NuxtLink
                     :to="`/informasi/${encodeURIComponent(String(item.slug || item.id))}`"
-                    class="group min-h-11 px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
+                    class="group min-h-11 px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-gold-accent"
                   >
                     <span class="text-sm font-semibold text-civic-ink group-hover:text-civic-emerald transition-colors line-clamp-2 leading-snug">
                       {{ item.judul }}
                     </span>
-                    <i class="fas fa-chevron-right text-xs text-stone-400 group-hover:text-civic-emerald shrink-0 transition-colors" aria-hidden="true"></i>
+                    <i class="fas fa-chevron-right text-xs text-civic-muted group-hover:text-civic-emerald shrink-0 transition-colors" aria-hidden="true"></i>
                   </NuxtLink>
                 </li>
               </ul>
             </div>
 
-            <button @click="goBack" type="button" class="print:hidden order-5 lg:order-none w-full min-h-11 flex items-center justify-center px-5 bg-white border border-stone-300 text-civic-ink hover:bg-civic-surface font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
+            <button @click="goBack" type="button" class="print:hidden order-5 lg:order-none w-full min-h-11 flex items-center justify-center px-5 bg-white border border-civic-line text-civic-ink hover:bg-civic-surface font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2">
               <i class="fas fa-arrow-left mr-2 text-xs" aria-hidden="true"></i> Kembali ke Daftar Dokumen
             </button>
           </div>
@@ -253,11 +252,11 @@
         <!-- KONDISI 3: SKELETON LOADING STATE -->
         <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           <div class="lg:col-span-8">
-            <div class="bg-white rounded-lg border border-civic-line overflow-hidden">
+            <div class="bg-white rounded-xl border border-civic-line overflow-hidden">
               <div class="border-b border-civic-line bg-civic-surface px-5 sm:px-6 py-4 flex justify-between items-center gap-3">
-                <span class="font-display font-bold text-civic-ink text-lg flex items-center gap-2">
+                <span class="font-sans font-semibold text-civic-ink text-base flex items-center gap-2">
                   <i class="fas fa-eye text-civic-emerald text-base" aria-hidden="true"></i>
-                  Pratinjau Dokumen
+                  Pratinjau Berkas
                 </span>
               </div>
               <div class="h-[65svh] min-h-[340px] max-h-[600px] lg:h-[720px] lg:max-h-none w-full bg-civic-surface flex flex-col items-center justify-center p-8">
@@ -267,26 +266,26 @@
                 </div>
               </div>
               <div class="border-t border-civic-line bg-civic-paper px-5 sm:px-6 py-4 flex flex-col sm:flex-row gap-3 animate-pulse motion-reduce:animate-none">
-                <div class="h-11 w-40 bg-emerald-200/70 rounded-lg"></div>
-                <div class="h-11 w-28 bg-stone-200 rounded-lg"></div>
+                <div class="h-11 w-40 bg-civic-variant rounded-lg"></div>
+                <div class="h-11 w-28 bg-civic-surface rounded-lg"></div>
               </div>
             </div>
           </div>
 
-          <div class="lg:col-span-4 space-y-4 lg:sticky lg:top-24 self-start">
-            <div class="bg-white rounded-lg border border-civic-line overflow-hidden border-t-[3px] border-t-civic-emerald">
-              <div class="border-b border-civic-line px-5 py-4">
-                <span class="font-display font-bold text-civic-ink text-base">Metadata Dokumen</span>
+          <div class="lg:col-span-4 space-y-4 lg:sticky lg:top-[calc(6.5rem+1.5rem+env(safe-area-inset-top))] self-start">
+            <div class="bg-white rounded-xl border border-civic-line overflow-hidden">
+              <div class="border-b border-civic-line bg-civic-surface px-5 py-4">
+                <span class="font-sans font-semibold text-civic-ink text-base">Rincian Dokumen</span>
               </div>
               <div class="px-5 py-4 space-y-5 animate-pulse motion-reduce:animate-none">
-                <div><div class="h-3 bg-stone-200 rounded w-16 mb-2"></div><div class="h-4 bg-stone-200 rounded w-44"></div></div>
-                <div class="pt-4 border-t border-civic-line"><div class="h-3 bg-stone-200 rounded w-28 mb-2"></div><div class="flex gap-2"><div class="h-5 bg-stone-200 rounded w-24"></div><div class="h-5 bg-emerald-100 rounded w-20"></div></div></div>
-                <div class="pt-4 border-t border-civic-line"><div class="h-3 bg-stone-200 rounded w-20 mb-2"></div><div class="h-4 bg-emerald-100 rounded w-20"></div></div>
-                <div class="pt-4 border-t border-civic-line"><div class="h-3 bg-stone-200 rounded w-32 mb-2"></div><div class="h-4 bg-stone-200 rounded w-36"></div></div>
+                <div><div class="h-3 bg-civic-surface rounded w-16 mb-2"></div><div class="h-4 bg-civic-surface rounded w-44"></div></div>
+                <div class="pt-4 border-t border-civic-line"><div class="h-3 bg-civic-surface rounded w-28 mb-2"></div><div class="flex gap-2"><div class="h-5 bg-civic-surface rounded w-24"></div><div class="h-5 bg-civic-variant rounded w-20"></div></div></div>
+                <div class="pt-4 border-t border-civic-line"><div class="h-3 bg-civic-surface rounded w-20 mb-2"></div><div class="h-4 bg-civic-variant rounded w-20"></div></div>
+                <div class="pt-4 border-t border-civic-line"><div class="h-3 bg-civic-surface rounded w-32 mb-2"></div><div class="h-4 bg-civic-surface rounded w-36"></div></div>
               </div>
             </div>
 
-            <button @click="goBack" type="button" class="w-full min-h-11 flex items-center justify-center px-5 bg-white border border-stone-300 text-civic-ink hover:bg-civic-surface font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
+            <button @click="goBack" type="button" class="w-full min-h-11 flex items-center justify-center px-5 bg-white border border-civic-line text-civic-ink hover:bg-civic-surface font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2">
               <i class="fas fa-arrow-left mr-2 text-xs" aria-hidden="true"></i> Kembali ke Daftar Dokumen
             </button>
           </div>
@@ -307,17 +306,11 @@ const config = useRuntimeConfig()
 const slug = route.params.slug
 
 const goBack = () => {
-  if (import.meta.client) {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' })
-    if (window.history.length > 1) {
-      router.back()
-    } else {
-      router.push('/informasi')
-    }
-  } else {
-    router.push('/informasi')
+  if (import.meta.client && window.history.length > 1) {
+    router.back()
+    return
   }
+  router.push('/informasi')
 }
 
 const rawBaseUrl = config.public?.baseUrl || 'https://sinjaikab.go.id'
@@ -485,46 +478,68 @@ watchEffect(() => {
   }
 })
 
+const parseAbsoluteHttpUrl = (raw) => {
+  const value = String(raw || '').trim()
+  if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(value)) return null
+  try {
+    const parsed = new URL(value)
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed
+    }
+    return null
+  } catch {
+    return null
+  }
+}
+
+const resolveSafeFileUrl = (rawPath) => {
+  const trimmed = String(rawPath || '').trim()
+  if (!trimmed || trimmed.startsWith('//')) return ''
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) {
+    const parsed = parseAbsoluteHttpUrl(trimmed)
+    return parsed ? parsed.toString() : ''
+  }
+  const normalized = trimmed.replace(/^\/+/, '')
+  if (!normalized || normalized.split('/').includes('..')) return ''
+  return `https://ppidkab.sinjaikab.go.id/storage/${normalized}`
+}
+
 const getDownloadUrl = (dok) => {
   if (!dok || !dok.file_path) return '#'
-  if (dok.file_path.startsWith('http://') || dok.file_path.startsWith('https://')) {
-    return dok.file_path
-  }
-  return `https://ppidkab.sinjaikab.go.id/storage/${dok.file_path}`
+  return resolveSafeFileUrl(dok.file_path) || '#'
 }
 
-const getAssetUrl = (path) => `https://ppidkab.sinjaikab.go.id/${path}`
-
-const getStorageUrl = (path) => {
-  if (!path) return '';
-  if (path.startsWith('http')) return path;
-  return `https://ppidkab.sinjaikab.go.id/storage/${path}`;
-}
-
-const getEmbedUrl = (path) => {
-  if (!path) return '';
-  if (path.startsWith('http')) {
-      if (path.includes('drive.google.com/file/d/')) {
-          return path.replace(/\/view\?.*$/, '/preview');
-      }
-      return path;
-  }
-  return getStorageUrl(path) + '#toolbar=0';
-}
+const getStorageUrl = (path) => resolveSafeFileUrl(path)
 
 const isGoogleDriveFile = (path) => {
-  if (!path) return false;
-  return path.includes('drive.google.com/file/d/');
+  const parsed = parseAbsoluteHttpUrl(path)
+  return Boolean(parsed && parsed.hostname === 'drive.google.com' && parsed.pathname.includes('/file/d/'))
 }
 
 const isGoogleDriveFolder = (path) => {
-  if (!path) return false;
-  return path.includes('drive.google.com/drive/folders') || (path.includes('drive.google.com') && !path.includes('/file/d/'));
+  const parsed = parseAbsoluteHttpUrl(path)
+  return Boolean(
+    parsed &&
+    parsed.hostname === 'drive.google.com' &&
+    (parsed.pathname.includes('/drive/folders') || !parsed.pathname.includes('/file/d/'))
+  )
 }
 
 const isExternalWebpage = (path) => {
-  if (!path) return false;
-  return path.startsWith('http') && !isGoogleDriveFolder(path) && !path.includes('drive.google.com/file/d/');
+  const parsed = parseAbsoluteHttpUrl(path)
+  return Boolean(parsed && !isGoogleDriveFolder(path) && !isGoogleDriveFile(path))
+}
+
+const getEmbedUrl = (path) => {
+  const safeUrl = resolveSafeFileUrl(path)
+  if (!safeUrl) return ''
+  if (isGoogleDriveFile(safeUrl)) {
+    return safeUrl.replace(/\/view(\?.*)?$/, '/preview')
+  }
+  if (parseAbsoluteHttpUrl(path)) {
+    return safeUrl
+  }
+  return safeUrl + '#toolbar=0'
 }
 
 const isImage = (path) => {

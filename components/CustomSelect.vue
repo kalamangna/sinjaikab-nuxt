@@ -11,7 +11,7 @@
         :aria-expanded="open ? 'true' : 'false'"
         :aria-controls="open ? listboxId : undefined"
         class="relative w-full min-w-0 h-11 flex items-center border rounded-lg pl-3.5 pr-10 text-left text-sm transition-colors duration-200 group outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1"
-        :class="disabled ? 'bg-civic-surface border-civic-line cursor-not-allowed opacity-70' : open ? 'bg-white border-civic-emerald cursor-pointer' : 'bg-white border-stone-300 cursor-pointer hover:border-stone-400 focus:border-civic-emerald'">
+        :class="disabled ? 'bg-civic-surface border-civic-line cursor-not-allowed opacity-70' : open ? 'bg-white border-civic-emerald cursor-pointer' : 'bg-white border-civic-line cursor-pointer hover:border-civic-outline focus:border-civic-emerald'">
         
         <span class="flex items-center w-full min-w-0">
             <span class="block truncate w-full transition-colors duration-200" 
@@ -55,7 +55,7 @@
                       @keydown.escape.stop="closeAndFocusTrigger"
                       aria-label="Cari opsi"
                       placeholder="Ketik kata kunci" 
-                      class="w-full min-h-11 [@media(pointer:fine)]:min-h-9 pl-9 pr-3 text-base sm:text-sm border border-stone-300 rounded-md outline-none focus:border-civic-emerald focus:ring-2 focus:ring-civic-emerald/20 transition-colors bg-white text-civic-ink placeholder:text-civic-muted">
+                      class="w-full min-h-11 [@media(pointer:fine)]:min-h-9 pl-9 pr-3 text-base sm:text-sm border border-civic-outline rounded-md outline-none focus:border-civic-emerald focus:ring-2 focus:ring-civic-gold-accent/40 transition-colors bg-white text-civic-ink placeholder:text-civic-muted">
               </div>
           </div>
 
@@ -64,7 +64,7 @@
               role="listbox"
               :aria-label="ariaLabel || placeholder"
               :aria-activedescendant="activeOptionId"
-              class="max-h-[min(18rem,45dvh)] py-1 text-sm overflow-auto outline-none focus:outline-none [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-stone-300 [&::-webkit-scrollbar-thumb]:rounded-full" tabindex="-1">
+              class="max-h-[min(18rem,45dvh)] py-1 text-sm overflow-auto outline-none focus:outline-none [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-civic-line [&::-webkit-scrollbar-thumb]:rounded-full" tabindex="-1">
               <li v-for="(item, index) in filteredData" :key="item.value"
                   :id="`${listboxId}-option-${index}`"
                   role="option"
@@ -73,8 +73,8 @@
                   @mouseenter="activeIndex = index"
                   class="mx-1 my-0.5 rounded-md text-civic-ink cursor-pointer select-none relative py-2.5 pl-3 pr-9 transition-colors duration-150 group/item outline-none"
                   :class="[
-                    String(modelValue) === String(item.value) ? 'bg-emerald-50 text-civic-emerald font-semibold' : 'hover:bg-civic-emerald hover:text-white',
-                    index === activeIndex && String(modelValue) !== String(item.value) ? 'ring-2 ring-inset ring-civic-emerald/40 bg-emerald-50/70' : ''
+                    String(modelValue) === String(item.value) ? 'bg-civic-variant text-civic-emerald font-semibold' : 'hover:bg-civic-emerald hover:text-white',
+                    index === activeIndex && String(modelValue) !== String(item.value) ? 'ring-2 ring-inset ring-civic-gold-accent/60 bg-civic-surface-low' : ''
                   ]">
                   
                   <span class="block truncate">{{ item.label }}</span>
@@ -88,7 +88,7 @@
               </li>
               
               <li v-if="filteredData.length === 0" class="px-4 py-6 text-sm text-civic-muted text-center flex flex-col items-center gap-2">
-                  <i class="fas fa-search-minus text-stone-400 text-lg" aria-hidden="true"></i>
+                  <i class="fas fa-search-minus text-civic-muted text-lg" aria-hidden="true"></i>
                   <span>Opsi tidak ditemukan.</span>
               </li>
           </ul>

@@ -36,14 +36,14 @@ const handleHome = () => clearError({ redirect: '/' })
 
 const homeButtonClass = computed(() =>
   isFromPpid.value
-    ? 'inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg transition-colors cursor-pointer border border-stone-300 bg-white text-civic-ink hover:bg-civic-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2'
-    : 'inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg transition-colors cursor-pointer text-white bg-civic-emerald hover:bg-civic-emerald-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2'
+    ? 'inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg transition-colors cursor-pointer border border-civic-line bg-white text-civic-ink hover:bg-civic-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2'
+    : 'inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg transition-colors cursor-pointer text-white bg-civic-emerald hover:bg-civic-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2'
 )
 </script>
 
 <template>
   <main class="min-h-screen flex items-center justify-center bg-civic-paper pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[max(3rem,env(safe-area-inset-top))] pb-[max(3rem,env(safe-area-inset-bottom))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] lg:pl-[max(2rem,env(safe-area-inset-left))] lg:pr-[max(2rem,env(safe-area-inset-right))] font-sans antialiased">
-    <div class="max-w-lg w-full text-center bg-white border border-civic-line rounded-lg p-8 sm:p-10 space-y-6">
+    <div class="max-w-lg w-full text-center bg-white border border-civic-line rounded-xl p-8 sm:p-10 space-y-6">
       <!-- Logo -->
       <picture class="block">
         <source srcset="/sinjai.webp" type="image/webp" />
@@ -52,14 +52,14 @@ const homeButtonClass = computed(() =>
 
       <!-- Kode Error -->
       <div>
-        <p class="font-display text-6xl sm:text-7xl font-extrabold text-civic-crimson tracking-[-0.03em] leading-none tabular-nums">
+        <p class="font-display text-6xl sm:text-7xl font-bold text-civic-crimson tracking-[-0.025em] leading-none tabular-nums">
           {{ error?.statusCode || '?' }}
         </p>
       </div>
 
       <!-- Pesan -->
       <div class="space-y-2">
-        <h1 class="font-display text-2xl font-bold text-civic-ink tracking-[-0.02em]">
+        <h1 class="font-display text-3xl font-bold text-civic-ink tracking-[-0.015em]">
           {{ is404 ? (isFromPpid ? 'Dokumen Tidak Ditemukan' : 'Halaman Tidak Ditemukan') : 'Terjadi Kesalahan' }}
         </h1>
         <p class="text-civic-muted text-sm max-w-sm mx-auto leading-relaxed">
@@ -70,7 +70,7 @@ const homeButtonClass = computed(() =>
             Alamat halaman ini tidak ada atau sudah berubah.
           </template>
           <template v-else>
-            Halaman gagal terbuka. Muat ulang atau buka lagi nanti.
+            Server gagal memuat halaman ini. Muat ulang atau coba lagi nanti.
           </template>
         </p>
       </div>
@@ -81,7 +81,7 @@ const homeButtonClass = computed(() =>
           v-if="isFromPpid"
           type="button"
           @click="handleBack"
-          class="inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg text-white bg-civic-emerald hover:bg-civic-emerald-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2 transition-colors cursor-pointer"
+          class="inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg text-white bg-civic-emerald hover:bg-civic-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2 transition-colors cursor-pointer"
         >
           <AppIcon name="list-ul" class="mr-2 text-xs" />
           Kembali ke Daftar Dokumen
