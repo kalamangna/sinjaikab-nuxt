@@ -91,19 +91,10 @@
 
         <!-- Kanan: Potensi & Peluang Investasi -->
         <div class="lg:col-span-7 flex flex-col gap-5">
-          <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-civic-line">
+          <div class="pb-3 border-b border-civic-line">
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
               Peluang Investasi
             </h2>
-            <a
-              href="https://potensi-investasi.sinjaikab.go.id/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-9 text-xs sm:text-sm font-semibold text-civic-emerald hover:text-civic-forest transition-colors whitespace-nowrap rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
-            >
-              <span>Portal Investasi<span class="sr-only"> (buka di tab baru)</span></span>
-              <AppIcon name="arrow-up-right-from-square" class="text-[11px]" />
-            </a>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch flex-1">
@@ -178,12 +169,44 @@ watch(
   }
 );
 
+const summarizeCatalog = (catalog: { dataset?: Array<{ theme?: unknown }> }): SatuDataSummary => {
+  const rows = Array.isArray(catalog?.dataset) ? catalog.dataset : [];
+  const themeCounts = new Map<string, number>();
+  for (const row of rows) {
+    if (!Array.isArray(row?.theme)) continue;
+    for (const rawTheme of row.theme) {
+      if (typeof rawTheme !== "string") continue;
+      const name = rawTheme.trim();
+      if (!name) continue;
+      themeCounts.set(name, (themeCounts.get(name) ?? 0) + 1);
+    }
+  }
+  const themes = Array.from(themeCounts.entries())
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 4)
+    .map(([name, count]) => ({ name, count }));
+  return { datasetCount: rows.length, themeCount: themeCounts.size, themes };
+};
+
 onMounted(async () => {
   if (satuData.value.datasetCount > 0) return;
   try {
     const res = await $fetch<SatuDataSummary>("/api/home-satudata", { timeout: 8000 });
     if (res?.datasetCount > 0) {
       satuData.value = res;
+      return;
+    }
+  } catch {
+    // Lanjut ke fallback langsung dari browser
+  }
+  try {
+    const catalog = await $fetch<{ dataset?: Array<{ theme?: unknown }> }>(
+      "https://satudata.sinjaikab.go.id/api/dataset",
+      { timeout: 10000 }
+    );
+    const summary = summarizeCatalog(catalog);
+    if (summary.datasetCount > 0) {
+      satuData.value = summary;
     }
   } catch {
     // Tetap tampilkan fallback ringkas jika Satu Data tidak merespons

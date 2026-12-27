@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Ditambahkan
+- **Scroll-Spy Navigasi dan Backdrop Menu Mobile (`components/ui/Navbar.vue`)**: Menambahkan pemantauan posisi gulir (`scroll` & `resize` dengan `requestAnimationFrame`) untuk menyorot menu aktif (`aria-current="page"` di `/informasi/*` dan `aria-current="location"` di `#data-investasi` dan `#layanan`), backdrop `bg-civic-ink/30` tanpa blur untuk menutup drawer saat ketuk luar, serta garis pemisah di atas tombol `PORTAL BERITA`.
+
+### Diubah
+- **Penyeragaman Menu Desktop dan Mobile (`components/ui/Navbar.vue`)**: Menyamakan 4 menu utama 1:1 di desktop dan drawer (`Beranda`, `Informasi Publik`, `Data & Investasi`, `Layanan Digital`) dengan menghapus tautan `Jelajah`, `Berita & Dokumen`, dan `Visi & Misi` yang kurang prioritas di navigasi atas.
+- **Judul Wisata, Meta Description, dan Header Investasi (`components/sections/ExploreSinjai.vue`, `components/sections/FeaturedBanners.vue`, `app.vue`)**: Mengubah `Jelajah Sinjai` menjadi `Wisata Sinjai` dengan subjudul `Bahari, purbakala, dan religi.`, menghapus tautan duplikat `Portal Investasi` di header kolom kanan, serta memadatkan `defaultDescription` beranda ke 127 karakter yang mencakup seluruh seksi.
+
+### Diperbaiki
+- **Fallback Satu Data dari Browser (`server/api/home-satudata.get.ts`, `components/sections/FeaturedBanners.vue`, `vercel.json`)**: Menambahkan header `User-Agent`/`Referer` pada proxy server, mengizinkan `https://satudata.sinjaikab.go.id` pada `connect-src` CSP, dan menambahkan fallback fetch CORS langsung dari browser saat proxy Vercel `sin1` mengembalikan `0`.
+
+### Ditambahkan
 - **Komponen `BrandMark.vue` (`components/ui/BrandMark.vue`)**: Menyatukan lockup lambang dan wordmark `Pemkab Sinjai` / `Portal Resmi` untuk header dan footer (`variant: "light" | "dark"`, `leading-tight`, ukuran mobile seragam).
 
 ### Diubah

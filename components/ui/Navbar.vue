@@ -53,18 +53,20 @@
         <NuxtLink
           to="/"
           @click.prevent="onNavClick('/')"
+          :aria-current="isHomeActive ? 'page' : undefined"
           class="relative py-2 text-sm font-medium whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
-          :class="isHome ? 'text-civic-emerald font-semibold' : 'text-civic-muted hover:text-civic-ink'"
+          :class="isHomeActive ? 'text-civic-emerald font-semibold' : 'text-civic-muted hover:text-civic-ink'"
         >
           Beranda
           <span
-            v-if="isHome"
+            v-if="isHomeActive"
             aria-hidden="true"
             class="absolute inset-x-0 -bottom-[1px] h-0.5 bg-civic-emerald"
           ></span>
         </NuxtLink>
         <NuxtLink
           to="/informasi"
+          :aria-current="isInfoPage ? 'page' : undefined"
           class="relative py-2 text-sm font-medium whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
           :class="isInfoPage ? 'text-civic-emerald font-semibold' : 'text-civic-muted hover:text-civic-ink'"
         >
@@ -76,18 +78,32 @@
           ></span>
         </NuxtLink>
         <NuxtLink
-          :to="isHome ? '#jelajah' : '/#jelajah'"
-          @click.prevent="onNavClick('#jelajah')"
-          class="py-2 text-sm font-medium whitespace-nowrap text-civic-muted hover:text-civic-ink transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          :to="isHome ? '#data-investasi' : '/#data-investasi'"
+          @click.prevent="onNavClick('#data-investasi')"
+          :aria-current="isSectionActive('data-investasi') ? 'location' : undefined"
+          class="relative py-2 text-sm font-medium whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          :class="isSectionActive('data-investasi') ? 'text-civic-emerald font-semibold' : 'text-civic-muted hover:text-civic-ink'"
         >
-          Jelajah
+          Data &amp; Investasi
+          <span
+            v-if="isSectionActive('data-investasi')"
+            aria-hidden="true"
+            class="absolute inset-x-0 -bottom-[1px] h-0.5 bg-civic-emerald"
+          ></span>
         </NuxtLink>
         <NuxtLink
           :to="isHome ? '#layanan' : '/#layanan'"
           @click.prevent="onNavClick('#layanan')"
-          class="py-2 text-sm font-medium whitespace-nowrap text-civic-muted hover:text-civic-ink transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          :aria-current="isSectionActive('layanan') ? 'location' : undefined"
+          class="relative py-2 text-sm font-medium whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          :class="isSectionActive('layanan') ? 'text-civic-emerald font-semibold' : 'text-civic-muted hover:text-civic-ink'"
         >
-          Layanan
+          Layanan Digital
+          <span
+            v-if="isSectionActive('layanan')"
+            aria-hidden="true"
+            class="absolute inset-x-0 -bottom-[1px] h-0.5 bg-civic-emerald"
+          ></span>
         </NuxtLink>
       </div>
 
@@ -128,87 +144,129 @@
     <!-- Panel Navigasi Mobile & Tablet -->
     <div
       v-if="mobileMenuOpen"
+      aria-hidden="true"
+      class="lg:hidden fixed inset-x-0 bottom-0 top-[calc(4rem+env(safe-area-inset-top))] md:top-[calc(6.5rem+env(safe-area-inset-top))] bg-civic-ink/30"
+      @click="closeMobileMenu(false)"
+    ></div>
+    <div
+      v-if="mobileMenuOpen"
       id="mobile-nav-panel"
-      class="lg:hidden bg-civic-surface-low border-t border-civic-line max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] md:max-h-[calc(100dvh-6.5rem-env(safe-area-inset-top))] overflow-y-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+      class="lg:hidden relative z-10 bg-civic-surface-low border-t border-b border-civic-line max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] md:max-h-[calc(100dvh-6.5rem-env(safe-area-inset-top))] overflow-y-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
     >
       <div class="flex flex-col gap-1">
         <NuxtLink
           to="/"
           @click.prevent="onNavClick('/')"
+          :aria-current="isHomeActive ? 'page' : undefined"
           class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
-          :class="isHome ? 'bg-civic-variant text-civic-emerald font-semibold' : 'text-civic-ink hover:bg-civic-surface'"
+          :class="isHomeActive ? 'bg-civic-variant text-civic-emerald font-semibold' : 'text-civic-ink hover:bg-civic-surface'"
         >
           Beranda
         </NuxtLink>
         <NuxtLink
           to="/informasi"
           @click="mobileMenuOpen = false"
+          :aria-current="isInfoPage ? 'page' : undefined"
           class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
           :class="isInfoPage ? 'bg-civic-variant text-civic-emerald font-semibold' : 'text-civic-ink hover:bg-civic-surface'"
         >
           Informasi Publik
         </NuxtLink>
         <NuxtLink
-          :to="isHome ? '#berita-ppid' : '/#berita-ppid'"
-          @click.prevent="onNavClick('#berita-ppid')"
-          class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium text-civic-ink hover:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
-        >
-          Berita &amp; Dokumen
-        </NuxtLink>
-        <NuxtLink
-          :to="isHome ? '#jelajah' : '/#jelajah'"
-          @click.prevent="onNavClick('#jelajah')"
-          class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium text-civic-ink hover:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
-        >
-          Jelajah
-        </NuxtLink>
-        <NuxtLink
-          :to="isHome ? '#visi-misi' : '/#visi-misi'"
-          @click.prevent="onNavClick('#visi-misi')"
-          class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium text-civic-ink hover:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
-        >
-          Visi &amp; Misi
-        </NuxtLink>
-        <NuxtLink
           :to="isHome ? '#data-investasi' : '/#data-investasi'"
           @click.prevent="onNavClick('#data-investasi')"
-          class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium text-civic-ink hover:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
+          :aria-current="isSectionActive('data-investasi') ? 'location' : undefined"
+          class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
+          :class="isSectionActive('data-investasi') ? 'bg-civic-variant text-civic-emerald font-semibold' : 'text-civic-ink hover:bg-civic-surface'"
         >
           Data &amp; Investasi
         </NuxtLink>
         <NuxtLink
           :to="isHome ? '#layanan' : '/#layanan'"
           @click.prevent="onNavClick('#layanan')"
-          class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium text-civic-ink hover:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
+          :aria-current="isSectionActive('layanan') ? 'location' : undefined"
+          class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
+          :class="isSectionActive('layanan') ? 'bg-civic-variant text-civic-emerald font-semibold' : 'text-civic-ink hover:bg-civic-surface'"
         >
-          Layanan
+          Layanan Digital
         </NuxtLink>
-        <a
-          href="https://humas.sinjaikab.go.id/"
-          target="_blank"
-          rel="noopener noreferrer"
-          @click="mobileMenuOpen = false"
-          class="mt-2 min-h-11 px-4 bg-civic-emerald hover:bg-civic-forest text-white rounded-lg inline-flex items-center justify-center gap-2 text-xs uppercase tracking-[0.06em] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
-        >
-          <AppIcon name="newspaper" class="text-xs" />
-          <span>Portal Berita<span class="sr-only"> (buka di tab baru)</span></span>
-        </a>
+        <div class="mt-2 pt-3 border-t border-civic-line">
+          <a
+            href="https://humas.sinjaikab.go.id/"
+            target="_blank"
+            rel="noopener noreferrer"
+            @click="mobileMenuOpen = false"
+            class="w-full min-h-11 px-4 bg-civic-emerald hover:bg-civic-forest text-white rounded-lg inline-flex items-center justify-center gap-2 text-xs uppercase tracking-[0.06em] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
+          >
+            <AppIcon name="newspaper" class="text-xs" />
+            <span>Portal Berita<span class="sr-only"> (buka di tab baru)</span></span>
+          </a>
+        </div>
       </div>
     </div>
   </header>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, nextTick } from "vue";
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from "vue";
+
+const SPY_SECTION_IDS = [
+  "berita-ppid",
+  "jelajah",
+  "visi-misi",
+  "program-prioritas",
+  "data-investasi",
+  "layanan",
+  "kontak-darurat",
+] as const;
 
 const mobileMenuOpen = ref(false);
 const menuToggleRef = ref<HTMLButtonElement | null>(null);
+const activeSection = ref("");
 
 const route = useRoute();
 const { handleNavClick } = useScrollTo();
 
 const isHome = computed(() => route.path === "/");
 const isInfoPage = computed(() => route.path.startsWith("/informasi"));
+
+const isSectionActive = (id: string) => isHome.value && activeSection.value === id;
+const isHomeActive = computed(
+  () =>
+    isHome.value &&
+    activeSection.value !== "data-investasi" &&
+    activeSection.value !== "layanan" &&
+    activeSection.value !== "kontak-darurat"
+);
+
+let rafId: number | null = null;
+
+const updateActiveSection = () => {
+  if (!import.meta.client) return;
+  if (!isHome.value) {
+    activeSection.value = "";
+    return;
+  }
+  const threshold = getHeaderBottomOffset() + 48;
+  let current = "";
+  for (const id of SPY_SECTION_IDS) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    if (el.getBoundingClientRect().top <= threshold) {
+      current = id;
+    }
+  }
+  // Anggap puncak halaman sebagai Beranda saat belum melewati seksi pertama
+  activeSection.value = window.scrollY < 160 ? "" : current;
+};
+
+const onScroll = () => {
+  if (rafId !== null) return;
+  rafId = window.requestAnimationFrame(() => {
+    rafId = null;
+    updateActiveSection();
+  });
+};
 
 const closeMobileMenu = (restoreFocus = false) => {
   if (!mobileMenuOpen.value) return;
@@ -224,10 +282,27 @@ const onNavClick = async (target: string) => {
   handleNavClick(target);
 };
 
+onMounted(() => {
+  updateActiveSection();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+});
+
+onBeforeUnmount(() => {
+  if (rafId !== null) {
+    window.cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+  window.removeEventListener("scroll", onScroll);
+  window.removeEventListener("resize", onScroll);
+});
+
 watch(
   () => route.fullPath,
-  () => {
+  async () => {
     mobileMenuOpen.value = false;
+    await nextTick();
+    updateActiveSection();
   }
 );
 </script>

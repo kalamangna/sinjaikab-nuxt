@@ -18,7 +18,12 @@ const fetchSatuDataSummary = defineCachedFunction(
       "https://satudata.sinjaikab.go.id/api/dataset",
       {
         timeout: 8000,
-        headers: { Accept: "application/json" },
+        headers: {
+          Accept: "application/json, text/plain, */*",
+          Referer: "https://sinjaikab.go.id/",
+          "User-Agent":
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 SinjaikabPortal/1.0",
+        },
       }
     );
 
