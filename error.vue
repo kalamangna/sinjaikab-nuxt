@@ -23,6 +23,7 @@ useHead({
       : 'Terjadi Kesalahan - Pemerintah Kabupaten Sinjai'
   ),
   meta: [
+    { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
     { name: 'robots', content: 'noindex, nofollow' },
     { name: 'theme-color', content: '#004129' },
     {
@@ -62,24 +63,26 @@ const homeButtonClass = computed(() =>
 </script>
 
 <template>
-  <main class="min-h-screen flex items-center justify-center bg-civic-paper pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[max(3rem,env(safe-area-inset-top))] pb-[max(3rem,env(safe-area-inset-bottom))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] lg:pl-[max(2rem,env(safe-area-inset-left))] lg:pr-[max(2rem,env(safe-area-inset-right))] font-sans antialiased">
-    <div class="max-w-lg w-full text-center bg-white border border-civic-line rounded-xl p-8 sm:p-10 space-y-6">
+  <main class="min-h-[100svh] flex items-center justify-center bg-civic-paper pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] lg:pl-[max(2rem,env(safe-area-inset-left))] lg:pr-[max(2rem,env(safe-area-inset-right))] font-sans antialiased">
+    <div class="max-w-md w-full text-center bg-white rounded-xl overflow-hidden shadow-[0_14px_32px_-12px_rgba(0,65,41,0.28)]">
+      <div class="h-1 bg-civic-crimson" aria-hidden="true" />
+      <div class="p-6 sm:p-8 space-y-4">
       <!-- Logo -->
       <picture class="block">
         <source srcset="/sinjai.webp" type="image/webp" />
-        <img class="mx-auto h-14 w-auto" src="/sinjai.png" width="56" height="56" alt="Lambang Daerah Sinjai" decoding="async" />
+        <img class="mx-auto h-10 w-auto" src="/sinjai.png" width="40" height="40" alt="Lambang Daerah Sinjai" decoding="async" />
       </picture>
 
       <!-- Kode Error -->
       <div v-if="error?.statusCode">
-        <p aria-hidden="true" class="font-display text-6xl sm:text-7xl font-bold text-civic-crimson tracking-[-0.025em] leading-none tabular-nums">
+        <p aria-hidden="true" class="font-display text-5xl sm:text-6xl font-bold text-civic-crimson tracking-[-0.025em] leading-none tabular-nums">
           {{ error.statusCode }}
         </p>
       </div>
 
       <!-- Pesan -->
-      <div class="space-y-2">
-        <h1 class="font-display text-3xl font-bold text-civic-ink tracking-[-0.015em]">
+      <div class="space-y-1.5">
+        <h1 class="font-display text-2xl sm:text-3xl font-bold text-civic-ink tracking-[-0.015em]">
           {{ is404 ? (isFromPpid ? 'Dokumen Tidak Ditemukan' : 'Halaman Tidak Ditemukan') : 'Halaman Gagal Dimuat' }}
         </h1>
         <p class="text-civic-muted text-sm max-w-sm mx-auto leading-relaxed">
@@ -87,7 +90,7 @@ const homeButtonClass = computed(() =>
             Dokumen ini tidak tersedia di arsip atau belum terbit.
           </template>
           <template v-else-if="is404">
-            Periksa alamat tautan atau lanjutkan ke beranda dan daftar dokumen PPID.
+            Periksa alamat tautan.
           </template>
           <template v-else>
             Terjadi gangguan saat memuat halaman ini. Muat ulang atau coba lagi nanti.
@@ -96,7 +99,7 @@ const homeButtonClass = computed(() =>
       </div>
 
       <!-- Tombol Aksi -->
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
         <button
           v-if="!is404"
           type="button"
@@ -134,6 +137,7 @@ const homeButtonClass = computed(() =>
           <AppIcon name="list-ul" class="mr-2 text-xs" />
           Daftar Dokumen
         </button>
+      </div>
       </div>
     </div>
   </main>

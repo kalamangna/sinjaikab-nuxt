@@ -32,37 +32,21 @@
           </ul>
         </div>
 
-        <!-- Tautan Cepat -->
+        <!-- Tautan Cepat (Portal Eksternal) -->
         <nav aria-label="Tautan cepat" class="lg:col-span-4">
           <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-civic-gold-accent mb-4">
             Tautan Cepat
           </h2>
-          <ul class="grid grid-cols-1 min-[360px]:grid-cols-2 gap-x-6 gap-y-0 [@media(pointer:fine)]:gap-y-3 text-sm">
-            <li>
-              <NuxtLink
-                to="/informasi"
-                class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 text-civic-on-dark/85 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
-              >
-                Informasi Publik
-              </NuxtLink>
-            </li>
-            <li>
-              <NuxtLink
-                :to="route.path === '/' ? '#kontak-darurat' : '/#kontak-darurat'"
-                @click.prevent="handleNavClick('#kontak-darurat')"
-                class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 text-civic-on-dark/85 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
-              >
-                Kontak Darurat
-              </NuxtLink>
-            </li>
+          <ul class="grid grid-cols-1 min-[360px]:grid-cols-2 gap-x-6 gap-y-0 [@media(pointer:fine)]:gap-y-2.5 text-sm">
             <li v-for="link in connectedPortals" :key="link.label">
               <a
                 :href="link.href"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 text-civic-on-dark/85 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
+                class="inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-0 text-civic-on-dark/85 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
               >
-                {{ link.label }}<span class="sr-only"> (buka di tab baru)</span>
+                <span>{{ link.label }}<span class="sr-only"> (buka di tab baru)</span></span>
+                <AppIcon name="arrow-up-right-from-square" class="text-[10px] opacity-70 shrink-0" />
               </a>
             </li>
           </ul>
@@ -105,7 +89,6 @@
 
 <script setup lang="ts">
 const { handleNavClick } = useScrollTo();
-const route = useRoute();
 
 const currentYear = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
@@ -113,12 +96,18 @@ const currentYear = new Intl.DateTimeFormat("en-US", {
 }).format(new Date());
 
 const connectedPortals = [
-  { label: "Humas Sinjai", href: "https://humas.sinjaikab.go.id/" },
-  { label: "PPID Sinjai", href: "https://ppidkab.sinjaikab.go.id/" },
-  { label: "Satu Data", href: "https://satudata.sinjaikab.go.id/" },
-  { label: "Potensi Investasi", href: "https://potensi-investasi.sinjaikab.go.id/" },
+  // Layanan & pengaduan
+  { label: "MPP Online", href: "https://mpp.sinjaikab.go.id/" },
   { label: "SP4N LAPOR", href: "https://lapor.go.id/" },
-  { label: "JDIH Sinjai", href: "https://jdih.sinjaikab.go.id/" },
+  // Bantuan sosial
+  { label: "Cek Bansos", href: "https://cekbansos.kemensos.go.id/" },
+  { label: "Perlinsos", href: "https://perlinsos.kemensos.go.id/" },
+  // Informasi & data
+  { label: "Humas Sinjai", href: "https://humas.sinjaikab.go.id/" },
+  { label: "Satu Data", href: "https://satudata.sinjaikab.go.id/" },
+  // Investasi & rujukan provinsi
+  { label: "Potensi Investasi", href: "https://potensi-investasi.sinjaikab.go.id/" },
+  { label: "Pemprov Sulsel", href: "https://sulselprov.go.id/" },
 ];
 
 const socials = [

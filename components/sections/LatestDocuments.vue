@@ -8,7 +8,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <!-- Kiri: Berita & Pengumuman Resmi (RSS Humas Sinjai) -->
         <div class="lg:col-span-7 flex flex-col gap-6">
-          <div class="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-civic-line">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-civic-line">
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
               Berita Terbaru
             </h2>
@@ -134,9 +134,9 @@
           </div>
         </div>
 
-        <!-- Kanan: 3 Dokumen PPID Terbaru (Data Nyata) -->
+        <!-- Kanan: 4 Dokumen PPID Terbaru (Data Nyata) -->
         <div class="lg:col-span-5 flex flex-col gap-6">
-          <div class="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-civic-line">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-civic-line">
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
               Dokumen Terbaru
             </h2>
@@ -187,27 +187,6 @@
           <p v-else class="p-5 rounded-xl bg-civic-surface-low border border-civic-line text-sm text-civic-muted">
             Daftar dokumen belum tersedia. Buka halaman Informasi Publik.
           </p>
-
-          <!-- Kartu ringkas SP4N LAPOR -->
-          <div class="p-5 rounded-xl bg-civic-surface border border-civic-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1">
-              <p class="text-xs font-semibold text-civic-gold">
-                Layanan Aspirasi &amp; Pengaduan
-              </p>
-              <p class="font-sans font-semibold text-sm sm:text-base text-civic-ink">
-                SP4N LAPOR Kabupaten Sinjai
-              </p>
-            </div>
-            <a
-              href="https://lapor.go.id/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 min-h-11 px-4 bg-civic-emerald hover:bg-civic-forest text-white rounded-lg font-semibold text-xs sm:text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2 shrink-0"
-            >
-              <span>Kirim Pengaduan<span class="sr-only"> (buka di tab baru)</span></span>
-              <AppIcon name="arrow-up-right-from-square" class="text-[11px]" />
-            </a>
-          </div>
         </div>
       </div>
     </div>
@@ -282,11 +261,11 @@ onMounted(async () => {
         : "https://ppidkab.sinjaikab.go.id/api/v1/informasi-pemkab";
       const res = await $fetch<{ data?: { data?: Array<{ id: number; slug: string; judul: string; kategori?: string; published_at?: string; updated_at?: string }> } }>(
         endpoint,
-        { params: { per_page: 3 }, timeout: 6000 }
+        { params: { per_page: 4 }, timeout: 6000 }
       );
       const rows = Array.isArray(res?.data?.data) ? res.data.data : [];
       if (rows.length > 0) {
-        latestDocs.value = rows.slice(0, 3).map((item) => ({
+        latestDocs.value = rows.slice(0, 4).map((item) => ({
           id: item.id,
           slug: item.slug,
           judul: item.judul,

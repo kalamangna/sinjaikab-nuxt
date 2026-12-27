@@ -8,6 +8,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Ditambahkan
+- **Strip Warisan Budaya Takbenda (`components/sections/ExploreSinjai.vue`)**: Menampilkan empat penetapan WBTb Indonesia di bawah kartu wisata (`Marrimpa Salo` 2018, `Mappogau Sihanua` 2018, `Massulo Beppa` 2019, `Laha' Bete Sinjai` 2021) pada grid hairline `lg:grid-cols-4`, sambil menyatukan label `WBTb 2018` pada kartu `Saoraja Karampuang` agar tidak ada entri duplikat.
+
+### Diubah
+- **Deskripsi Wisata dan Kategori (`components/sections/ExploreSinjai.vue`)**: Memperbarui empat deskripsi destinasi dengan fakta lokasi dan tahun sejarah, memendekkan label kategori menjadi satu kata (`Sejarah`, `Ekologi`, `Budaya · WBTb 2018`, `Bahari`), serta mengganti subjudul menjadi `Destinasi unggulan dan warisan budaya daerah.`.
+- **Peluang Investasi (`components/sections/FeaturedBanners.vue`)**: Memperbarui empat deskripsi proyek dengan data sektor dan wilayah (`PPI Lappa`, `Pulau Sembilan`, `Sinjai Barat` & `Sinjai Borong`, nilai MoU `USD 20 juta`), menambahkan `text-pretty`, dan memendekkan label sektor menjadi satu kata (`Perikanan`, `Budidaya`, `Perkebunan`, `Infrastruktur`).
+- **Tautan Cepat Footer (`components/ui/Footer.vue`)**: Mengkhususkan daftar `Tautan Cepat` untuk delapan portal eksternal resmi dengan ikon keluar (`arrow-up-right-from-square`) yang disusun berpasangan berdasarkan fungsi (`MPP Online`/`SP4N LAPOR`, `Cek Bansos`/`Perlinsos`, `Humas Sinjai`/`Satu Data`, `Potensi Investasi`/`Pemprov Sulsel`).
+- **Berita dan Dokumen Terbaru (`components/sections/LatestDocuments.vue`, `server/api/home-docs.get.ts`)**: Menghapus kartu duplikat `SP4N LAPOR Kabupaten Sinjai` di kolom dokumen dan menaikkan jumlah dokumen terbaru dari 3 menjadi 4 agar seimbang dengan kolom berita.
+
+### Diperbaiki
+- **Kartu Halaman Error dan Safe Area (`error.vue`)**: Memadatkan kartu error agar muat satu layar (`min-h-[100svh]`), mengganti `border-t-4` menjadi bar atas `h-1 bg-civic-crimson` dengan `overflow-hidden` dan bayangan elevasi, serta menambahkan `viewport-fit=cover` pada meta viewport agar aman di perangkat ber-Dynamic Island.
+- **Perataan Header Seksi (`components/sections/LatestDocuments.vue`, `components/sections/FeaturedBanners.vue`)**: Mengganti `items-end` menjadi `items-center` pada baris header `Berita Terbaru`, `Dokumen Terbaru`, dan `Satu Data` agar judul sejajar tengah dengan tautan aksi di sebelahnya.
+
+### Ditambahkan
 - **Komponen `HeritageVector.vue` (`components/ui/HeritageVector.vue`)**: Menyediakan empat ilustrasi vektor Sinjai dari board Stitch (`balangnipa`, `tongke-tongke`, `karampuang`, `pulau-sembilan`) dengan warna token `civic-*` dan `aria-hidden="true"`.
 
 ### Diubah

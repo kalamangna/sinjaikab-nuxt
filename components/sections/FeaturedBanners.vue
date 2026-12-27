@@ -8,7 +8,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
         <!-- Kiri: Sinjai dalam Data (Data nyata dari Satu Data & PPID) -->
         <div class="lg:col-span-5 flex flex-col gap-5">
-          <div class="flex flex-wrap items-end justify-between gap-2 pb-3 border-b border-civic-line">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-civic-line">
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
               Satu Data
             </h2>
@@ -109,7 +109,7 @@
               <h3 class="font-sans font-semibold text-sm sm:text-base text-civic-ink leading-snug">
                 {{ item.title }}
               </h3>
-              <p class="text-xs sm:text-sm text-civic-muted leading-relaxed">
+              <p class="text-xs sm:text-sm text-civic-muted leading-relaxed text-pretty">
                 {{ item.description }}
               </p>
             </article>
@@ -215,24 +215,24 @@ onMounted(async () => {
 
 const investmentSlots = [
   {
-    sector: "Perikanan & Kelautan",
+    sector: "Perikanan",
     title: "Pengalengan Ikan Muara Lappa",
-    description: "Pengolahan dan pengalengan hasil laut.",
+    description: "Hilirisasi tuna dan cakalang dari Teluk Bone dekat PPI Lappa, Sinjai Utara, untuk produk kaleng.",
   },
   {
-    sector: "Pesisir & Pulau Sembilan",
+    sector: "Budidaya",
     title: "Budidaya & Olahan Rumput Laut",
-    description: "Budidaya dan pengolahan hasil pesisir.",
+    description: "Pasokan rumput laut tambak pesisir dan Pulau Sembilan untuk bahan agar-agar serta karaginan.",
   },
   {
-    sector: "Pertanian & Perkebunan",
+    sector: "Perkebunan",
     title: "Pengolahan Pala Sinjai",
-    description: "Minyak atsiri dan produk turunan pala.",
+    description: "Pengolahan biji pala, fuli, dan minyak atsiri dari kebun dataran tinggi Sinjai Barat serta Sinjai Borong.",
   },
   {
-    sector: "Infrastruktur & Pelabuhan",
+    sector: "Infrastruktur",
     title: "Terminal Serbaguna Pasimarannu",
-    description: "Pengembangan dermaga logistik laut.",
+    description: "Dermaga logistik antarpulau di Teluk Bone dan kawasan industri terpadu, dengan nilai MoU USD 20 juta.",
   },
 ];
 </script>

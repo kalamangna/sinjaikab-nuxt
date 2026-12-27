@@ -5,7 +5,7 @@ export default defineEventHandler(() => {
 
   return {
     count: docs.length,
-    items: docs.slice(0, 3).map((item) => ({
+    items: docs.slice(0, 4).map((item) => ({
       id: item.id,
       slug: item.slug,
       judul: item.judul,

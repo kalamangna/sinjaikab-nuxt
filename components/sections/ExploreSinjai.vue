@@ -10,7 +10,7 @@
           Wisata Sinjai
         </h2>
         <p class="text-sm text-civic-muted leading-relaxed md:text-right">
-          Sejarah, pesisir, adat, dan bahari.
+          Destinasi unggulan dan warisan budaya daerah.
         </p>
       </div>
 
@@ -36,6 +36,39 @@
           </div>
         </article>
       </div>
+      <div class="border-t border-civic-line pt-8 flex flex-col gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1">
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-civic-ink tracking-[-0.01em]">
+            Warisan Budaya Takbenda
+          </h3>
+          <p class="text-xs text-civic-muted">
+            Daftar resmi WBTb Indonesia
+          </p>
+        </div>
+
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-civic-line border border-civic-line rounded-xl overflow-hidden">
+          <li
+            v-for="item in heritageItems"
+            :key="item.title"
+            class="bg-white p-4 flex flex-col gap-1.5"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-civic-gold">
+                {{ item.domain }}
+              </span>
+              <span class="font-mono text-xs text-civic-muted tabular-nums">
+                {{ item.year }}
+              </span>
+            </div>
+            <h4 class="font-sans font-semibold text-sm text-civic-ink leading-snug">
+              {{ item.title }}
+            </h4>
+            <p class="text-xs text-civic-muted leading-relaxed">
+              {{ item.description }}
+            </p>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 </template>
@@ -43,28 +76,55 @@
 <script setup lang="ts">
 const places = [
   {
-    category: "Sejarah & Benteng",
+    category: "Sejarah",
     title: "Benteng Balangnipa",
-    description: "Tepi Sungai Tangka.",
+    description: "Cagar budaya 1557 milik Tellu Limpoe di tepi Sungai Tangka.",
     vector: "balangnipa",
   },
   {
-    category: "Ekologi & Pesisir",
+    category: "Ekologi",
     title: "Mangrove Tongke-Tongke",
-    description: "Menara pandang dan jembatan ulin.",
+    description: "Hutan bakau swadaya 173,5 ha sejak 1985, peraih Kalpataru 1995.",
     vector: "tongke-tongke",
   },
   {
-    category: "Adat & Budaya",
+    category: "Budaya · WBTb 2018",
     title: "Saoraja Karampuang",
-    description: "Rumah adat di Tompobulu.",
+    description: "Rumah adat 30 tiang di Tompobulu, penyimpan pusaka adat.",
     vector: "karampuang",
   },
   {
-    category: "Bahari & Kepulauan",
+    category: "Bahari",
     title: "Pulau Sembilan",
-    description: "Gugusan pulau di Teluk Bone.",
+    description: "Sembilan pulau di Teluk Bone dengan terumbu karang dan pasir putih.",
     vector: "pulau-sembilan",
+  },
+] as const;
+
+const heritageItems = [
+  {
+    domain: "Ritus",
+    year: "2018",
+    title: "Marrimpa Salo",
+    description: "Halau ikan di Sungai Appareng tiap Oktober, bergilir Sanjai dan Bua.",
+  },
+  {
+    domain: "Ritus",
+    year: "2018",
+    title: "Mappogau Sihanua",
+    description: "Ritual syukur tahunan Karampuang, puncak Menre Ri Bulu dan Malling.",
+  },
+  {
+    domain: "Ritus",
+    year: "2019",
+    title: "Massulo Beppa",
+    description: "Nyalakan pelita kemiri semalam di atas wadah kue halaja Karampuang.",
+  },
+  {
+    domain: "Kuliner",
+    year: "2021",
+    title: "Laha' Bete Sinjai",
+    description: "Teri segar tanpa api dalam cuka atau jeruk nipis dan kelapa parut.",
   },
 ] as const;
 </script>
