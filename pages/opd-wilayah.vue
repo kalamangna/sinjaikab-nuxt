@@ -113,7 +113,7 @@
             <button
               type="button"
               :disabled="!canReset"
-              @click="resetFilters"
+              @click="resetFilters()"
               class="w-full h-11 px-4 bg-civic-surface enabled:hover:bg-civic-variant active:bg-civic-line disabled:opacity-45 disabled:cursor-not-allowed text-civic-ink rounded-lg transition-colors flex items-center justify-center gap-2 font-semibold text-sm whitespace-nowrap border border-civic-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-1 focus-visible:ring-offset-civic-card"
             >
               <span>Reset Filter</span>
@@ -123,7 +123,7 @@
 
         <!-- Header Hasil -->
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-2 pb-3 mb-5 border-b-2 border-civic-accent relative z-10">
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-civic-ink tracking-[-0.015em]">
+          <h2 ref="resultsHeadingRef" tabindex="-1" class="scroll-mt-[calc(4rem+1rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+1rem+env(safe-area-inset-top))] font-display text-2xl sm:text-3xl font-bold text-civic-ink tracking-[-0.015em] rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-civic-paper">
             Daftar OPD &amp; Wilayah
           </h2>
           <p class="text-xs text-civic-muted tabular-nums" role="status" aria-live="polite">
@@ -270,7 +270,7 @@
             </p>
             <button
               type="button"
-              @click="resetFilters"
+              @click="resetFilters(true)"
               class="mt-5 inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-band text-white rounded-lg text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2"
             >
               Reset Filter
@@ -309,6 +309,7 @@ const activeTab = ref<TabValue>("semua");
 const selectedDistrict = ref<string>("");
 const searchQuery = ref<string>("");
 const searchInputRef = ref<HTMLInputElement | null>(null);
+const resultsHeadingRef = ref<HTMLHeadingElement | null>(null);
 const isReady = ref(false);
 
 const totalCount = institutions.length;
@@ -479,12 +480,15 @@ const clearSearch = () => {
   searchInputRef.value?.focus();
 };
 
-const resetFilters = () => {
+const resetFilters = (focusResults = false) => {
   cancelSearchTimer();
   activeTab.value = "semua";
   selectedDistrict.value = "";
   searchQuery.value = "";
   syncQuery();
+  if (focusResults) {
+    nextTick(() => resultsHeadingRef.value?.focus());
+  }
 };
 
 const typeLabel = (type: InstitutionType) => {

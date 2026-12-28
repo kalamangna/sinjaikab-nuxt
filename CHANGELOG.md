@@ -6,6 +6,9 @@ Format ini berpedoman pada [Keep a Changelog](https://keepachangelog.com/id/1.0.
 
 ## [Unreleased]
 
+### Diperbaiki
+- **Penyeragaman Fokus Pencarian & Reset Filter (`pages/informasi/index.vue`, `pages/opd-wilayah.vue`)**: Pindahkan pemulihan fokus tombol `Reset Filter` di kondisi kosong dari input pencarian ke heading hasil (`Daftar Dokumen` / `Daftar OPD & Wilayah`, `tabindex="-1"`, `scroll-mt`, ring `focus-visible`) agar keyboard virtual ponsel tidak terbuka otomatis saat pengguna mereset filter. Seragamkan `clearSearch()` (`xmark`) di kedua halaman dan `Hero.vue` agar mengembalikan fokus ke input pencarian.
+
 ### Ditambahkan
 - **Ikon PWA Maskable `512×512` (`public/icon-maskable-512.png`, `public/manifest.webmanifest`)**: Buat ikon lambang Kabupaten Sinjai berukuran `512×512` (`70.9 KB`) dengan latar `#FCF9F0` dan area aman `max_r 196.1px` di dalam batas lingkaran `80%` W3C (`204.8px`), lalu daftarkan pada `manifest.webmanifest` dengan `purpose: "maskable"`.
 

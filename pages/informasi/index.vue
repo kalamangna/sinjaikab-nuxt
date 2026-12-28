@@ -142,7 +142,7 @@
 
             <div id="daftar-dokumen" class="scroll-mt-[calc(4rem+1rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+1rem+env(safe-area-inset-top))] flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-2 pb-3 mb-5 border-b-2 border-civic-accent relative z-10">
                 <div class="flex items-center gap-3">
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-civic-ink tracking-[-0.015em]">Daftar Dokumen</h2>
+                    <h2 ref="resultsHeadingRef" tabindex="-1" class="scroll-mt-[calc(4rem+1rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+1rem+env(safe-area-inset-top))] font-display text-2xl sm:text-3xl font-bold text-civic-ink tracking-[-0.015em] rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-civic-paper">Daftar Dokumen</h2>
                 </div>
                 <div v-if="totalItems > 0" class="text-xs text-civic-muted tabular-nums transition-opacity" :class="{ 'opacity-60': isLoading }">
                     Menampilkan <span class="font-semibold text-civic-ink">{{ (currentPage - 1) * Number(filters.per_page) + 1 }}–{{ Math.min(currentPage * Number(filters.per_page), totalItems) }}</span> dari <span class="font-semibold text-civic-ink">{{ totalItems }}</span> dokumen
@@ -512,6 +512,7 @@ const filters = ref({
 const appliedSearch = ref(String(route.query.search || '').trim())
 
 const searchInputRef = ref(null)
+const resultsHeadingRef = ref(null)
 
 const hasActiveFilters = computed(() =>
   Boolean(
@@ -831,9 +832,10 @@ const submitSearchNow = () => {
 const clearSearch = () => {
   filters.value.search = ''
   commitSearch(false)
+  searchInputRef.value?.focus()
 }
 
-const resetFilters = (focusSearch = false) => {
+const resetFilters = (focusResults = false) => {
   if (!canReset.value) return
   if (searchDebounceTimeout) {
     clearTimeout(searchDebounceTimeout)
@@ -851,8 +853,8 @@ const resetFilters = (focusSearch = false) => {
   if (Object.keys(route.query).length > 0) {
     updateRoute()
   }
-  if (focusSearch) {
-    nextTick(() => searchInputRef.value?.focus())
+  if (focusResults) {
+    nextTick(() => resultsHeadingRef.value?.focus())
   }
 }
 
