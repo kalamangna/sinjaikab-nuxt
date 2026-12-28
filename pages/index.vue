@@ -76,7 +76,7 @@ useHead({
       as: "image",
       href: `${config.app.baseURL}bupati-wakil-sinjai-mobile.webp`,
       imageSrcset: `${config.app.baseURL}bupati-wakil-sinjai-mobile.webp 720w, ${config.app.baseURL}bupati-wakil-sinjai.webp 1200w`,
-      imageSizes: "(max-width: 639px) 100vw, 520px",
+      imageSizes: "(max-width: 639px) 100vw, (min-width: 1920px) 660px, (min-width: 1536px) 580px, 520px",
       type: "image/webp",
       fetchpriority: "high",
     },

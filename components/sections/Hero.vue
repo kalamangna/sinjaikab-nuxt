@@ -3,9 +3,9 @@
     aria-label="Pengantar Portal Resmi Pemkab Sinjai"
     class="bg-civic-surface-low print:bg-white border-b border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))] pb-8 md:pb-10 print:pt-6 print:pb-6"
   >
-    <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
+    <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem]">
       <!-- Grid Utama Hero: Pesan, Pencarian & 4 Layanan Esensial (Kiri) + Foto Pimpinan Resmi (Kanan) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 2xl:gap-14 items-stretch">
         <div class="lg:col-span-6 flex flex-col justify-center gap-4 sm:gap-5">
           <h1
             class="font-display font-bold text-[clamp(2.4rem,4.9vw,4.25rem)] text-civic-ink leading-[1.02] tracking-[-0.025em] text-balance"
@@ -111,16 +111,16 @@
         <!-- Kanan: Foto Resmi Bupati & Wakil Bupati -->
         <figure class="lg:col-span-6 flex flex-col justify-between bg-civic-ink-soft print:bg-white rounded-xl border border-civic-line overflow-hidden">
           <div class="relative flex-1 flex items-end justify-center pt-4 px-2 sm:px-4 border-b-2 border-civic-gold-accent print:border-b print:border-civic-line bg-[radial-gradient(ellipse_70%_55%_at_50%_26%,rgba(255,255,255,0.10)_0%,rgba(255,255,255,0.02)_50%,transparent_75%)] print:bg-none">
-            <picture class="relative block w-full max-w-[520px]">
+            <picture class="relative block w-full max-w-[520px] 2xl:max-w-[580px] 3xl:max-w-[660px]">
               <source
                 type="image/webp"
                 srcset="/bupati-wakil-sinjai-mobile.webp 720w, /bupati-wakil-sinjai.webp 1200w"
-                sizes="(max-width: 639px) 100vw, 520px"
+                sizes="(max-width: 639px) 100vw, (min-width: 1920px) 660px, (min-width: 1536px) 580px, 520px"
               />
               <img
                 src="/bupati-wakil-sinjai-mobile.webp"
                 srcset="/bupati-wakil-sinjai-mobile.webp 720w, /bupati-wakil-sinjai.webp 1200w"
-                sizes="(max-width: 639px) 100vw, 520px"
+                sizes="(max-width: 639px) 100vw, (min-width: 1920px) 660px, (min-width: 1536px) 580px, 520px"
                 alt="Dra. Hj. Ratnawati Arif, M.Si. dan Andi Mahyanto Mazda, S.H., M.H., Bupati dan Wakil Bupati Kabupaten Sinjai"
                 width="720"
                 height="459"
@@ -133,7 +133,7 @@
           </div>
           <figcaption class="bg-civic-ink-soft print:bg-white print:border-t print:border-civic-line text-civic-on-dark print:text-civic-ink px-2 sm:px-4 py-3">
             <!-- Lebar dan offset selaras pusat wajah pada foto (27.9% dan 74.1%) -->
-            <div class="w-full max-w-[520px] mx-auto grid grid-cols-1 sm:grid-cols-2 gap-2 sm:pl-[4.8%] sm:pr-[2.8%] text-center">
+            <div class="w-full max-w-[520px] 2xl:max-w-[580px] 3xl:max-w-[660px] mx-auto grid grid-cols-1 sm:grid-cols-2 gap-2 sm:pl-[4.8%] sm:pr-[2.8%] text-center">
               <div>
                 <p class="text-[13px] lg:text-xs font-bold tracking-[-0.01em] leading-snug text-balance xl:whitespace-nowrap">
                   Dra. Hj. Ratnawati Arif, M.Si.

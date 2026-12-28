@@ -3,6 +3,9 @@ import type { Config } from "tailwindcss";
 export default <Partial<Config>>{
   theme: {
     extend: {
+      screens: {
+        "3xl": "1920px",
+      },
       fontFamily: {
         display: ['"Cormorant"', "Georgia", "ui-serif", "serif"],
         sans: ['"Merriweather Sans"', "ui-sans-serif", "system-ui", "sans-serif"],

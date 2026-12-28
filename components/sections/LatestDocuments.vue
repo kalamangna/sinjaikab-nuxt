@@ -4,8 +4,8 @@
     aria-label="Berita dan Dokumen Terbaru"
     class="scroll-mt-[calc(4rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+env(safe-area-inset-top))] py-12 md:py-16 bg-civic-paper"
   >
-    <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+    <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 2xl:gap-12 items-start">
         <!-- Kiri: Berita & Pengumuman Resmi (API Humas Sinjai) -->
         <div class="lg:col-span-7 flex flex-col gap-6">
           <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-3.5 border-b-2 border-civic-emerald">
@@ -91,7 +91,7 @@
                     {{ item.title }}<span class="sr-only"> (buka di tab baru)</span>
                   </h3>
                 </div>
-                <div class="w-20 sm:w-24 aspect-[16/10] shrink-0 rounded-md overflow-hidden bg-civic-surface border border-civic-line">
+                <div class="w-20 sm:w-24 3xl:w-36 aspect-[16/10] shrink-0 rounded-md overflow-hidden bg-civic-surface border border-civic-line">
                   <img
                     v-if="item.image"
                     :src="item.image"

@@ -5,7 +5,7 @@
   >
     <!-- Utility Bar Institusional (Desktop) -->
     <div class="hidden md:block bg-civic-emerald text-white border-b border-civic-forest">
-      <div class="container mx-auto pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl h-8 flex items-center justify-between gap-4 text-[11px]">
+      <div class="container mx-auto pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem] h-8 flex items-center justify-between gap-4 text-[11px]">
         <div class="flex items-center gap-3 min-w-0">
           <span class="font-mono font-semibold text-civic-gold-bright tracking-[0.04em] whitespace-nowrap">
             #samasamaki
@@ -38,7 +38,7 @@
 
     <nav
       aria-label="Navigasi utama"
-      class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl h-16 md:h-[72px] flex items-center justify-between gap-2 min-[360px]:gap-3 sm:gap-4"
+      class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem] h-16 md:h-[72px] flex items-center justify-between gap-2 min-[360px]:gap-3 sm:gap-4"
     >
       <!-- Identitas Resmi -->
       <NuxtLink

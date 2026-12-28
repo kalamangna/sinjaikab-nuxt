@@ -20,7 +20,7 @@ withDefaults(
       <UiHeritageVector
         name="karampuang"
         cropped
-        class="block h-auto w-[min(100%,240px)] sm:w-[270px] md:w-[300px]"
+        class="block h-auto w-[min(100%,240px)] sm:w-[270px] md:w-[300px] 2xl:w-[340px] 3xl:w-[400px]"
       />
     </div>
   </div>
@@ -37,7 +37,7 @@ withDefaults(
       <UiHeritageVector
         name="pulau-sembilan"
         theme="light"
-        class="relative z-10 block w-[min(100%,300px)] sm:w-[340px] md:w-[380px] h-auto"
+        class="relative z-10 block w-[min(100%,300px)] sm:w-[340px] md:w-[380px] 2xl:w-[420px] 3xl:w-[480px] h-auto"
       />
     </div>
   </div>
@@ -54,7 +54,7 @@ withDefaults(
       <UiHeritageVector
         name="tongke-tongke"
         cropped
-        class="relative z-10 block w-[min(100%,280px)] sm:w-[320px] md:w-[360px] h-auto"
+        class="relative z-10 block w-[min(100%,280px)] sm:w-[320px] md:w-[360px] 2xl:w-[400px] 3xl:w-[460px] h-auto"
       />
     </div>
   </div>
@@ -74,7 +74,7 @@ withDefaults(
         name="balangnipa"
         theme="light"
         transparent-sky
-        class="relative z-10 block w-[min(100%,280px)] sm:w-[320px] md:w-[360px] h-auto md:mr-6 xl:mr-[max(2rem,calc((100%-80rem)/2+2rem))]"
+        class="relative z-10 block w-[min(100%,280px)] sm:w-[320px] md:w-[360px] 2xl:w-[400px] 3xl:w-[460px] h-auto md:mr-6 xl:mr-[max(2rem,calc((100%-80rem)/2+2rem))] 2xl:mr-[max(2rem,calc((100%-90rem)/2+2rem))] 3xl:mr-[max(2rem,calc((100%-110rem)/2+2rem))]"
       />
     </div>
   </div>

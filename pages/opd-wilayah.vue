@@ -2,7 +2,7 @@
   <div>
     <!-- Header Halaman -->
     <section class="bg-civic-forest text-white border-b-2 border-civic-gold-accent print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))] pb-8 md:pb-12">
-      <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
+      <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem]">
         <Breadcrumbs
           theme="dark"
           :breadcrumbs="[
@@ -35,7 +35,7 @@
     </section>
 
     <div class="bg-civic-paper pt-8 pb-10 md:py-12">
-      <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl relative z-20">
+      <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem] relative z-20">
         <!-- Tab Kategori -->
         <div
           role="group"
@@ -147,8 +147,8 @@
                     <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-12 xl:w-14 text-center">No</th>
                     <th scope="col" class="py-3.5 px-4 xl:px-5 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase">Nama</th>
                     <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-28 xl:w-32">Kategori</th>
-                    <th v-if="isDistrictFilterEnabled" scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-48 xl:w-56">Kecamatan</th>
-                    <th scope="col" class="py-3.5 px-3 xl:px-5 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-[272px] xl:w-72">Website Resmi</th>
+                    <th v-if="isDistrictFilterEnabled" scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-48 xl:w-56 3xl:w-64">Kecamatan</th>
+                    <th scope="col" class="py-3.5 px-3 xl:px-5 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-[272px] xl:w-72 2xl:w-80 3xl:w-96">Website Resmi</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-civic-line">

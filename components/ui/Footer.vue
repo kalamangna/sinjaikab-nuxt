@@ -1,6 +1,6 @@
 <template>
   <footer class="bg-civic-ink-soft text-civic-on-dark border-t-2 border-civic-gold-accent print:bg-white print:text-civic-ink print:border-t print:border-civic-line pt-14 md:pt-16 print:pt-6 pb-[max(5rem,calc(4.5rem+env(safe-area-inset-bottom)))] md:pb-[max(2rem,env(safe-area-inset-bottom))] print:pb-4">
-    <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
+    <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem]">
       <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-12 md:mb-14 print:mb-6">
         <!-- Brand & Alamat -->
         <div class="lg:col-span-4">

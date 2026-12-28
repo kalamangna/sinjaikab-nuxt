@@ -2,7 +2,7 @@
   <div>
     <!-- Header Halaman -->
     <section class="bg-civic-forest text-white border-b-2 border-civic-gold-accent print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))] pb-8 md:pb-12">
-      <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
+      <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem]">
         <Breadcrumbs
           theme="dark"
           :breadcrumbs="[
@@ -32,7 +32,7 @@
     </section>
 
     <div class="bg-civic-paper pt-8 pb-10 md:py-12">
-        <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl relative z-20">
+        <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem] relative z-20">
             <!-- Notifikasi -->
             <div v-if="notification.message" 
                  :role="notification.type === 'red' ? 'alert' : 'status'"
@@ -130,7 +130,7 @@
                             type="button"
                             :disabled="!canReset"
                             @click="resetFilters()"
-                            class="w-full h-11 px-4 lg:px-2 xl:px-2 bg-civic-surface enabled:hover:bg-civic-variant active:bg-civic-line disabled:opacity-45 disabled:cursor-not-allowed text-civic-ink rounded-lg transition-colors flex items-center justify-center gap-2 lg:gap-0 xl:gap-1.5 font-semibold text-sm whitespace-nowrap border border-civic-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1"
+                            class="w-full h-11 px-4 lg:px-2 bg-civic-surface enabled:hover:bg-civic-variant active:bg-civic-line disabled:opacity-45 disabled:cursor-not-allowed text-civic-ink rounded-lg transition-colors flex items-center justify-center gap-2 lg:gap-0 xl:gap-1.5 font-semibold text-sm whitespace-nowrap border border-civic-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1"
                             title="Reset Filter"
                             aria-label="Reset filter"
                         >
@@ -153,7 +153,7 @@
             <!-- Daftar Dokumen -->
             <div class="bg-white rounded-xl border border-civic-line overflow-hidden relative min-h-[380px]" style="z-index: 10;" :aria-busy="isLoading ? 'true' : 'false'">
                     <!-- Overlay Loading -->
-                    <div v-if="isLoading && items.length > 0" role="status" aria-live="polite" class="absolute inset-0 z-50 flex flex-col items-center justify-center bg-white/80 rounded-lg">
+                    <div v-if="isLoading && items.length > 0" role="status" aria-live="polite" class="absolute inset-0 z-50 flex flex-col items-center justify-center bg-white/80 rounded-xl">
                         <i class="fas fa-circle-notch fa-spin text-3xl text-civic-emerald mb-2.5" aria-hidden="true"></i>
                         <p class="text-civic-ink font-semibold text-sm">Memuat dokumen...</p>
                     </div>
@@ -166,8 +166,8 @@
                                     <tr class="bg-civic-surface border-b-2 border-civic-emerald/80 text-left">
                                         <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-12 xl:w-14 text-center">No</th>
                                         <th scope="col" class="py-3.5 px-4 xl:px-5 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase">Judul Dokumen</th>
-                                        <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-52 xl:w-64">Kategori &amp; Jenis</th>
-                                        <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-44 xl:w-56">Instansi</th>
+                                        <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-52 xl:w-64 3xl:w-72">Kategori &amp; Jenis</th>
+                                        <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-44 xl:w-56 3xl:w-80">Instansi</th>
                                         <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-36 whitespace-nowrap text-center">Tgl. Publikasi</th>
                                         <th scope="col" class="print:hidden py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-20 text-center">Aksi</th>
                                     </tr>
@@ -242,8 +242,8 @@
                                     <tr class="bg-civic-surface border-b-2 border-civic-emerald/80 text-left">
                                         <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-12 xl:w-14 text-center">No</th>
                                         <th class="py-3.5 px-4 xl:px-5 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase">Judul Dokumen</th>
-                                        <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-52 xl:w-64">Kategori &amp; Jenis</th>
-                                        <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-44 xl:w-56">Instansi</th>
+                                        <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-52 xl:w-64 3xl:w-72">Kategori &amp; Jenis</th>
+                                        <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-44 xl:w-56 3xl:w-80">Instansi</th>
                                         <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-36 whitespace-nowrap text-center">Tgl. Publikasi</th>
                                         <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-20 text-center">Aksi</th>
                                     </tr>

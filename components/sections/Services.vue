@@ -3,7 +3,7 @@
     id="layanan"
     class="scroll-mt-[calc(4rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+env(safe-area-inset-top))] py-12 md:py-16 bg-civic-surface-low print:border-b print:border-civic-line"
   >
-    <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
+    <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem]">
       <div class="flex flex-col md:flex-row md:items-baseline justify-between gap-2 pb-3.5 mb-7 border-b-2 border-civic-emerald">
         <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
           Layanan Digital
@@ -13,7 +13,7 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 2xl:gap-6 items-stretch">
         <!-- 8 Layanan Digital (Hairline Grid) -->
         <div class="lg:col-span-8 grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-4 auto-rows-fr gap-px bg-civic-line border border-civic-line rounded-xl overflow-hidden">
           <ServiceCard

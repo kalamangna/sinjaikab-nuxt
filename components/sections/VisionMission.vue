@@ -3,7 +3,7 @@
     id="visi-misi"
     class="scroll-mt-[calc(4rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+env(safe-area-inset-top))] py-14 md:py-20 bg-civic-forest text-white print:bg-white print:text-civic-ink print:border-b print:border-civic-line"
   >
-    <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl flex flex-col gap-10 md:gap-12">
+    <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem] flex flex-col gap-10 md:gap-12">
       <!-- Baris Visi -->
       <div class="pb-10 md:pb-12 border-b border-white/25 print:border-civic-line flex flex-col gap-5">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
@@ -25,7 +25,7 @@
         <h2 class="font-display font-bold text-3xl sm:text-4xl text-white print:text-civic-ink tracking-[-0.015em] mb-6">
           Misi Daerah
         </h2>
-        <ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
+        <ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 2xl:gap-x-16 gap-y-6">
           <li
             v-for="(misi, index) in misiList"
             :key="index"
@@ -37,7 +37,7 @@
             >
               {{ String(index + 1).padStart(2, "0") }}
             </span>
-            <p class="text-civic-on-dark print:text-civic-ink text-[15px] leading-relaxed">
+            <p class="max-w-[68ch] text-civic-on-dark print:text-civic-ink text-[15px] leading-relaxed">
               {{ misi }}
             </p>
           </li>
