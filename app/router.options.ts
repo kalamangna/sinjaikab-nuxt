@@ -57,6 +57,11 @@ export default <RouterConfig>{
       })
     }
 
+    // Perubahan query pada halaman yang sama (cari/filter/paginasi) tidak boleh menggulir ke atas
+    if (to.path === from.path && from.matched.length > 0) {
+      return false
+    }
+
     return { top: 0, left: 0, behavior: getScrollBehavior() }
   },
 }

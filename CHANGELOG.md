@@ -7,6 +7,7 @@ Format ini berpedoman pada [Keep a Changelog](https://keepachangelog.com/id/1.0.
 ## [Unreleased]
 
 ### Diperbaiki
+- **Auto-Scroll Saat Ubah Query Pencarian/Filter (`app/router.options.ts`)**: Kembalikan `false` pada `scrollBehavior` saat `to.path === from.path && from.matched.length > 0` setelah pemeriksaan `savedPosition` dan `to.hash` agar pengetikan pencarian, pergantian tab/filter, dan paginasi di `/opd-wilayah` maupun `/informasi` tidak menggulir halaman kembali ke atas.
 - **Penyeragaman Fokus Pencarian & Reset Filter (`pages/informasi/index.vue`, `pages/opd-wilayah.vue`)**: Pindahkan pemulihan fokus tombol `Reset Filter` di kondisi kosong dari input pencarian ke heading hasil (`Daftar Dokumen` / `Daftar OPD & Wilayah`, `tabindex="-1"`, `scroll-mt`, ring `focus-visible`) agar keyboard virtual ponsel tidak terbuka otomatis saat pengguna mereset filter. Seragamkan `clearSearch()` (`xmark`) di kedua halaman dan `Hero.vue` agar mengembalikan fokus ke input pencarian.
 
 ### Ditambahkan
