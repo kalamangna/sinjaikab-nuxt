@@ -520,7 +520,7 @@ const rawBaseUrl = (config.public.baseUrl as string) || "https://sinjaikab.go.id
 const baseUrl = rawBaseUrl.endsWith("/") ? rawBaseUrl.slice(0, -1) : rawBaseUrl;
 const pageUrl = `${baseUrl}/opd-wilayah`;
 const pageTitle = "OPD & Wilayah";
-const pageDescription = `Website resmi ${totalCount} OPD, kecamatan, kelurahan, dan desa di Sinjai.`;
+const pageDescription = `Daftar ${totalCount} OPD, kecamatan, kelurahan, dan desa di Kabupaten Sinjai beserta ${activeWebsiteCount} tautan website resmi aktif.`;
 
 useSeoMeta({
   title: pageTitle,

@@ -418,12 +418,12 @@ const pageDescription = computed(() => {
   const kat = sanitizeQueryParam(route.query.kategori)
 
   if (search) {
-    return `Hasil pencarian "${search}" di PPID Pemkab Sinjai.`
+    return `Hasil pencarian dokumen "${search}" di arsip PPID Pemerintah Kabupaten Sinjai beserta tautan unduh.`
   }
   if (jd || kat) {
-    return `Dokumen ${jd || kat} resmi PPID Pemkab Sinjai.`
+    return `Daftar dokumen publik ${jd || kat} di arsip PPID Pemerintah Kabupaten Sinjai beserta tautan unduh.`
   }
-  return 'Cari, saring, dan unduh dokumen resmi PPID Pemkab Sinjai.'
+  return 'Cari, saring, dan unduh dokumen informasi publik resmi PPID Pemkab Sinjai dengan pratinjau berkas online.'
 })
 
 const fullTitle = computed(() => {
