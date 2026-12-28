@@ -15,6 +15,7 @@ withDefaults(
   <svg
     v-if="name === 'balangnipa'"
     :viewBox="cropped ? '0 80 480 118' : '0 0 480 260'"
+    preserveAspectRatio="xMidYMid slice"
     aria-hidden="true"
   >
     <rect
@@ -126,13 +127,15 @@ withDefaults(
   <svg
     v-else-if="name === 'tongke-tongke'"
     :viewBox="cropped ? '0 28 480 214' : '0 0 480 260'"
+    preserveAspectRatio="xMidYMid slice"
     aria-hidden="true"
   >
     <rect v-if="!cropped" width="480" height="260" class="fill-civic-surface" />
-    <path d="M310 128 Q340 112 372 128 Q402 114 432 128 L466 128 L466 134 L310 134 Z" class="fill-civic-variant" />
+    <path d="M310 128 Q340 112 372 128 Q402 114 432 128 L466 128 L466 134 L310 134 Z" :class="cropped ? 'fill-civic-variant' : 'fill-civic-line opacity-65'" />
     <circle cx="424" cy="48" r="18" class="fill-civic-gold-accent" />
     <template v-if="!cropped">
       <rect x="0" y="134" width="480" height="126" class="fill-civic-variant" />
+      <rect x="0" y="134" width="480" height="126" class="fill-civic-emerald opacity-10" />
       <rect x="0" y="168" width="480" height="92" class="fill-civic-forest opacity-15" />
     </template>
     <path d="M0 140 L0 94 Q32 72 68 96 Q112 68 158 98 Q206 72 252 102 L252 140 Z" class="fill-civic-sage-light" />
@@ -215,10 +218,11 @@ withDefaults(
   <svg
     v-else-if="name === 'karampuang'"
     :viewBox="cropped ? '0 32 480 174' : '0 0 480 260'"
+    preserveAspectRatio="xMidYMid slice"
     aria-hidden="true"
   >
     <rect v-if="!cropped" width="480" height="260" class="fill-civic-surface" />
-    <path d="M0 206 L0 120 Q76 76 164 116 Q254 68 346 114 Q414 82 480 118 L480 206 Z" class="fill-civic-variant" />
+    <path d="M0 206 L0 120 Q76 76 164 116 Q254 68 346 114 Q414 82 480 118 L480 206 Z" :class="cropped ? 'fill-civic-variant' : 'fill-civic-line opacity-45'" />
     <!-- Rumah Gella (kedua): timpa' laja' 2 susun, tiang diproporsikan (+26px) -->
     <g class="opacity-60">
       <polygon points="318,150 378,112 438,150" class="fill-civic-forest" />
@@ -282,6 +286,7 @@ withDefaults(
   <svg
     v-else
     :viewBox="cropped ? '0 26 480 136' : '0 0 480 260'"
+    preserveAspectRatio="xMidYMid slice"
     aria-hidden="true"
   >
     <rect
@@ -319,13 +324,41 @@ withDefaults(
         <line x1="440" y1="157" x2="440" y2="164" />
         <line x1="448" y1="157" x2="448" y2="164" />
       </g>
-      <rect x="364" y="147" width="16" height="10" class="fill-civic-surface" />
+      <rect
+        x="364"
+        y="147"
+        width="16"
+        height="10"
+        :stroke-width="theme === 'light' ? '0.9' : '0'"
+        :class="theme === 'light' ? 'fill-civic-paper stroke-civic-ink-soft' : 'fill-civic-surface'"
+      />
       <polygon points="362,147 372,139 382,147" class="fill-civic-gold-accent" />
-      <rect x="388" y="145" width="18" height="12" class="fill-civic-surface" />
+      <rect
+        x="388"
+        y="145"
+        width="18"
+        height="12"
+        :stroke-width="theme === 'light' ? '0.9' : '0'"
+        :class="theme === 'light' ? 'fill-civic-paper stroke-civic-ink-soft' : 'fill-civic-surface'"
+      />
       <polygon points="386,145 397,137 408,145" class="fill-civic-gold-accent" />
-      <rect x="412" y="145" width="18" height="12" class="fill-civic-surface" />
+      <rect
+        x="412"
+        y="145"
+        width="18"
+        height="12"
+        :stroke-width="theme === 'light' ? '0.9' : '0'"
+        :class="theme === 'light' ? 'fill-civic-paper stroke-civic-ink-soft' : 'fill-civic-surface'"
+      />
       <polygon points="410,145 421,137 432,145" class="fill-civic-gold-accent" />
-      <rect x="436" y="147" width="16" height="10" class="fill-civic-surface" />
+      <rect
+        x="436"
+        y="147"
+        width="16"
+        height="10"
+        :stroke-width="theme === 'light' ? '0.9' : '0'"
+        :class="theme === 'light' ? 'fill-civic-paper stroke-civic-ink-soft' : 'fill-civic-surface'"
+      />
       <polygon points="434,147 444,139 454,147" class="fill-civic-gold-accent" />
     </g>
     <template v-if="!cropped">

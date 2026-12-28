@@ -5,8 +5,8 @@
   >
     <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
       <!-- Grid Utama Hero: Pesan, Pencarian & 4 Layanan Esensial (Kiri) + Foto Pimpinan Resmi (Kanan) -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-stretch">
-        <div class="md:col-span-6 flex flex-col justify-center gap-4 sm:gap-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
+        <div class="lg:col-span-6 flex flex-col justify-center gap-4 sm:gap-5">
           <h1
             class="font-display font-bold text-[clamp(2.4rem,4.9vw,4.25rem)] text-civic-ink leading-[1.02] tracking-[-0.025em] text-balance"
           >
@@ -44,14 +44,14 @@
             <button
               type="submit"
               :disabled="isSubmitting"
-              class="shrink-0 whitespace-nowrap min-h-11 px-3.5 min-[360px]:px-4 sm:px-7 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest disabled:opacity-75 disabled:cursor-wait text-white rounded-md font-semibold text-xs sm:text-sm uppercase tracking-[0.06em] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
+              class="shrink-0 whitespace-nowrap min-h-11 px-3.5 min-[360px]:px-4 sm:px-5 lg:px-6 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest disabled:opacity-75 disabled:cursor-wait text-white rounded-md font-semibold text-xs sm:text-sm uppercase tracking-[0.06em] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
             >
               Cari
             </button>
           </form>
 
-          <!-- Grid 2x2 Kartu Layanan Esensial (Hairline selaras Services.vue) -->
-          <div class="print:hidden grid grid-cols-1 min-[360px]:grid-cols-2 auto-rows-fr gap-px bg-civic-line border border-civic-line rounded-xl overflow-hidden items-stretch">
+          <!-- Grid 2x2 Kartu Layanan Esensial (Hairline selaras Services.vue; 4 kolom di tablet) -->
+          <div class="print:hidden grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-4 lg:grid-cols-2 auto-rows-fr gap-px bg-civic-line border border-civic-line rounded-xl overflow-hidden items-stretch">
             <NuxtLink
               to="/informasi"
               class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-gold-accent"
@@ -85,7 +85,7 @@
               rel="noopener noreferrer"
               class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-gold-accent"
             >
-              <AppIcon name="building-columns" class="text-lg text-civic-emerald shrink-0" />
+              <AppIcon name="id-card-clip" class="text-lg text-civic-emerald shrink-0" />
               <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-emerald leading-snug min-w-0">
                 MPP Online<span class="sr-only"> (buka di tab baru)</span>
               </h2>
@@ -96,7 +96,7 @@
               @click.prevent="scrollToSection('#kontak-darurat')"
               class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-crimson"
             >
-              <AppIcon name="triangle-exclamation" class="text-lg text-civic-crimson shrink-0" />
+              <AppIcon name="phone" class="text-lg text-civic-crimson shrink-0" />
               <div class="min-w-0">
                 <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-crimson leading-snug">
                   Kontak Darurat
@@ -110,18 +110,18 @@
         </div>
 
         <!-- Kanan: Foto Resmi Bupati & Wakil Bupati -->
-        <figure class="md:col-span-6 flex flex-col justify-between bg-civic-ink-soft print:bg-white rounded-xl border border-civic-line overflow-hidden">
+        <figure class="lg:col-span-6 flex flex-col justify-between bg-civic-ink-soft print:bg-white rounded-xl border border-civic-line overflow-hidden">
           <div class="relative flex-1 flex items-end justify-center pt-4 px-2 sm:px-4 border-b-2 border-civic-gold-accent print:border-b print:border-civic-line bg-[radial-gradient(ellipse_70%_55%_at_50%_26%,rgba(255,255,255,0.10)_0%,rgba(255,255,255,0.02)_50%,transparent_75%)] print:bg-none">
             <picture class="relative block w-full max-w-[520px]">
               <source
                 type="image/webp"
                 srcset="/bupati-wakil-sinjai-mobile.webp 720w, /bupati-wakil-sinjai.webp 1200w"
-                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 520px"
+                sizes="(max-width: 639px) 100vw, 520px"
               />
               <img
                 src="/bupati-wakil-sinjai-mobile.webp"
                 srcset="/bupati-wakil-sinjai-mobile.webp 720w, /bupati-wakil-sinjai.webp 1200w"
-                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 520px"
+                sizes="(max-width: 639px) 100vw, 520px"
                 alt="Dra. Hj. Ratnawati Arif, M.Si. dan Andi Mahyanto Mazda, S.H., M.H., Bupati dan Wakil Bupati Kabupaten Sinjai"
                 width="720"
                 height="459"
@@ -132,10 +132,11 @@
               />
             </picture>
           </div>
-          <figcaption class="bg-civic-ink-soft print:bg-white print:border-t print:border-civic-line text-civic-on-dark print:text-civic-ink px-4 py-3">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-2 lg:gap-4 text-center">
+          <figcaption class="bg-civic-ink-soft print:bg-white print:border-t print:border-civic-line text-civic-on-dark print:text-civic-ink px-2 sm:px-4 py-3">
+            <!-- Lebar dan offset selaras pusat wajah pada foto (27.9% dan 74.1%) -->
+            <div class="w-full max-w-[520px] mx-auto grid grid-cols-1 sm:grid-cols-2 gap-2 sm:pl-[4.8%] sm:pr-[2.8%] text-center">
               <div>
-                <p class="text-[13px] md:text-xs font-bold tracking-[-0.01em] leading-snug text-balance xl:whitespace-nowrap">
+                <p class="text-[13px] lg:text-xs font-bold tracking-[-0.01em] leading-snug text-balance xl:whitespace-nowrap">
                   Dra. Hj. Ratnawati Arif, M.Si.
                 </p>
                 <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-civic-gold-accent print:text-civic-emerald mt-0.5">
@@ -143,7 +144,7 @@
                 </p>
               </div>
               <div>
-                <p class="text-[13px] md:text-xs font-bold tracking-[-0.01em] leading-snug text-balance xl:whitespace-nowrap">
+                <p class="text-[13px] lg:text-xs font-bold tracking-[-0.01em] leading-snug text-balance xl:whitespace-nowrap">
                   Andi Mahyanto Mazda, S.H., M.H.
                 </p>
                 <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-civic-gold-accent print:text-civic-emerald mt-0.5">

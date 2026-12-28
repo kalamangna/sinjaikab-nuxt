@@ -39,10 +39,10 @@
 
 <script setup lang="ts">
 const programs = [
-  { title: "Ramah Keagamaan", icon: "fas fa-hands-praying" },
-  { title: "Ramah Pendidikan", icon: "fas fa-graduation-cap" },
-  { title: "Ramah Kesehatan", icon: "fas fa-heart-pulse" },
-  { title: "Ramah Infrastruktur", icon: "fas fa-road" },
-  { title: "Ramah Ekonomi Kerakyatan", icon: "fas fa-store" },
+  { title: "Ramah Keagamaan", icon: "hands-praying" },
+  { title: "Ramah Pendidikan", icon: "graduation-cap" },
+  { title: "Ramah Kesehatan", icon: "heart-pulse" },
+  { title: "Ramah Infrastruktur", icon: "road" },
+  { title: "Ramah Ekonomi Kerakyatan", icon: "store" },
 ];
 </script>

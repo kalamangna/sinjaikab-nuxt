@@ -84,17 +84,17 @@ interface EmergencyContact {
 const emergencyContacts: EmergencyContact[] = [
   {
     name: "Polres Sinjai",
-    icon: "fa-solid fa-shield-halved",
+    icon: "shield-halved",
     phones: [{ display: "110", call: "110" }],
   },
   {
     name: "PSC Dinas Kesehatan",
-    icon: "fa-solid fa-truck-medical",
+    icon: "truck-medical",
     phones: [{ display: "119", call: "119" }],
   },
   {
     name: "Pemadam Kebakaran",
-    icon: "fa-solid fa-fire",
+    icon: "fire",
     phones: [
       { display: "0482-113", call: "0482113", label: "Posko Induk" },
       { display: "0852-4222-5141", call: "085242225141", label: "Sektor Bikeru" },
@@ -103,12 +103,12 @@ const emergencyContacts: EmergencyContact[] = [
   },
   {
     name: "TRC BPBD Sinjai",
-    icon: "fa-solid fa-triangle-exclamation",
+    icon: "triangle-exclamation",
     phones: [{ display: "0823-7772-0910", call: "082377720910" }],
   },
   {
     name: "PLN Sinjai",
-    icon: "fa-solid fa-bolt",
+    icon: "bolt",
     phones: [
       { display: "123", call: "123", label: "Pusat Layanan" },
       { display: "0812-4789-2114", call: "081247892114", label: "Piket Pelayanan" },

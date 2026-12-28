@@ -6,6 +6,18 @@ Format ini berpedoman pada [Keep a Changelog](https://keepachangelog.com/id/1.0.
 
 ## [Unreleased]
 
+### Ditambahkan
+- **Ikon `receipt` (`components/AppIcon.vue`)**: Menambahkan path SVG solid Font Awesome Free 7.2.0 `receipt` untuk layanan `Bapenda` di beranda.
+
+### Diubah
+- **Responsivitas Hero Tablet (`components/sections/Hero.vue`, `pages/index.vue`)**: Menggeser split 2 kolom `Hero` dari `md:` ke `lg:grid-cols-12` (`lg:col-span-6`) agar tablet (`768–1023px`) menumpuk konten dan foto tanpa ruang kosong di atas potret, mengubah grid 4 layanan esensial ke `md:grid-cols-4 lg:grid-cols-2`, menyesuaikan padding tombol `Cari` (`sm:px-5 lg:px-6`), menampilkan dua kolom nama pejabat sejak `sm:grid-cols-2` (`text-[13px] lg:text-xs`), serta menyamakan atribut `sizes` dan `<link rel="preload">` `imageSizes` ke `(max-width: 639px) 100vw, 520px`.
+- **Konsistensi Ikon Beranda (`components/AppIcon.vue`, `components/sections/Hero.vue`, `pages/index.vue`, `components/sections/PriorityPrograms.vue`, `components/sections/EmergencyContacts.vue`)**: Menghapus 14 definisi ikon tak terpakai (`th-large`, `table-cells-large`, `eye`, `bullseye`, `database`, `laptop-code`, `flag`, `star`, `rocket`, `map-marker-alt`, `universal-access`, `map-location-dot`, `shield`, `droplet`), mengganti ikon `MPP Online` (`id-card-clip`), `Kontak Darurat` (`phone`), dan `Bapenda` (`receipt`), serta menyeragamkan seluruh prop `icon` ke nama pendek tanpa awalan `fa-*`.
+
+### Diperbaiki
+- **Posisi Nama Pejabat di Bawah Foto (`components/sections/Hero.vue`)**: Menyamakan padding horizontal `<figcaption>` ke `px-2 sm:px-4`, membatasi lebar grid nama ke `w-full max-w-[520px] mx-auto`, dan menyetel offset `sm:pl-[4.8%] sm:pr-[2.8%]` dengan `gap-2` agar nama Bupati dan Wakil Bupati sejajar pusat wajah di foto (`27.9%` dan `74.1%`) dengan selisih `±2px` pada lebar `640px–1440px+`.
+- **Fill dan Celah Vektor Kartu Wisata (`components/sections/ExploreSinjai.vue`, `components/ui/HeritageVector.vue`)**: Menambahkan `shrink-0 w-full bg-civic-surface` pada pembungkus `aspect-[24/13]` serta `preserveAspectRatio="xMidYMid slice"` pada keempat `<svg>` agar vektor memenuhi lebar kartu tanpa celah subpiksel, dan menaikkan kontras mode kartu terang pada `tongke-tongke` (pulau jauh dan lapisan air), `karampuang` (bukit latar), serta `pulau-sembilan` (dinding dan garis tepi empat rumah panggung).
+- **Pemotongan Sisi Atas/Bawah Ikon (`components/AppIcon.vue`)**: Menambahkan `overflow-visible` pada `<svg>` agar ikon berkoordinat `y` negatif (`gavel`, `cart-shopping`, `id-card-clip`, `fire`, `bolt`, `receipt`) tidak terpotong.
+
 ### Diubah
 - **Penguatan Hierarki Visual Beranda (`Hero.vue`, `LatestDocuments.vue`, `ExploreSinjai.vue`, `VisionMission.vue`, `PriorityPrograms.vue`, `FeaturedBanners.vue`, `Services.vue`, `EmergencyContacts.vue`)**:
   - Mempertahankan latar *Warm Ivory* sambil menyeragamkan garis kepala seksi `border-b-2 border-civic-emerald` (`border-civic-crimson` pada `EmergencyContacts`) dan garis datum emas `h-[3px] bg-civic-gold-accent` di `Hero` dan `VisionMission`.

@@ -20,7 +20,7 @@
           :key="place.title"
           class="h-full flex flex-col overflow-hidden rounded-xl bg-white border border-civic-line"
         >
-          <div class="aspect-[24/13] border-b border-civic-line overflow-hidden">
+          <div class="shrink-0 w-full aspect-[24/13] bg-civic-surface border-b border-civic-line overflow-hidden">
             <UiHeritageVector :name="place.vector" class="w-full h-full block" />
           </div>
           <div class="p-4 lg:p-5 flex flex-col gap-2 flex-1">
