@@ -93,12 +93,14 @@ html.dark input:-webkit-autofill:focus {
     --civic-surface: 246 243 234;
     --civic-card: 255 255 255;
     --civic-variant: 219 229 220;
+    --civic-logo-bg: 252 249 240;
     --civic-ink: 28 28 23;
     --civic-ink-soft: 32 43 38;
     --civic-muted: 63 73 67;
     --civic-line: 191 201 192;
     --civic-outline: 112 121 114;
     --civic-emerald: 0 65 41;
+    --civic-emerald-dark: 0 47 29;
     --civic-forest: 7 91 60;
     --civic-band: 7 91 60;
     --civic-band-deep: 0 65 41;

@@ -7,6 +7,12 @@ Format ini berpedoman pada [Keep a Changelog](https://keepachangelog.com/id/1.0.
 ## [Unreleased]
 
 ### Ditambahkan
+- **Ikon PWA Maskable `512×512` (`public/icon-maskable-512.png`, `public/manifest.webmanifest`)**: Buat ikon lambang Kabupaten Sinjai berukuran `512×512` (`70.9 KB`) dengan latar `#FCF9F0` dan area aman `max_r 196.1px` di dalam batas lingkaran `80%` W3C (`204.8px`), lalu daftarkan pada `manifest.webmanifest` dengan `purpose: "maskable"`.
+
+### Diperbaiki
+- **Reset Token Cetak (`assets/css/theme.css`)**: Tambah `--civic-logo-bg` (`#FCF9F0`) dan `--civic-emerald-dark` (`#002F1D`) pada blok `@media print` agar seluruh variabel yang berbeda antara `:root` dan `html.dark` kembali ke nilai terang saat mencetak halaman.
+
+### Ditambahkan
 - **Komponen Reusable `UiThemeToggle` (`components/ui/ThemeToggle.vue`, `components/ui/Navbar.vue`, `components/A11yStatsDashboard.vue`)**: Ekstrak tombol pengalih mode terang/gelap dari 3 lokasi duplikat ke komponen mandiri (`variant: 'icon' | 'row'`). Hapus konflik `aria-pressed` ganda agar pembaca layar mengumumkan aksi dinamis dengan jelas, kendalikan ikon (`moon`/`sun` berwarna `civic-gold-bright`) dan teks baris drawer lewat CSS (`dark:hidden` / `hidden dark:inline-flex`) agar tidak berkedip saat reload mode gelap, serta seragamkan border `civic-outline/70` dan `ring-offset`.
 
 ### Diperbaiki
