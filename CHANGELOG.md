@@ -6,6 +6,16 @@ Format ini berpedoman pada [Keep a Changelog](https://keepachangelog.com/id/1.0.
 
 ## [Unreleased]
 
+### Diubah
+- **Warna Seleksi Teks Global (`app.vue`)**: Menambahkan `bodyAttrs` `selection:bg-civic-variant selection:text-civic-emerald` (`9.13:1`) agar seleksi teks mengikuti palet `Sinjai Digital Identity 2027`.
+
+### Diperbaiki
+- **Kontras Ring Fokus Seluruh Form dan Navigasi (`Hero.vue`, `pages/informasi/index.vue`, `pages/informasi/[slug].vue`, `CustomSelect.vue`, `A11yStatsDashboard.vue`, `Navbar.vue`, `Footer.vue`, `FeaturedBanners.vue`, `LatestDocuments.vue`, `Breadcrumbs.vue`, `error.vue`)**:
+  - Mengganti ring fokus input form dari `civic-gold-accent` / `civic-gold-accent/40` (`1.31–1.92:1`) ke `civic-emerald` (`10.58–11.74:1`) dengan status galat `civic-crimson` (`6.46:1`) pada `#a11y-access-key` saat `authError`.
+  - Menyatukan ring fokus 39 tombol dan tautan di latar terang ke `focus-visible:ring-civic-emerald`, termasuk tombol `Cari`, `Reset`, `Lihat Statistik`, `Segarkan`, tombol hapus pencarian (`ring-inset`), serta menaikkan 3 tautan `Footer.vue` di latar gelap ke `focus-visible:ring-civic-gold-bright` (`9.87:1`).
+  - Menambahkan `p-1` pada `<nav>` pagination `/informasi` serta `focus-visible:ring-offset-2 focus-visible:ring-offset-civic-paper` pada ketiga kontrol pagination agar ring fokus tidak terpotong dan tetap terlihat di tombol halaman aktif.
+- **Class Redundan dan Skeleton Hero (`pages/informasi/index.vue`, `pages/informasi/[slug].vue`, `components/CustomSelect.vue`)**: Merapikan `py-8 md:py-12 pb-10 md:pb-12` ke `pt-8 pb-10 md:py-12`, memisahkan baris judul dan metadata pada skeleton hero `/informasi/[slug]` agar `space-y-3` tidak menimpa `mt-4`, serta menghapus `outline-none` duplikat pada trigger `CustomSelect.vue`.
+
 ### Ditambahkan
 - **Ikon `receipt` (`components/AppIcon.vue`)**: Menambahkan path SVG solid Font Awesome Free 7.2.0 `receipt` untuk layanan `Bapenda` di beranda.
 

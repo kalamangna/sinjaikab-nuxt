@@ -33,9 +33,11 @@
         <!-- Skeleton Placeholder Judul -->
         <div v-else class="space-y-3 max-w-4xl">
           <h1 class="sr-only">Memuat detail dokumen</h1>
-          <div aria-hidden="true" class="space-y-3 animate-pulse motion-reduce:animate-none">
-            <div class="h-8 md:h-10 bg-white/20 rounded-lg w-5/6"></div>
-            <div class="h-8 md:h-10 bg-white/20 rounded-lg w-3/5"></div>
+          <div aria-hidden="true" class="animate-pulse motion-reduce:animate-none">
+            <div class="space-y-3">
+              <div class="h-8 md:h-10 bg-white/20 rounded-lg w-5/6"></div>
+              <div class="h-8 md:h-10 bg-white/20 rounded-lg w-3/5"></div>
+            </div>
             <div class="h-4 bg-white/15 rounded w-72 mt-4"></div>
           </div>
         </div>
@@ -43,7 +45,7 @@
     </section>
 
     <!-- Main Content Area -->
-    <div class="bg-civic-paper py-8 md:py-12 pb-10 md:pb-12">
+    <div class="bg-civic-paper pt-8 pb-10 md:py-12">
       <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl relative z-20">
         
         <!-- KONDISI 1: ERROR / NOT FOUND -->
@@ -52,7 +54,7 @@
             <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
           </div>
           <p class="text-sm text-civic-muted mb-6">Dokumen ini tidak ada di arsip atau alamatnya sudah berubah.</p>
-          <button @click="goBack" type="button" class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2">
+          <button @click="goBack" type="button" class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
             <i class="fas fa-arrow-left mr-2 text-xs" aria-hidden="true"></i> Kembali ke Daftar Dokumen
           </button>
         </div>
@@ -94,7 +96,7 @@
                     </div>
                     <h3 class="font-sans text-base font-semibold text-civic-ink mb-1">Tautan Eksternal</h3>
                     <p class="text-civic-muted text-sm max-w-sm mb-5">Tautan eksternal tidak mendukung pratinjau. Buka langsung di tab baru.</p>
-                    <a :href="getDownloadUrl(dokumen)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2">
+                    <a :href="getDownloadUrl(dokumen)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
                       Buka Tautan<span class="sr-only"> (buka di tab baru)</span> <i class="fas fa-external-link-alt ml-2 text-xs" aria-hidden="true"></i>
                     </a>
                   </div>
@@ -111,7 +113,7 @@
                       <button 
                         @click="showGoogleDrivePreview = true" 
                         type="button" 
-                        class="min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg text-sm transition-colors inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
+                        class="min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg text-sm transition-colors inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
                       >
                         <i class="fas fa-eye text-xs" aria-hidden="true"></i>
                         <span>Lihat Pratinjau</span>
@@ -148,7 +150,7 @@
                      target="_blank" 
                      rel="noopener noreferrer"
                      :download="(!isGoogleDriveFolder(dokumen.file_path) && !isExternalWebpage(dokumen.file_path)) ? (dokumen.judul || 'dokumen') : undefined"
-                     class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2">
+                     class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
                     <i :class="[(isGoogleDriveFolder(dokumen.file_path) || isExternalWebpage(dokumen.file_path)) ? 'fa-external-link-alt' : 'fa-cloud-download-alt', 'fas mr-2 text-xs']" aria-hidden="true"></i> 
                     {{ (isGoogleDriveFolder(dokumen.file_path) || isExternalWebpage(dokumen.file_path)) ? 'Buka Tautan' : 'Unduh Dokumen' }}<span class="sr-only"> (buka di tab baru)</span>
                   </a>
@@ -159,7 +161,7 @@
 
                 <button type="button" @click="copyShareLink(dokumen)" 
                    :class="[
-                     'inline-flex items-center justify-center min-h-11 px-5 border font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2',
+                     'inline-flex items-center justify-center min-h-11 px-5 border font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2',
                      isCopied 
                        ? 'bg-civic-variant border-civic-emerald text-civic-emerald' 
                        : 'bg-white hover:bg-civic-surface border-civic-line text-civic-ink'
@@ -224,7 +226,7 @@
                 <li v-for="item in relatedDocs" :key="item.id || item.slug">
                   <NuxtLink
                     :to="`/informasi/${encodeURIComponent(String(item.slug || item.id))}`"
-                    class="group min-h-11 px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-gold-accent"
+                    class="group min-h-11 px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
                   >
                     <span class="text-sm font-semibold text-civic-ink group-hover:text-civic-emerald transition-colors line-clamp-2 leading-snug">
                       {{ item.judul }}
@@ -235,7 +237,7 @@
               </ul>
             </div>
 
-            <button @click="goBack" type="button" class="print:hidden order-5 lg:order-none w-full min-h-11 flex items-center justify-center px-5 bg-white border border-civic-line text-civic-ink hover:border-civic-emerald hover:text-civic-emerald hover:bg-civic-paper font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2">
+            <button @click="goBack" type="button" class="print:hidden order-5 lg:order-none w-full min-h-11 flex items-center justify-center px-5 bg-white border border-civic-line text-civic-ink hover:border-civic-emerald hover:text-civic-emerald hover:bg-civic-paper font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
               <i class="fas fa-arrow-left mr-2 text-xs" aria-hidden="true"></i> Kembali ke Daftar Dokumen
             </button>
           </div>
@@ -277,7 +279,7 @@
               </div>
             </div>
 
-            <button @click="goBack" type="button" class="w-full min-h-11 flex items-center justify-center px-5 bg-white border border-civic-line text-civic-ink hover:bg-civic-surface font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2">
+            <button @click="goBack" type="button" class="w-full min-h-11 flex items-center justify-center px-5 bg-white border border-civic-line text-civic-ink hover:bg-civic-surface font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
               <i class="fas fa-arrow-left mr-2 text-xs" aria-hidden="true"></i> Kembali ke Daftar Dokumen
             </button>
           </div>

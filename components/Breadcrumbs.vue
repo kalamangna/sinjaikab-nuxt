@@ -4,7 +4,7 @@
       <template v-for="(breadcrumb, index) in breadcrumbs" :key="index">
         <li v-if="index !== breadcrumbs.length - 1" class="flex items-center">
           <template v-if="breadcrumb.url">
-            <NuxtLink :to="breadcrumb.url" class="transition-colors duration-200 flex items-center group whitespace-nowrap rounded focus-visible:outline-none focus-visible:ring-2" :class="theme === 'dark' ? 'hover:text-white focus-visible:ring-civic-gold-bright' : 'hover:text-civic-emerald focus-visible:ring-civic-gold-accent'">
+            <NuxtLink :to="breadcrumb.url" class="transition-colors duration-200 flex items-center group whitespace-nowrap rounded focus-visible:outline-none focus-visible:ring-2" :class="theme === 'dark' ? 'hover:text-white focus-visible:ring-civic-gold-bright' : 'hover:text-civic-emerald focus-visible:ring-civic-emerald'">
               <i v-if="breadcrumb.icon" :class="[breadcrumb.icon, 'mr-1.5 transition-colors', theme === 'dark' ? 'text-civic-sage-light group-hover:text-white' : 'text-civic-muted group-hover:text-civic-emerald']" aria-hidden="true"></i>
               <span class="max-w-[120px] md:max-w-[220px] truncate">{{ breadcrumb.title }}</span>
             </NuxtLink>

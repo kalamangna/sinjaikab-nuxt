@@ -16,7 +16,7 @@
               href="https://satudata.sinjaikab.go.id/"
               target="_blank"
               rel="noopener noreferrer"
-              class="print:hidden inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-9 text-xs sm:text-sm font-semibold text-civic-emerald hover:text-civic-forest transition-colors whitespace-nowrap rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
+              class="print:hidden inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-9 text-xs sm:text-sm font-semibold text-civic-emerald hover:text-civic-forest transition-colors whitespace-nowrap rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
             >
               <span>Portal Satu Data<span class="sr-only"> (buka di tab baru)</span></span>
               <AppIcon name="arrow-up-right-from-square" class="text-[11px]" />
@@ -128,7 +128,7 @@
               href="https://potensi-investasi.sinjaikab.go.id/"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest text-white rounded-lg font-semibold text-xs sm:text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2 shrink-0"
+              class="inline-flex items-center justify-center gap-2 min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest text-white rounded-lg font-semibold text-xs sm:text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2 shrink-0"
             >
               <span>Buka Portal<span class="sr-only"> Investasi (buka di tab baru)</span></span>
               <AppIcon name="arrow-up-right-from-square" class="text-[11px]" />

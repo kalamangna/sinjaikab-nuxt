@@ -25,7 +25,7 @@
             action="/informasi"
             method="get"
             @submit.prevent="submitSearch"
-            class="print:hidden flex items-stretch gap-2 p-1.5 sm:p-2 bg-white border-[1.5px] border-civic-emerald/80 rounded-lg has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-civic-gold-accent focus-within:border-civic-emerald transition-colors w-full"
+            class="print:hidden flex items-stretch gap-2 p-1.5 sm:p-2 bg-white border-[1.5px] border-civic-emerald/80 rounded-lg has-[input:focus-visible]:border-civic-emerald has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-civic-emerald has-[input:focus-visible]:ring-offset-2 has-[input:focus-visible]:ring-offset-civic-surface-low transition-colors w-full"
           >
             <label for="hero-search" class="sr-only">
               Cari dokumen publik PPID
@@ -44,7 +44,7 @@
             <button
               type="submit"
               :disabled="isSubmitting"
-              class="shrink-0 whitespace-nowrap min-h-11 px-3.5 min-[360px]:px-4 sm:px-5 lg:px-6 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest disabled:opacity-75 disabled:cursor-wait text-white rounded-md font-semibold text-xs sm:text-sm uppercase tracking-[0.06em] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
+              class="shrink-0 whitespace-nowrap min-h-11 px-3.5 min-[360px]:px-4 sm:px-5 lg:px-6 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest disabled:opacity-75 disabled:cursor-wait text-white rounded-md font-semibold text-xs sm:text-sm uppercase tracking-[0.06em] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
             >
               Cari
             </button>
@@ -54,7 +54,7 @@
           <div class="print:hidden grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-4 lg:grid-cols-2 auto-rows-fr gap-px bg-civic-line border border-civic-line rounded-xl overflow-hidden items-stretch">
             <NuxtLink
               to="/informasi"
-              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-gold-accent"
+              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
             >
               <AppIcon name="circle-info" class="text-lg text-civic-emerald shrink-0" />
               <div class="min-w-0">
@@ -71,7 +71,7 @@
               href="https://lapor.go.id/"
               target="_blank"
               rel="noopener noreferrer"
-              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-gold-accent"
+              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
             >
               <AppIcon name="bullhorn" class="text-lg text-civic-emerald shrink-0" />
               <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-emerald leading-snug min-w-0">
@@ -83,7 +83,7 @@
               href="https://mpp.sinjaikab.go.id/"
               target="_blank"
               rel="noopener noreferrer"
-              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-gold-accent"
+              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
             >
               <AppIcon name="id-card-clip" class="text-lg text-civic-emerald shrink-0" />
               <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-emerald leading-snug min-w-0">

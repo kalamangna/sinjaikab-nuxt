@@ -16,7 +16,7 @@
               href="https://humas.sinjaikab.go.id/"
               target="_blank"
               rel="noopener noreferrer"
-              class="print:hidden inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-9 text-sm font-semibold text-civic-emerald hover:text-civic-forest transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
+              class="print:hidden inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-9 text-sm font-semibold text-civic-emerald hover:text-civic-forest transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
             >
               <span>Semua Berita<span class="sr-only"> (buka di tab baru)</span></span>
               <AppIcon name="arrow-up-right-from-square" class="text-[11px]" />
@@ -29,7 +29,7 @@
               :href="featuredNews.link"
               target="_blank"
               rel="noopener noreferrer"
-              class="group md:col-span-6 flex flex-col overflow-hidden rounded-xl bg-white border border-civic-line hover:border-civic-emerald active:bg-civic-surface active:border-civic-emerald transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
+              class="group md:col-span-6 flex flex-col overflow-hidden rounded-xl bg-white border border-civic-line hover:border-civic-emerald active:bg-civic-surface active:border-civic-emerald transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
             >
               <div class="aspect-[16/10] bg-civic-surface border-b border-civic-line overflow-hidden">
                 <img
@@ -77,7 +77,7 @@
                 :href="item.link"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group flex-1 py-4 px-2 hover:bg-civic-surface-low active:bg-civic-surface transition-colors flex flex-col justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-gold-accent"
+                class="group flex-1 py-4 px-2 hover:bg-civic-surface-low active:bg-civic-surface transition-colors flex flex-col justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
               >
                 <time
                   v-if="item.pubDate"
@@ -113,7 +113,7 @@
                   href="https://humas.sinjaikab.go.id/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="min-h-11 [@media(pointer:fine)]:min-h-9 text-sm font-semibold text-civic-emerald hover:text-civic-forest inline-flex items-center gap-1.5 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
+                  class="min-h-11 [@media(pointer:fine)]:min-h-9 text-sm font-semibold text-civic-emerald hover:text-civic-forest inline-flex items-center gap-1.5 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
                 >
                   <span>Buka Humas Sinjai<span class="sr-only"> (buka di tab baru)</span></span>
                   <AppIcon name="arrow-up-right-from-square" class="text-[11px]" />
@@ -142,7 +142,7 @@
             </h2>
             <NuxtLink
               to="/informasi"
-              class="print:hidden inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-9 text-sm font-semibold text-civic-emerald hover:text-civic-forest transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
+              class="print:hidden inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-9 text-sm font-semibold text-civic-emerald hover:text-civic-forest transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
             >
               <span>Semua Dokumen</span>
               <AppIcon name="arrow-right" class="text-[11px]" />
@@ -157,7 +157,7 @@
               v-for="doc in latestDocs"
               :key="doc.id || doc.slug"
               :to="`/informasi/${encodeURIComponent(String(doc.slug || doc.id))}`"
-              class="group hover:bg-civic-surface-low active:bg-civic-surface p-4 sm:p-5 flex items-start justify-between gap-4 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-gold-accent"
+              class="group hover:bg-civic-surface-low active:bg-civic-surface p-4 sm:p-5 flex items-start justify-between gap-4 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
             >
               <div class="space-y-1.5 min-w-0">
                 <div class="flex flex-wrap items-center gap-2 text-xs">

@@ -7,7 +7,7 @@
           <NuxtLink
             to="/"
             @click.prevent="handleNavClick('/')"
-            class="print:hidden inline-flex items-center mb-5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2 focus-visible:ring-offset-civic-ink-soft"
+            class="print:hidden inline-flex items-center mb-5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-civic-ink-soft"
           >
             <UiBrandMark variant="dark" loading="lazy" />
           </NuxtLink>
@@ -24,7 +24,7 @@
               <AppIcon name="envelope" class="text-civic-sage-light print:text-civic-emerald shrink-0 text-sm" />
               <a
                 href="mailto:info@sinjaikab.go.id"
-                class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 text-civic-on-dark/90 print:text-civic-ink hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
+                class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 text-civic-on-dark/90 print:text-civic-ink hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright"
               >
                 info@sinjaikab.go.id
               </a>
@@ -43,7 +43,7 @@
                 :href="link.href"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-0 text-civic-on-dark/85 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
+                class="inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-0 text-civic-on-dark/85 hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright"
               >
                 <span>{{ link.label }}<span class="sr-only"> (buka di tab baru)</span></span>
                 <AppIcon name="arrow-up-right-from-square" class="text-[10px] opacity-70 shrink-0" />

@@ -204,7 +204,7 @@ const sortedFeatureList = computed(() => {
               @click="fetchStats"
               :disabled="loading"
               :aria-busy="loading ? 'true' : 'false'"
-              class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 [@media(pointer:fine)]:min-h-10 [@media(pointer:fine)]:min-w-10 px-2 sm:px-3 text-xs font-semibold text-civic-ink bg-white hover:bg-civic-surface border border-civic-line rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
+              class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 [@media(pointer:fine)]:min-h-10 [@media(pointer:fine)]:min-w-10 px-2 sm:px-3 text-xs font-semibold text-civic-ink bg-white hover:bg-civic-surface border border-civic-line rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
               title="Segarkan data"
             >
               <i :class="['fa-solid fa-rotate-right text-[11px]', loading ? 'animate-spin motion-reduce:animate-none text-civic-emerald' : '']" aria-hidden="true"></i>
@@ -240,7 +240,8 @@ const sortedFeatureList = computed(() => {
               autocomplete="current-password"
               :aria-invalid="authError ? 'true' : undefined"
               :aria-describedby="authError ? 'a11y-access-key-error' : undefined"
-              class="w-full min-h-11 px-3.5 text-base sm:text-sm rounded-lg border border-civic-outline bg-white text-civic-ink focus:outline-none focus:border-civic-emerald focus:ring-2 focus:ring-civic-gold-accent/40 transition-colors"
+              class="w-full min-h-11 px-3.5 text-base sm:text-sm rounded-lg border bg-white text-civic-ink focus:outline-none focus:ring-2 focus:ring-offset-1 transition-colors"
+              :class="authError ? 'border-civic-crimson focus:border-civic-crimson focus:ring-civic-crimson' : 'border-civic-outline focus:border-civic-emerald focus:ring-civic-emerald'"
               required
             />
           </div>
@@ -252,7 +253,7 @@ const sortedFeatureList = computed(() => {
           <button
             type="submit"
             :disabled="loading"
-            class="w-full min-h-11 bg-civic-emerald hover:bg-civic-forest disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
+            class="w-full min-h-11 bg-civic-emerald hover:bg-civic-forest disabled:opacity-50 text-white text-sm font-semibold rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
           >
             <span v-if="!loading">Lihat Statistik</span>
             <span v-else class="flex items-center justify-center gap-1.5">

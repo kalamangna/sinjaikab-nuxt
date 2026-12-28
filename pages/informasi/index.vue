@@ -31,7 +31,7 @@
       </div>
     </section>
 
-    <div class="bg-civic-paper py-8 md:py-12 pb-10 md:pb-12">
+    <div class="bg-civic-paper pt-8 pb-10 md:py-12">
         <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl relative z-20">
             <!-- Notifikasi -->
             <div v-if="notification.message" 
@@ -50,7 +50,7 @@
                     </p>
                     <p class="mt-0.5 text-sm text-civic-ink">{{ notification.message }}</p>
                 </div>
-                <button type="button" @click="notification.message = ''" aria-label="Tutup notifikasi" class="ml-auto -mr-2 -my-2 min-w-11 min-h-11 flex items-center justify-center text-civic-muted hover:text-civic-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent rounded">
+                <button type="button" @click="notification.message = ''" aria-label="Tutup notifikasi" class="ml-auto -mr-2 -my-2 min-w-11 min-h-11 flex items-center justify-center text-civic-muted hover:text-civic-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald rounded">
                     <i class="fas fa-times" aria-hidden="true"></i>
                 </button>
             </div>
@@ -107,7 +107,7 @@
                                 @keydown.enter.prevent="submitSearchNow"
                                 aria-label="Cari dokumen"
                                 placeholder="Cari judul dokumen" 
-                                class="w-full h-11 pl-9 pr-11 border border-civic-outline rounded-lg focus:ring-2 focus:ring-civic-gold-accent/40 focus:border-civic-emerald outline-none transition-colors text-base sm:text-sm bg-white text-civic-ink placeholder:text-civic-muted"
+                                class="w-full h-11 pl-9 pr-11 border border-civic-outline rounded-lg focus:outline-none focus:border-civic-emerald focus:ring-2 focus:ring-civic-emerald focus:ring-offset-1 transition-colors text-base sm:text-sm bg-white text-civic-ink placeholder:text-civic-muted"
                             >
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-civic-muted">
                                 <i class="fas fa-search text-xs" aria-hidden="true"></i>
@@ -116,7 +116,7 @@
                                 v-if="filters.search" 
                                 @click="clearSearch" 
                                 type="button" 
-                                class="absolute inset-y-0 right-0 min-w-11 flex items-center justify-center text-civic-muted hover:text-civic-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent rounded-r-lg transition-colors"
+                                class="absolute inset-y-0 right-0 min-w-11 flex items-center justify-center text-civic-muted hover:text-civic-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald rounded-r-lg transition-colors"
                                 title="Hapus teks pencarian"
                                 aria-label="Hapus teks pencarian"
                             >
@@ -130,7 +130,7 @@
                             type="button"
                             :disabled="!canReset"
                             @click="resetFilters()"
-                            class="w-full h-11 px-4 lg:px-2 xl:px-2 bg-civic-surface enabled:hover:bg-civic-variant active:bg-civic-line disabled:opacity-45 disabled:cursor-not-allowed text-civic-ink rounded-lg transition-colors flex items-center justify-center gap-2 lg:gap-0 xl:gap-1.5 font-semibold text-sm whitespace-nowrap border border-civic-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-1"
+                            class="w-full h-11 px-4 lg:px-2 xl:px-2 bg-civic-surface enabled:hover:bg-civic-variant active:bg-civic-line disabled:opacity-45 disabled:cursor-not-allowed text-civic-ink rounded-lg transition-colors flex items-center justify-center gap-2 lg:gap-0 xl:gap-1.5 font-semibold text-sm whitespace-nowrap border border-civic-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1"
                             title="Reset Filter"
                             aria-label="Reset filter"
                         >
@@ -160,7 +160,7 @@
 
                     <!-- KONDISI 1: DATA DOKUMEN ADA -->
                     <template v-if="items.length > 0">
-                        <div tabindex="0" role="region" aria-label="Daftar dokumen informasi publik" class="hidden lg:block overflow-x-auto relative z-10 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-gold-accent">
+                        <div tabindex="0" role="region" aria-label="Daftar dokumen informasi publik" class="hidden lg:block overflow-x-auto relative z-10 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald">
                             <table aria-label="Daftar dokumen informasi publik" class="w-full bg-transparent table-fixed">
                                 <thead>
                                     <tr class="bg-civic-surface border-b-2 border-civic-emerald/80 text-left">
@@ -178,7 +178,7 @@
                                             {{ String((currentPage - 1) * Number(filters.per_page) + index + 1).padStart(2, '0') }}
                                         </td>
                                         <td class="py-4 px-4 xl:px-5 whitespace-normal align-middle">
-                                            <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="block text-sm lg:text-[15px] font-semibold text-civic-ink hover:text-civic-emerald transition-colors leading-snug rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent">
+                                            <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="block text-sm lg:text-[15px] font-semibold text-civic-ink hover:text-civic-emerald transition-colors leading-snug rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald">
                                                 {{ dokumen.judul }}
                                             </NuxtLink>
                                         </td>
@@ -196,7 +196,7 @@
                                             </span>
                                         </td>
                                         <td class="print:hidden py-4 px-3 xl:px-4 text-center align-middle">
-                                            <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="inline-flex items-center justify-center w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 bg-white hover:bg-civic-emerald text-civic-ink hover:text-white border border-civic-line hover:border-civic-emerald rounded-lg text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-1" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">
+                                            <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="inline-flex items-center justify-center w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 bg-white hover:bg-civic-emerald text-civic-ink hover:text-white border border-civic-line hover:border-civic-emerald rounded-lg text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">
                                                 <i class="fas fa-eye" aria-hidden="true"></i>
                                             </NuxtLink>
                                         </td>
@@ -208,7 +208,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:hidden relative z-10 gap-px bg-civic-line">
                             <div v-for="dokumen in items" :key="'mob-'+dokumen.id" class="bg-white p-4 sm:p-5 flex flex-col justify-between gap-3">
                                 <div class="space-y-2.5">
-                                    <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="block text-sm sm:text-base font-semibold text-civic-ink hover:text-civic-emerald transition-colors leading-snug rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent">
+                                    <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="block text-sm sm:text-base font-semibold text-civic-ink hover:text-civic-emerald transition-colors leading-snug rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald">
                                         {{ dokumen.judul }}
                                     </NuxtLink>
               
@@ -223,7 +223,7 @@
                                     <span class="text-[11px] font-medium text-civic-muted tabular-nums">
                                         {{ formatDate(dokumen.published_at || dokumen.created_at) }}
                                     </span>
-                                    <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="print:hidden inline-flex items-center justify-center min-h-11 px-4 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest text-white rounded-lg text-xs font-semibold transition-colors gap-1.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">
+                                    <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="print:hidden inline-flex items-center justify-center min-h-11 px-4 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest text-white rounded-lg text-xs font-semibold transition-colors gap-1.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">
                                         <i class="fas fa-eye text-[11px]" aria-hidden="true"></i>
                                         <span>Lihat Detail</span>
                                     </NuxtLink>
@@ -294,7 +294,7 @@
                                 v-if="hasActiveFilters"
                                 type="button"
                                 @click="resetFilters(true)"
-                                class="mt-5 inline-flex items-center justify-center gap-2 min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
+                                class="mt-5 inline-flex items-center justify-center gap-2 min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
                             >
                                 <i class="fas fa-undo-alt text-xs" aria-hidden="true"></i>
                                 <span>Reset Filter</span>
@@ -304,12 +304,12 @@
                     
                     <!-- Pagination -->
                     <div v-if="showPagination && visiblePages.length > 1" class="print:hidden relative z-10 px-4 py-5 border-t border-civic-line bg-civic-paper flex justify-center transition-opacity" :class="{ 'opacity-60 pointer-events-none': isLoading }">
-                        <nav class="inline-flex items-center gap-1.5 max-w-full overflow-x-auto" aria-label="Navigasi Halaman">
+                        <nav class="inline-flex items-center gap-1.5 p-1 max-w-full overflow-x-auto" aria-label="Navigasi Halaman">
                             <button 
                                 type="button"
                                 @click="changePage(currentPage - 1)" 
                                 :disabled="currentPage === 1" 
-                                class="w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 flex items-center justify-center rounded-lg border border-civic-line bg-white text-xs font-semibold text-civic-ink hover:bg-civic-surface disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
+                                class="w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 flex items-center justify-center rounded-lg border border-civic-line bg-white text-xs font-semibold text-civic-ink hover:bg-civic-surface disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2 focus-visible:ring-offset-civic-paper"
                                 title="Halaman Sebelumnya"
                                 aria-label="Halaman Sebelumnya"
                             >
@@ -329,7 +329,7 @@
                                     type="button"
                                     @click="changePage(page)" 
                                     :class="[
-                                        'w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 flex items-center justify-center font-mono text-xs sm:text-sm font-semibold tabular-nums rounded-lg border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent', 
+                                        'w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 flex items-center justify-center font-mono text-xs sm:text-sm font-semibold tabular-nums rounded-lg border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2 focus-visible:ring-offset-civic-paper', 
                                         page === currentPage 
                                             ? 'bg-civic-emerald border-civic-emerald text-white' 
                                             : 'bg-white border-civic-line text-civic-ink hover:bg-civic-surface'
@@ -346,7 +346,7 @@
                                 type="button"
                                 @click="changePage(currentPage + 1)" 
                                 :disabled="currentPage === lastPage" 
-                                class="w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 flex items-center justify-center rounded-lg border border-civic-line bg-white text-xs font-semibold text-civic-ink hover:bg-civic-surface disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
+                                class="w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 flex items-center justify-center rounded-lg border border-civic-line bg-white text-xs font-semibold text-civic-ink hover:bg-civic-surface disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2 focus-visible:ring-offset-civic-paper"
                                 title="Halaman Selanjutnya"
                                 aria-label="Halaman Selanjutnya"
                             >

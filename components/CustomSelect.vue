@@ -10,7 +10,7 @@
         aria-haspopup="listbox"
         :aria-expanded="open ? 'true' : 'false'"
         :aria-controls="open ? listboxId : undefined"
-        class="relative w-full min-w-0 h-11 flex items-center border rounded-lg pl-3.5 pr-10 text-left text-sm transition-colors duration-200 group outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1"
+        class="relative w-full min-w-0 h-11 flex items-center border rounded-lg pl-3.5 pr-10 text-left text-sm transition-colors duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1"
         :class="disabled ? 'bg-civic-surface border-civic-line cursor-not-allowed opacity-70' : open ? 'bg-white border-civic-emerald cursor-pointer' : 'bg-white border-civic-line cursor-pointer hover:border-civic-outline focus:border-civic-emerald'">
         
         <span class="flex items-center w-full min-w-0">
@@ -55,7 +55,7 @@
                       @keydown.escape.stop="closeAndFocusTrigger"
                       aria-label="Cari opsi"
                       placeholder="Ketik kata kunci" 
-                      class="w-full min-h-11 [@media(pointer:fine)]:min-h-9 pl-9 pr-3 text-base sm:text-sm border border-civic-outline rounded-md outline-none focus:border-civic-emerald focus:ring-2 focus:ring-civic-gold-accent/40 transition-colors bg-white text-civic-ink placeholder:text-civic-muted">
+                      class="w-full min-h-11 [@media(pointer:fine)]:min-h-9 pl-9 pr-3 text-base sm:text-sm border border-civic-outline rounded-md focus:outline-none focus:border-civic-emerald focus:ring-2 focus:ring-civic-emerald focus:ring-offset-1 focus:ring-offset-civic-paper transition-colors bg-white text-civic-ink placeholder:text-civic-muted">
               </div>
           </div>
 

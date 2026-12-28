@@ -122,7 +122,7 @@
           href="https://humas.sinjaikab.go.id/"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden lg:inline-flex items-center justify-center gap-2 min-h-11 [@media(pointer:fine)]:min-h-10 px-4 xl:px-5 bg-civic-emerald hover:bg-civic-forest text-white rounded-lg text-xs uppercase tracking-[0.06em] font-bold transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
+          class="hidden lg:inline-flex items-center justify-center gap-2 min-h-11 [@media(pointer:fine)]:min-h-10 px-4 xl:px-5 bg-civic-emerald hover:bg-civic-forest text-white rounded-lg text-xs uppercase tracking-[0.06em] font-bold transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
         >
           <AppIcon name="newspaper" class="text-xs" />
           <span>Portal Berita<span class="sr-only"> (buka di tab baru)</span></span>
@@ -135,7 +135,7 @@
           :aria-expanded="mobileMenuOpen ? 'true' : 'false'"
           aria-controls="mobile-nav-panel"
           :aria-label="mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'"
-          class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-civic-line bg-white hover:bg-civic-surface active:bg-civic-surface text-civic-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
+          class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-civic-line bg-white hover:bg-civic-surface active:bg-civic-surface text-civic-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
         >
           <AppIcon :name="mobileMenuOpen ? 'xmark' : 'bars'" class="text-base" />
         </button>
@@ -197,7 +197,7 @@
             target="_blank"
             rel="noopener noreferrer"
             @click="mobileMenuOpen = false"
-            class="w-full min-h-11 px-4 bg-civic-emerald hover:bg-civic-forest text-white rounded-lg inline-flex items-center justify-center gap-2 text-xs uppercase tracking-[0.06em] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
+            class="w-full min-h-11 px-4 bg-civic-emerald hover:bg-civic-forest text-white rounded-lg inline-flex items-center justify-center gap-2 text-xs uppercase tracking-[0.06em] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
           >
             <AppIcon name="newspaper" class="text-xs" />
             <span>Portal Berita<span class="sr-only"> (buka di tab baru)</span></span>

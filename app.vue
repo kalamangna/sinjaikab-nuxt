@@ -188,6 +188,9 @@ useHead({
   htmlAttrs: {
     lang: "id",
   },
+  bodyAttrs: {
+    class: "selection:bg-civic-variant selection:text-civic-emerald",
+  },
 });
 
 </script>
