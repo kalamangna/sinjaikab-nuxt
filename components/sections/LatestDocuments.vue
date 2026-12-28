@@ -208,6 +208,38 @@
           <p v-else class="p-5 rounded-xl bg-white border border-civic-line text-sm text-civic-muted">
             Daftar dokumen belum tersedia. Buka halaman Informasi Publik.
           </p>
+
+          <!-- Pintasan Transparansi & Prosedur PPID (Perki 1/2021) -->
+          <div class="print:hidden pt-1 space-y-2.5">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.08em] text-civic-muted">
+              Transparansi &amp; Layanan PPID
+            </h3>
+            <nav
+              aria-label="Pintasan transparansi dan layanan PPID"
+              class="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-px bg-civic-line border border-civic-line rounded-xl overflow-hidden"
+            >
+              <NuxtLink
+                v-for="item in internalTransparencyLinks"
+                :key="item.label"
+                :to="{ path: '/informasi', query: { kategori: item.category } }"
+                class="group min-h-11 px-3.5 py-2.5 bg-white hover:bg-civic-surface-low active:bg-civic-surface flex items-center justify-between gap-2 text-xs font-semibold text-civic-ink hover:text-civic-emerald transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
+              >
+                <span class="leading-snug">{{ item.label }}</span>
+                <AppIcon name="arrow-right" class="text-[10px] text-civic-emerald/75 group-hover:text-civic-emerald shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
+              </NuxtLink>
+              <a
+                v-for="item in externalPpidLinks"
+                :key="item.label"
+                :href="item.href"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group min-h-11 px-3.5 py-2.5 bg-white hover:bg-civic-surface-low active:bg-civic-surface flex items-center justify-between gap-2 text-xs font-semibold text-civic-ink hover:text-civic-emerald transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
+              >
+                <span class="leading-snug">{{ item.label }}<span class="sr-only"> (buka di tab baru)</span></span>
+                <AppIcon name="arrow-up-right-from-square" class="text-[10px] text-civic-emerald/75 group-hover:text-civic-emerald shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
+              </a>
+            </nav>
+          </div>
         </div>
       </div>
     </div>
@@ -237,6 +269,18 @@ const props = defineProps<{
   initialDocs: DocItem[];
   initialNews: NewsItem[];
 }>();
+
+const internalTransparencyLinks = [
+  { label: "Keuangan & APBD", category: "Keuangan" },
+  { label: "Laporan & Evaluasi", category: "Monitoring, Evaluasi dan Pelaporan" },
+  { label: "Audit BPK", category: "Pengawasan dan Audit" },
+];
+
+const externalPpidLinks = [
+  { label: "Daftar Info 2026", href: "https://ppid.sinjaikab.go.id/dip/2026" },
+  { label: "Permohonan Info", href: "https://ppid.sinjaikab.go.id/laporan/permohonan" },
+  { label: "Prosedur PPID", href: "https://ppid.sinjaikab.go.id/standar-layanan/sop" },
+];
 
 const latestDocs = ref<DocItem[]>(props.initialDocs);
 const newsItems = ref<NewsItem[]>(props.initialNews);

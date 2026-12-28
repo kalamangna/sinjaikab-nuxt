@@ -2,17 +2,6 @@
 export default defineNuxtConfig({
   app: {
     baseURL: "/",
-    head: {
-      script: [
-        {
-          src: "https://cdn.jsdelivr.net/gh/kalamangna/a11y-sinjaikab@main/dist/widget.min.js",
-          "data-position": "bottom-left",
-          "data-lang": "id",
-          "data-color": "#004129",
-          defer: true,
-        },
-      ],
-    },
   },
 
   runtimeConfig: {
@@ -31,6 +20,8 @@ export default defineNuxtConfig({
 
   routeRules: {
     "/": { prerender: true },
+    "/profil": { prerender: true },
+    "/kontak": { prerender: true },
     "/opd-wilayah": { prerender: true },
     "/kebijakan-privasi": { prerender: true },
     "/aksesibilitas": { prerender: true },

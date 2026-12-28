@@ -11,6 +11,7 @@ Website resmi Pemerintah Kabupaten Sinjai berbasis Nuxt 3 dan Tailwind CSS untuk
 - Integrasi widget aksesibilitas web, tautan pengaduan SP4N LAPOR, dan peta peluang investasi
 - Metadata JSON-LD, Open Graph, manifest web, dan sitemap dinamis
 - Halaman kepatuhan `/kebijakan-privasi` dan `/aksesibilitas`
+- Halaman `/profil` (sejarah, wilayah, lambang daerah, pimpinan) dan `/kontak` (alamat, email, jam layanan)
 
 ## Prasyarat Sistem
 

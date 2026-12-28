@@ -716,7 +716,7 @@ const structuredData = computed(() => {
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@graph': [docSchema, breadcrumbSchema],
-      }),
+      }).replace(/</g, '\\u003c'),
     },
   ]
 })

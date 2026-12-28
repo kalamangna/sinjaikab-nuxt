@@ -45,11 +45,11 @@ useHead({
     { name: "author", content: "Diskominfo-SP Kabupaten Sinjai" },
     { name: "robots", content: robotsMeta },
     { name: "theme-color", content: "#004129" },
-    // Local SEO & Geotagging
+    // Local SEO & Geotagging (WebGIS resmi Pemkab Sinjai)
     { name: "geo.region", content: "ID-SN" },
     { name: "geo.placename", content: "Kabupaten Sinjai" },
-    { name: "geo.position", content: "-5.11854;120.2129" },
-    { name: "ICBM", content: "-5.11854, 120.2129" },
+    { name: "geo.position", content: "-5.120203;120.235233" },
+    { name: "ICBM", content: "-5.120203, 120.235233" },
     // Open Graph
     { property: "og:type", content: "website" },
     { property: "og:locale", content: "id_ID" },
@@ -100,92 +100,105 @@ useHead({
       crossorigin: "",
     },
   ],
-  script: computed(() =>
-    isAdminRoute.value
-      ? []
-      : [
-          {
-            key: "site-jsonld",
-            type: "application/ld+json",
-            innerHTML: JSON.stringify({
-              "@context": "https://schema.org",
-              "@graph": [
-                {
-                  "@type": "WebSite",
-                  "@id": `${baseUrl}#website`,
-                  url: baseUrl,
-                  name: "Pemerintah Kabupaten Sinjai",
-                  alternateName: "Portal Resmi Pemkab Sinjai",
-                  description: defaultDescription,
-                  inLanguage: "id-ID",
-                  publisher: {
-                    "@id": `${baseUrl}#organization`,
-                  },
-                  potentialAction: {
-                    "@type": "SearchAction",
-                    target: {
-                      "@type": "EntryPoint",
-                      urlTemplate: `${baseUrl}/informasi?search={search_term_string}`,
-                    },
-                    "query-input": "required name=search_term_string",
-                  },
+  script: computed(() => {
+    // Dimuat di app.vue (bukan nuxt.config) agar halaman error/404 tidak memicu telemetri widget
+    const a11yWidgetScript = {
+      key: "a11y-widget",
+      src: "https://cdn.jsdelivr.net/gh/kalamangna/a11y-sinjaikab@main/dist/widget.min.js",
+      "data-position": "bottom-left",
+      "data-lang": "id",
+      "data-color": "#004129",
+      defer: true,
+    };
+
+    if (isAdminRoute.value) {
+      return [a11yWidgetScript];
+    }
+
+    return [
+      a11yWidgetScript,
+      {
+        key: "site-jsonld",
+        type: "application/ld+json",
+        innerHTML: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": `${baseUrl}#website`,
+              url: baseUrl,
+              name: "Pemerintah Kabupaten Sinjai",
+              alternateName: "Portal Resmi Pemkab Sinjai",
+              description: defaultDescription,
+              inLanguage: "id-ID",
+              publisher: {
+                "@id": `${baseUrl}#organization`,
+              },
+              potentialAction: {
+                "@type": "SearchAction",
+                target: {
+                  "@type": "EntryPoint",
+                  urlTemplate: `${baseUrl}/informasi?search={search_term_string}`,
                 },
-                {
-                  "@type": "GovernmentOrganization",
-                  "@id": `${baseUrl}#organization`,
-                  name: "Pemerintah Kabupaten Sinjai",
-                  alternateName: [
-                    "Pemkab Sinjai",
-                    "Pemerintah Daerah Kabupaten Sinjai",
-                    "Sinjaikab",
-                  ],
-                  url: baseUrl,
-                  logo: `${baseUrl}/sinjai.png`,
-                  image: imageUrl,
-                  description: defaultDescription,
-                  address: {
-                    "@type": "PostalAddress",
-                    streetAddress: "Jl. Tanassang, Kel. Alehanuae, Kec. Sinjai Utara",
-                    addressLocality: "Kabupaten Sinjai",
-                    addressRegion: "Sulawesi Selatan",
-                    postalCode: "92615",
-                    addressCountry: "ID",
-                  },
-                  geo: {
-                    "@type": "GeoCoordinates",
-                    latitude: -5.11854,
-                    longitude: 120.2129,
-                  },
-                  contactPoint: {
-                    "@type": "ContactPoint",
-                    contactType: "Customer Support",
-                    email: "info@sinjaikab.go.id",
-                    availableLanguage: ["id"],
-                  },
-                  sameAs: [
-                    "https://www.facebook.com/FP.KabupatenSinjai",
-                    "https://www.instagram.com/sinjaikab",
-                    "https://www.tiktok.com/@pemkabsinjai",
-                    "https://www.youtube.com/@SINJAITV",
-                    "https://x.com/sinjaikab",
-                  ],
-                },
-                {
-                  "@type": "AdministrativeArea",
-                  "@id": `${baseUrl}#area`,
-                  name: "Kabupaten Sinjai",
-                  description: "Daerah Tingkat II di Provinsi Sulawesi Selatan, Indonesia",
-                  geo: {
-                    "@type": "GeoCoordinates",
-                    latitude: -5.11854,
-                    longitude: 120.2129,
-                  },
-                },
+                "query-input": "required name=search_term_string",
+              },
+            },
+            {
+              "@type": "GovernmentOrganization",
+              "@id": `${baseUrl}#organization`,
+              name: "Pemerintah Kabupaten Sinjai",
+              alternateName: [
+                "Pemkab Sinjai",
+                "Pemerintah Daerah Kabupaten Sinjai",
+                "Sinjaikab",
               ],
-            }).replace(/</g, "\\u003c"),
-          },
-        ]
-  ),
+              url: baseUrl,
+              logo: `${baseUrl}/sinjai.png`,
+              image: imageUrl,
+              description: defaultDescription,
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "Jl. Tanassang, Kel. Alehanuae, Kec. Sinjai Utara",
+                addressLocality: "Kabupaten Sinjai",
+                addressRegion: "Sulawesi Selatan",
+                postalCode: "92615",
+                addressCountry: "ID",
+              },
+              geo: {
+                "@type": "GeoCoordinates",
+                latitude: -5.120203,
+                longitude: 120.235233,
+              },
+              contactPoint: {
+                "@type": "ContactPoint",
+                contactType: "Customer Support",
+                email: "info@sinjaikab.go.id",
+                availableLanguage: ["id"],
+              },
+              sameAs: [
+                "https://www.facebook.com/FP.KabupatenSinjai",
+                "https://www.instagram.com/sinjaikab",
+                "https://www.tiktok.com/@pemkabsinjai",
+                "https://www.youtube.com/@SINJAITV",
+                "https://x.com/sinjaikab",
+              ],
+            },
+            {
+              "@type": "AdministrativeArea",
+              "@id": `${baseUrl}#area`,
+              name: "Kabupaten Sinjai",
+              description: "Daerah Tingkat II di Provinsi Sulawesi Selatan, Indonesia",
+              geo: {
+                "@type": "GeoCoordinates",
+                latitude: -5.120203,
+                longitude: 120.235233,
+              },
+            },
+          ],
+        }).replace(/</g, "\\u003c"),
+      },
+    ];
+  }),
   htmlAttrs: {
     lang: "id",
   },

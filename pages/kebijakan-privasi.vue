@@ -24,6 +24,10 @@
     <div class="bg-civic-paper print:bg-white pt-8 pb-12 md:py-12 print:py-6">
       <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem]">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <div class="print:hidden lg:hidden">
+            <UiPageToc :items="tocItems" aria-label="Daftar isi kebijakan privasi" collapsible />
+          </div>
+
           <article class="lg:col-span-8 bg-white rounded-xl border border-civic-line p-5 sm:p-8 md:p-10 print:border-0 print:p-0 print:rounded-none">
             <p class="font-mono text-xs font-medium text-civic-muted tabular-nums pb-5 mb-6 border-b border-civic-line">
               Diperbarui: 28 Desember 2026
@@ -41,7 +45,7 @@
                 <p>
                   Dinas Komunikasi, Informatika dan Persandian (Diskominfo-SP) Kabupaten Sinjai mengelola portal
                   <span class="font-mono text-[0.92em]">sinjaikab.go.id</span>. Anda dapat membaca informasi dan
-                  mengunduh dokumen tanpa membuat akun, mengisi formulir pendaftaran, atau mengunggah berkas.
+                  mengunduh dokumen tanpa akun, formulir pendaftaran, atau unggah berkas.
                 </p>
               </section>
 
@@ -55,9 +59,8 @@
                 </h2>
                 <ul class="list-disc pl-5 space-y-2">
                   <li>
-                    <strong>Google Analytics</strong>: aktif pada halaman beranda setelah Anda berinteraksi atau
-                    menunggu 5 detik. Layanan ini mencatat jumlah kunjungan secara keseluruhan menggunakan cookie
-                    bawaan Google.
+                    <strong>Google Analytics</strong>: aktif di beranda setelah Anda berinteraksi atau setelah 5 detik.
+                    Layanan ini menghitung kunjungan memakai cookie Google.
                   </li>
                   <li>
                     <strong>Vercel Analytics</strong>: mencatat jumlah kunjungan dan kecepatan muat halaman tanpa
@@ -75,13 +78,12 @@
                   Widget Aksesibilitas
                 </h2>
                 <p>
-                  Widget aksesibilitas di sudut kiri bawah layar hanya mencatat penggunaan fitur tanpa identitas pribadi,
-                  yaitu:
+                  Widget aksesibilitas di kiri bawah layar mencatat hal berikut tanpa identitas pribadi:
                 </p>
                 <ul class="list-disc pl-5 space-y-1.5">
                   <li>Nama situs dan halaman yang dibuka.</li>
                   <li>Tindakan pada widget (tampilan halaman, pembukaan panel, pemilihan fitur, dan pengaturan ulang).</li>
-                  <li>Fitur yang dipilih beserta nilainya (huruf disleksia, kontras, ukuran huruf, jarak teks, sorot tautan, ukuran kursor, atau jeda animasi) dan waktu kejadian.</li>
+                  <li>Fitur pilihan beserta nilainya (huruf disleksia, kontras, ukuran huruf, jarak teks, sorot tautan, ukuran kursor, atau jeda animasi) dan waktu kejadian.</li>
                 </ul>
                 <p class="text-civic-muted text-sm">
                   Kami tidak merekam alamat IP, nama, email, kata sandi, atau isi kolom pencarian Anda.
@@ -97,9 +99,8 @@
                   Situs Eksternal
                 </h2>
                 <p>
-                  Tautan ke PPID, Satu Data, Humas Sinjai, Potensi Investasi, MPP Online, SP4N LAPOR, serta situs OPD,
-                  kecamatan, kelurahan, dan desa dikelola secara terpisah. Pengelolaan data di situs tersebut mengikuti
-                  kebijakan masing-masing.
+                  Pengelola lain mengoperasikan PPID, Satu Data, Humas Sinjai, Potensi Investasi, MPP Online, SP4N
+                  LAPOR, serta situs OPD dan wilayah. Setiap situs menerapkan kebijakan privasinya sendiri.
                 </p>
               </section>
 
@@ -112,7 +113,7 @@
                   Kontak Pengelola
                 </h2>
                 <p>
-                  Untuk pertanyaan seputar data atau privasi pada situs ini, kirim email ke
+                  Untuk pertanyaan soal privasi di situs ini, kirim email ke
                   <a
                     href="mailto:info@sinjaikab.go.id"
                     class="font-semibold text-civic-emerald hover:text-civic-forest underline underline-offset-4 break-words print:text-civic-ink print:no-underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
@@ -127,27 +128,11 @@
           </article>
 
           <aside class="print:hidden lg:col-span-4 lg:sticky lg:top-[calc(6.5rem+1.5rem+env(safe-area-inset-top))] flex flex-col gap-4">
-            <nav
+            <UiPageToc
+              :items="tocItems"
               aria-label="Daftar isi kebijakan privasi"
-              class="bg-white rounded-xl border border-civic-line overflow-hidden"
-            >
-              <div class="bg-civic-surface border-b-2 border-civic-emerald/80 px-5 py-3.5">
-                <h2 class="font-sans text-sm font-semibold text-civic-ink">
-                  Isi Halaman
-                </h2>
-              </div>
-              <ul class="divide-y divide-civic-line text-sm">
-                <li v-for="section in tocItems" :key="section.id">
-                  <a
-                    :href="`#${section.id}`"
-                    class="group min-h-11 [@media(pointer:fine)]:min-h-10 px-5 py-2.5 flex items-center justify-between gap-2 text-civic-ink hover:bg-civic-paper hover:text-civic-emerald transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
-                  >
-                    <span>{{ section.label }}</span>
-                    <AppIcon name="arrow-right" class="text-[10px] text-civic-muted group-hover:text-civic-emerald shrink-0 transition-[transform,color] duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
-                  </a>
-                </li>
-              </ul>
-            </nav>
+              class="hidden lg:block"
+            />
 
             <NuxtLink
               to="/aksesibilitas"

@@ -45,6 +45,19 @@
           ></span>
         </NuxtLink>
         <NuxtLink
+          to="/profil"
+          :aria-current="isProfilPage ? 'page' : undefined"
+          class="relative inline-flex items-center min-h-11 text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          :class="isProfilPage ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
+        >
+          Profil
+          <span
+            v-if="isProfilPage"
+            aria-hidden="true"
+            class="absolute inset-x-0 bottom-1.5 h-[3px] bg-civic-gold-accent"
+          ></span>
+        </NuxtLink>
+        <NuxtLink
           to="/informasi"
           :aria-current="isInfoPage ? 'page' : undefined"
           class="relative inline-flex items-center min-h-11 text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
@@ -131,6 +144,15 @@
           Beranda
         </NuxtLink>
         <NuxtLink
+          to="/profil"
+          @click="mobileMenuOpen = false"
+          :aria-current="isProfilPage ? 'page' : undefined"
+          class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
+          :class="isProfilPage ? 'bg-civic-variant text-civic-emerald font-semibold' : 'text-civic-ink hover:bg-civic-surface'"
+        >
+          Profil
+        </NuxtLink>
+        <NuxtLink
           to="/informasi"
           @click="mobileMenuOpen = false"
           :aria-current="isInfoPage ? 'page' : undefined"
@@ -176,6 +198,7 @@ const route = useRoute();
 const { handleNavClick } = useScrollTo();
 
 const isHome = computed(() => route.path === "/");
+const isProfilPage = computed(() => route.path.startsWith("/profil"));
 const isInfoPage = computed(() => route.path.startsWith("/informasi"));
 const isOpdWilayahPage = computed(() => route.path.startsWith("/opd-wilayah"));
 

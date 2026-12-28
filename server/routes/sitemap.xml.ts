@@ -37,6 +37,18 @@ export default defineCachedEventHandler(
         priority: "0.9",
       },
       {
+        loc: `${baseUrl}/profil`,
+        lastmod: today,
+        changefreq: "monthly",
+        priority: "0.8",
+      },
+      {
+        loc: `${baseUrl}/kontak`,
+        lastmod: today,
+        changefreq: "monthly",
+        priority: "0.7",
+      },
+      {
         loc: `${baseUrl}/opd-wilayah`,
         lastmod: today,
         changefreq: "weekly",

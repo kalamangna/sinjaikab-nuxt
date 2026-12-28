@@ -1,7 +1,7 @@
 <template>
-  <footer class="bg-civic-ink-soft text-civic-on-dark border-t-2 border-civic-gold-accent print:bg-white print:text-civic-ink print:border-t print:border-civic-line pt-14 md:pt-16 print:pt-6 pb-[max(5rem,calc(4.5rem+env(safe-area-inset-bottom)))] md:pb-[max(2rem,env(safe-area-inset-bottom))] print:pb-4">
+  <footer class="bg-civic-ink-soft text-civic-on-dark border-t-2 border-civic-gold-accent print:bg-white print:text-civic-ink print:border-t print:border-civic-line pt-14 md:pt-16 print:pt-6 pb-[max(5rem,calc(4.5rem+env(safe-area-inset-bottom)))] 2xl:pb-[max(2rem,env(safe-area-inset-bottom))] print:pb-4">
     <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem]">
-      <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-12 md:mb-14 print:mb-6">
+      <div class="grid md:grid-cols-2 lg:grid-cols-12 print:block gap-10 lg:gap-8 mb-12 md:mb-14 print:mb-6">
         <!-- Brand & Alamat -->
         <div class="lg:col-span-4">
           <NuxtLink
@@ -12,7 +12,7 @@
             <UiBrandMark variant="dark" loading="lazy" />
           </NuxtLink>
 
-          <ul class="space-y-3 text-sm text-civic-on-dark/90 print:text-civic-muted max-w-sm">
+          <ul class="space-y-3 text-sm text-civic-on-dark/90 print:text-civic-muted max-w-sm print:max-w-none">
             <li class="flex items-start gap-2.5 leading-relaxed">
               <AppIcon name="location-dot" class="text-civic-sage-light print:text-civic-emerald mt-1 shrink-0 text-sm" />
               <span>
@@ -24,7 +24,7 @@
               <AppIcon name="envelope" class="text-civic-sage-light print:text-civic-emerald shrink-0 text-sm" />
               <a
                 href="mailto:info@sinjaikab.go.id"
-                class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 text-civic-on-dark/90 print:text-civic-ink hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright"
+                class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 break-all sm:break-normal text-civic-on-dark/90 print:text-civic-ink hover:text-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright"
               >
                 info@sinjaikab.go.id
               </a>
@@ -54,7 +54,7 @@
 
         <!-- Media Sosial -->
         <div class="print:hidden md:col-span-2 lg:col-span-4 lg:flex lg:flex-col lg:items-end">
-          <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-civic-gold-bright pb-2.5 mb-4 border-b border-white/15 w-full lg:w-auto lg:text-right">
+          <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-civic-gold-bright pb-2.5 mb-4 border-b border-white/15 w-full lg:max-w-[260px] lg:text-right">
             Media Sosial
           </h2>
           <div class="flex flex-wrap lg:justify-end gap-2">
@@ -74,41 +74,50 @@
       </div>
 
       <div
-        class="pt-6 border-t border-white/20 print:border-civic-line flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs text-civic-on-dark/80 print:text-civic-muted"
+        class="pt-6 border-t border-white/20 print:border-civic-line flex flex-col md:flex-row print:flex-row justify-between items-start md:items-center print:items-center gap-4 text-xs text-civic-on-dark/80 print:text-civic-muted"
       >
-        <p class="font-mono font-semibold tabular-nums text-civic-gold-bright print:text-civic-ink">
-          &copy; {{ currentYear }} Pemerintah Kabupaten Sinjai
-        </p>
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <nav aria-label="Informasi kebijakan" class="print:hidden flex flex-wrap items-center gap-x-4 gap-y-1">
-            <NuxtLink
-              to="/kebijakan-privasi"
-              :aria-current="route.path === '/kebijakan-privasi' ? 'page' : undefined"
-              class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 hover:text-white hover:underline underline-offset-4 transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright"
-              :class="route.path === '/kebijakan-privasi' ? 'text-white underline font-semibold' : 'text-civic-on-dark/85'"
-            >
-              Kebijakan Privasi
-            </NuxtLink>
-            <NuxtLink
-              to="/aksesibilitas"
-              :aria-current="route.path === '/aksesibilitas' ? 'page' : undefined"
-              class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 hover:text-white hover:underline underline-offset-4 transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright"
-              :class="route.path === '/aksesibilitas' ? 'text-white underline font-semibold' : 'text-civic-on-dark/85'"
-            >
-              Aksesibilitas
-            </NuxtLink>
-          </nav>
-          <span aria-hidden="true" class="hidden sm:inline text-white/30 print:hidden select-none">|</span>
-          <p class="text-civic-on-dark/80 print:text-civic-muted">
-            Dinas Komunikasi, Informatika dan Persandian
+        <div class="space-y-1">
+          <p class="font-mono font-semibold tabular-nums text-civic-gold-bright print:text-civic-ink">
+            &copy; {{ currentYear }} Pemerintah Kabupaten Sinjai
+          </p>
+          <p class="text-civic-on-dark/75 print:text-civic-muted">
+            Dikelola oleh Dinas Komunikasi, Informatika dan Persandian
           </p>
         </div>
+        <nav aria-label="Informasi dan kebijakan" class="print:hidden flex flex-wrap items-center gap-x-5 gap-y-0 [@media(pointer:fine)]:gap-y-1 shrink-0">
+          <NuxtLink
+            to="/kontak"
+            :aria-current="route.path === '/kontak' ? 'page' : undefined"
+            class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright"
+            :class="route.path === '/kontak' ? 'text-white decoration-white font-semibold' : 'text-civic-on-dark/90'"
+          >
+            Kontak Resmi
+          </NuxtLink>
+          <NuxtLink
+            to="/kebijakan-privasi"
+            :aria-current="route.path === '/kebijakan-privasi' ? 'page' : undefined"
+            class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright"
+            :class="route.path === '/kebijakan-privasi' ? 'text-white decoration-white font-semibold' : 'text-civic-on-dark/90'"
+          >
+            Kebijakan Privasi
+          </NuxtLink>
+          <NuxtLink
+            to="/aksesibilitas"
+            :aria-current="route.path === '/aksesibilitas' ? 'page' : undefined"
+            class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright"
+            :class="route.path === '/aksesibilitas' ? 'text-white decoration-white font-semibold' : 'text-civic-on-dark/90'"
+          >
+            Aksesibilitas
+          </NuxtLink>
+        </nav>
       </div>
     </div>
   </footer>
 </template>
 
 <script setup lang="ts">
+import { socialLinks as socials } from "~/data/socials";
+
 const route = useRoute();
 const { handleNavClick } = useScrollTo();
 
@@ -130,13 +139,5 @@ const connectedPortals = [
   // Investasi & rujukan provinsi
   { label: "Potensi Investasi", href: "https://potensi-investasi.sinjaikab.go.id/" },
   { label: "Pemprov Sulsel", href: "https://sulselprov.go.id/" },
-];
-
-const socials = [
-  { label: "Facebook", icon: "facebook-f", href: "https://www.facebook.com/FP.KabupatenSinjai" },
-  { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/sinjaikab" },
-  { label: "TikTok", icon: "tiktok", href: "https://www.tiktok.com/@pemkabsinjai" },
-  { label: "YouTube", icon: "youtube", href: "https://www.youtube.com/@SINJAITV" },
-  { label: "X (Twitter)", icon: "x-twitter", href: "https://x.com/sinjaikab" },
 ];
 </script>
