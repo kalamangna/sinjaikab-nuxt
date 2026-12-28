@@ -623,7 +623,9 @@ const fullTitle = computed(() => {
 })
 
 const pageDesc = computed(() => {
-  if (!metaSource.value) return 'Dokumen Informasi Publik Pemerintah Kabupaten Sinjai.'
+  if (!metaSource.value) {
+    return 'Rincian, pratinjau, dan unduhan dokumen PPID Pemkab Sinjai.'
+  }
   const doc = metaSource.value
 
   if (doc.deskripsi) {
@@ -634,10 +636,10 @@ const pageDesc = computed(() => {
   }
 
   if (doc.judul?.trim()) {
-    return `Dokumen ${doc.judul.trim()} - Pemerintah Kabupaten Sinjai.`
+    return `Rincian dan unduhan ${doc.judul.trim()} di PPID Sinjai.`
   }
 
-  return 'Dokumen Informasi Publik Pemerintah Kabupaten Sinjai.'
+  return 'Rincian, pratinjau, dan unduhan dokumen PPID Pemkab Sinjai.'
 })
 
 useSeoMeta({

@@ -6,7 +6,7 @@ const isAdminRoute = computed(() => route.path.startsWith("/admin"));
 
 const defaultTitle = "Pemerintah Kabupaten Sinjai";
 const defaultDescription =
-  "Portal resmi Pemkab Sinjai: berita, dokumen PPID, wisata, visi-misi, satu data, investasi, layanan digital, dan kontak darurat.";
+  "Portal resmi Pemkab Sinjai: berita, PPID, OPD, layanan, dan kontak darurat.";
 const robotsMeta = computed(() =>
   isAdminRoute.value
     ? "noindex, nofollow"
