@@ -67,6 +67,21 @@
               </div>
             </NuxtLink>
 
+            <NuxtLink
+              to="/opd-wilayah"
+              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
+            >
+              <AppIcon name="building-columns" class="text-lg text-civic-emerald shrink-0" />
+              <div class="min-w-0">
+                <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-emerald leading-snug">
+                  OPD &amp; Wilayah
+                </h2>
+                <p class="text-xs text-civic-muted mt-0.5 leading-snug">
+                  <span class="font-mono tabular-nums font-medium text-civic-ink">{{ activeWebsiteCount }}</span> website resmi
+                </p>
+              </div>
+            </NuxtLink>
+
             <a
               href="https://lapor.go.id/"
               target="_blank"
@@ -80,7 +95,7 @@
             </a>
 
             <a
-              href="https://mpp.sinjaikab.go.id/"
+              href="https://mpp-online.sinjaikab.go.id/"
               target="_blank"
               rel="noopener noreferrer"
               class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
@@ -90,22 +105,6 @@
                 MPP Online<span class="sr-only"> (buka di tab baru)</span>
               </h2>
             </a>
-
-            <NuxtLink
-              to="#kontak-darurat"
-              @click.prevent="scrollToSection('#kontak-darurat')"
-              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-crimson"
-            >
-              <AppIcon name="phone" class="text-lg text-civic-crimson shrink-0" />
-              <div class="min-w-0">
-                <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-crimson leading-snug">
-                  Kontak Darurat
-                </h2>
-                <p class="text-xs text-civic-muted mt-0.5 leading-snug">
-                  <span class="font-mono tabular-nums text-civic-crimson font-medium">110 / 119 / 123</span>
-                </p>
-              </div>
-            </NuxtLink>
           </div>
         </div>
 
@@ -164,13 +163,14 @@
 
 <script setup lang="ts">
 import { ref } from "vue";
+import { institutions } from "~/data/opd-wilayah";
 
 defineProps<{
   serviceCount: number;
   docCount: number;
 }>();
 
-const { scrollToSection } = useScrollTo();
+const activeWebsiteCount = institutions.filter((item) => Boolean(item.website)).length;
 const searchQuery = ref("");
 const isSubmitting = ref(false);
 

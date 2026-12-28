@@ -97,7 +97,7 @@ const currentYear = new Intl.DateTimeFormat("en-US", {
 
 const connectedPortals = [
   // Layanan & pengaduan
-  { label: "MPP Online", href: "https://mpp.sinjaikab.go.id/" },
+  { label: "MPP Online", href: "https://mpp-online.sinjaikab.go.id/" },
   { label: "SP4N LAPOR", href: "https://lapor.go.id/" },
   // Bantuan sosial
   { label: "Cek Bansos", href: "https://cekbansos.kemensos.go.id/" },
