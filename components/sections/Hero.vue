@@ -25,26 +25,37 @@
             action="/informasi"
             method="get"
             @submit.prevent="submitSearch"
-            class="print:hidden flex items-stretch gap-2 p-1.5 sm:p-2 bg-white border-[1.5px] border-civic-emerald/80 rounded-lg has-[input:focus-visible]:border-civic-emerald has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-civic-emerald has-[input:focus-visible]:ring-offset-2 has-[input:focus-visible]:ring-offset-civic-surface-low transition-colors w-full"
+            class="print:hidden flex items-stretch gap-2 p-1.5 sm:p-2 bg-civic-card border-[1.5px] border-civic-accent/80 rounded-lg has-[input:focus-visible]:border-civic-accent has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-civic-accent has-[input:focus-visible]:ring-offset-2 has-[input:focus-visible]:ring-offset-civic-surface-low transition-colors w-full"
           >
             <label for="hero-search" class="sr-only">
               Cari dokumen publik PPID
             </label>
-            <div class="flex items-center pl-2 sm:pl-3 text-civic-emerald shrink-0" aria-hidden="true">
+            <div class="flex items-center pl-2 sm:pl-3 text-civic-accent shrink-0" aria-hidden="true">
               <AppIcon name="magnifying-glass" class="text-sm sm:text-base" />
             </div>
             <input
               id="hero-search"
+              ref="searchInputRef"
               v-model="searchQuery"
               name="search"
-              type="search"
+              type="text"
               placeholder="Cari: APBD, LHKPN"
               class="min-w-0 flex-1 bg-transparent px-1 py-2 text-base text-civic-ink placeholder:text-civic-muted focus:outline-none"
             />
             <button
+              v-if="searchQuery"
+              type="button"
+              @click="clearSearch"
+              aria-label="Hapus teks pencarian"
+              title="Hapus teks pencarian"
+              class="shrink-0 min-w-11 flex items-center justify-center rounded-md text-civic-muted hover:text-civic-ink hover:bg-civic-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent transition-colors cursor-pointer"
+            >
+              <AppIcon name="xmark" class="text-sm" />
+            </button>
+            <button
               type="submit"
               :disabled="isSubmitting"
-              class="shrink-0 whitespace-nowrap min-h-11 px-3.5 min-[360px]:px-4 sm:px-5 lg:px-6 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest disabled:opacity-75 disabled:cursor-wait text-white rounded-md font-semibold text-xs sm:text-sm uppercase tracking-[0.06em] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+              class="shrink-0 whitespace-nowrap min-h-11 px-3.5 min-[360px]:px-4 sm:px-5 lg:px-6 bg-civic-emerald hover:bg-civic-band active:bg-civic-forest disabled:opacity-75 disabled:cursor-wait text-white rounded-md font-semibold text-xs sm:text-sm uppercase tracking-[0.06em] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-civic-card"
             >
               Cari
             </button>
@@ -54,11 +65,11 @@
           <div class="print:hidden grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-4 lg:grid-cols-2 auto-rows-fr gap-px bg-civic-line border border-civic-line rounded-xl overflow-hidden items-stretch">
             <NuxtLink
               to="/informasi"
-              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
+              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-civic-card hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-accent"
             >
-              <AppIcon name="circle-info" class="text-lg text-civic-emerald shrink-0" />
+              <AppIcon name="circle-info" class="text-lg text-civic-accent shrink-0" />
               <div class="min-w-0">
-                <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-emerald leading-snug">
+                <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-accent leading-snug">
                   Dokumen PPID
                 </h2>
                 <p v-if="docCount > 0" class="text-xs text-civic-muted mt-0.5 leading-snug">
@@ -69,11 +80,11 @@
 
             <NuxtLink
               to="/opd-wilayah"
-              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
+              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-civic-card hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-accent"
             >
-              <AppIcon name="building-columns" class="text-lg text-civic-emerald shrink-0" />
+              <AppIcon name="building-columns" class="text-lg text-civic-accent shrink-0" />
               <div class="min-w-0">
-                <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-emerald leading-snug">
+                <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-accent leading-snug">
                   OPD &amp; Wilayah
                 </h2>
                 <p class="text-xs text-civic-muted mt-0.5 leading-snug">
@@ -86,10 +97,10 @@
               href="https://lapor.go.id/"
               target="_blank"
               rel="noopener noreferrer"
-              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
+              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-civic-card hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-accent"
             >
-              <AppIcon name="bullhorn" class="text-lg text-civic-emerald shrink-0" />
-              <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-emerald leading-snug min-w-0">
+              <AppIcon name="bullhorn" class="text-lg text-civic-accent shrink-0" />
+              <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-accent leading-snug min-w-0">
                 SP4N LAPOR<span class="sr-only"> (buka di tab baru)</span>
               </h2>
             </a>
@@ -98,10 +109,10 @@
               href="https://mpp-online.sinjaikab.go.id/"
               target="_blank"
               rel="noopener noreferrer"
-              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
+              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-civic-card hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-accent"
             >
-              <AppIcon name="id-card-clip" class="text-lg text-civic-emerald shrink-0" />
-              <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-emerald leading-snug min-w-0">
+              <AppIcon name="id-card-clip" class="text-lg text-civic-accent shrink-0" />
+              <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-accent leading-snug min-w-0">
                 MPP Online<span class="sr-only"> (buka di tab baru)</span>
               </h2>
             </a>
@@ -172,7 +183,13 @@ defineProps<{
 
 const activeWebsiteCount = institutions.filter((item) => Boolean(item.website)).length;
 const searchQuery = ref("");
+const searchInputRef = ref<HTMLInputElement | null>(null);
 const isSubmitting = ref(false);
+
+const clearSearch = () => {
+  searchQuery.value = "";
+  searchInputRef.value?.focus();
+};
 
 const submitSearch = async () => {
   if (isSubmitting.value) return;

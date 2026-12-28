@@ -5,7 +5,7 @@
     class="scroll-mt-[calc(4rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+env(safe-area-inset-top))] py-14 md:py-20 bg-civic-surface-low border-t border-civic-line"
   >
     <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem] flex flex-col gap-8 md:gap-10">
-      <div class="flex flex-col md:flex-row md:items-baseline justify-between gap-2 pb-3.5 border-b-2 border-civic-emerald">
+      <div class="flex flex-col md:flex-row md:items-baseline justify-between gap-2 pb-3.5 border-b-2 border-civic-accent">
         <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
           Wisata Sinjai
         </h2>
@@ -18,7 +18,7 @@
         <article
           v-for="place in places"
           :key="place.title"
-          class="h-full flex flex-col overflow-hidden rounded-xl bg-white border border-civic-line"
+          class="h-full flex flex-col overflow-hidden rounded-xl bg-civic-card border border-civic-line"
         >
           <div class="shrink-0 w-full aspect-[24/13] bg-civic-surface border-b border-civic-line overflow-hidden">
             <UiHeritageVector :name="place.vector" class="w-full h-full block" />
@@ -63,7 +63,7 @@
               <h4 class="font-sans font-semibold text-sm sm:text-[15px] text-civic-ink leading-snug">
                 {{ item.title }}
               </h4>
-              <span class="font-mono font-semibold text-xs text-civic-emerald tabular-nums shrink-0">
+              <span class="font-mono font-semibold text-xs text-civic-accent tabular-nums shrink-0">
                 {{ item.year }}
               </span>
             </div>

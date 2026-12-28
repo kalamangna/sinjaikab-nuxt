@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
+import { DARK_THEME_COLOR, LIGHT_THEME_COLOR, THEME_INIT_SCRIPT } from '~/composables/useTheme'
 
 const props = defineProps({
   error: Object as () => NuxtError
@@ -7,6 +8,19 @@ const props = defineProps({
 
 const route = useRoute()
 const config = useRuntimeConfig()
+const { isDark, syncFromDom, listenToStorage } = useTheme()
+
+let stopStorageListener: (() => void) | null = null
+onMounted(() => {
+  syncFromDom()
+  stopStorageListener = listenToStorage()
+})
+onBeforeUnmount(() => {
+  stopStorageListener?.()
+  stopStorageListener = null
+})
+
+const themeColor = computed(() => (isDark.value ? DARK_THEME_COLOR : LIGHT_THEME_COLOR))
 
 const is404 = computed(() => props.error?.statusCode === 404)
 const isFromPpid = computed(() => route.path.startsWith('/informasi/'))
@@ -25,7 +39,7 @@ useHead({
   meta: [
     { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
     { name: 'robots', content: 'noindex, nofollow' },
-    { name: 'theme-color', content: '#004129' },
+    { name: 'theme-color', content: themeColor },
     {
       name: 'description',
       content: computed(() =>
@@ -40,6 +54,12 @@ useHead({
   link: [
     { rel: 'icon', type: 'image/png', href: `${config.app.baseURL}sinjai.png` },
     { rel: 'apple-touch-icon', sizes: '180x180', href: `${config.app.baseURL}apple-touch-icon.png` },
+  ],
+  script: [
+    {
+      key: 'theme-init',
+      innerHTML: THEME_INIT_SCRIPT,
+    },
   ],
 })
 
@@ -57,14 +77,14 @@ const isPrimaryHome = computed(() => is404.value && !isFromPpid.value)
 
 const homeButtonClass = computed(() =>
   isPrimaryHome.value
-    ? 'inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg transition-colors cursor-pointer text-white bg-civic-emerald hover:bg-civic-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2'
-    : 'inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg transition-colors cursor-pointer border border-civic-line bg-white text-civic-ink hover:bg-civic-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2'
+    ? 'inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg transition-colors cursor-pointer text-white bg-civic-emerald hover:bg-civic-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2'
+    : 'inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg transition-colors cursor-pointer border border-civic-line bg-civic-card text-civic-ink hover:bg-civic-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2'
 )
 </script>
 
 <template>
   <main class="min-h-[100svh] flex items-center justify-center bg-civic-paper pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] lg:pl-[max(2rem,env(safe-area-inset-left))] lg:pr-[max(2rem,env(safe-area-inset-right))] font-sans antialiased">
-    <div class="max-w-md w-full text-center bg-white rounded-xl overflow-hidden shadow-[0_14px_32px_-12px_rgba(0,65,41,0.28)]">
+    <div class="max-w-md w-full text-center bg-civic-card rounded-xl overflow-hidden shadow-[0_14px_32px_-12px_rgba(0,65,41,0.28)] dark:shadow-none dark:border dark:border-civic-line">
       <div class="h-1 bg-civic-crimson" aria-hidden="true" />
       <div class="p-6 sm:p-8 space-y-4">
       <!-- Logo -->
@@ -75,7 +95,7 @@ const homeButtonClass = computed(() =>
 
       <!-- Kode Error -->
       <div v-if="error?.statusCode">
-        <p aria-hidden="true" class="font-display text-5xl sm:text-6xl font-bold text-civic-crimson tracking-[-0.025em] leading-none tabular-nums">
+        <p aria-hidden="true" class="font-display text-5xl sm:text-6xl font-bold text-civic-danger tracking-[-0.025em] leading-none tabular-nums">
           {{ error.statusCode }}
         </p>
       </div>
@@ -104,7 +124,7 @@ const homeButtonClass = computed(() =>
           v-if="!is404"
           type="button"
           @click="handleReload"
-          class="inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg text-white bg-civic-emerald hover:bg-civic-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2 transition-colors cursor-pointer"
+          class="inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg text-white bg-civic-emerald hover:bg-civic-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2 transition-colors cursor-pointer"
         >
           Muat Ulang
         </button>
@@ -113,7 +133,7 @@ const homeButtonClass = computed(() =>
           v-else-if="isFromPpid"
           type="button"
           @click="handleDocs"
-          class="inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg text-white bg-civic-emerald hover:bg-civic-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2 transition-colors cursor-pointer"
+          class="inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg text-white bg-civic-emerald hover:bg-civic-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2 transition-colors cursor-pointer"
         >
           <AppIcon name="list-ul" class="mr-2 text-xs" />
           Daftar Dokumen
@@ -132,7 +152,7 @@ const homeButtonClass = computed(() =>
           v-if="is404 && !isFromPpid"
           type="button"
           @click="handleDocs"
-          class="inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg transition-colors cursor-pointer border border-civic-line bg-white text-civic-ink hover:bg-civic-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+          class="inline-flex items-center justify-center min-h-11 px-5 text-sm font-semibold rounded-lg transition-colors cursor-pointer border border-civic-line bg-civic-card text-civic-ink hover:bg-civic-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2"
         >
           <AppIcon name="list-ul" class="mr-2 text-xs" />
           Daftar Dokumen

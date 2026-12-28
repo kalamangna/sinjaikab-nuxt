@@ -9,7 +9,7 @@
     <span
       v-for="item in parsedTypes"
       :key="item"
-      class="inline-block px-2 py-0.5 bg-civic-variant text-civic-emerald text-[11px] font-medium leading-snug rounded border border-civic-line"
+      class="inline-block px-2 py-0.5 bg-civic-variant text-civic-accent text-[11px] font-medium leading-snug rounded border border-civic-line"
     >
       {{ item }}
     </span>

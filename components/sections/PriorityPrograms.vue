@@ -1,7 +1,7 @@
 <template>
   <section
     id="program-prioritas"
-    class="scroll-mt-[calc(4rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+env(safe-area-inset-top))] py-12 md:py-16 bg-civic-emerald text-white border-t border-white/15 print:bg-white print:text-civic-ink print:border-b print:border-civic-line"
+    class="scroll-mt-[calc(4rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+env(safe-area-inset-top))] py-12 md:py-16 bg-civic-band-deep text-white border-t border-white/15 print:bg-white print:text-civic-ink print:border-b print:border-civic-line"
   >
     <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem]">
       <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3.5 mb-7 border-b border-white/25 print:border-civic-line">
@@ -17,7 +17,7 @@
         <div
           v-for="(program, index) in programs"
           :key="program.title"
-          class="bg-civic-forest/70 border border-white/25 print:bg-civic-paper print:border-civic-line rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-6"
+          class="bg-civic-band/80 border border-white/25 print:bg-civic-paper print:border-civic-line rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-6"
           :class="[
             index === programs.length - 1 ? 'min-[360px]:col-span-2 lg:col-span-1' : '',
           ]"

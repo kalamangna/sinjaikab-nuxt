@@ -1,5 +1,8 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  // Hindari gagal resolusi @nuxt/devtools saat npm tidak meng-hoist paket nested di bawah nuxt@3.21.11
+  devtools: { enabled: false },
+
   app: {
     baseURL: "/",
   },
@@ -14,7 +17,7 @@ export default defineNuxtConfig({
     },
   },
 
-  css: ["~/assets/css/fonts.css"],
+  css: ["~/assets/css/fonts.css", "~/assets/css/theme.css"],
 
   modules: ["@nuxtjs/tailwindcss", "@vercel/analytics"],
 

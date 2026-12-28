@@ -67,7 +67,7 @@ withDefaults(
     :class="sky === 'paper' ? 'bg-civic-paper' : 'bg-civic-surface'"
   >
     <div class="relative w-full flex justify-center md:justify-end">
-      <div class="absolute inset-x-0 bottom-0 h-[23.85%] bg-civic-sage-light" />
+      <div class="absolute inset-x-0 bottom-0 h-[23.85%] bg-civic-sage-light dark:bg-civic-forest" />
       <div class="absolute inset-x-0 bottom-0 h-[16.15%] bg-civic-line/75" />
       <div class="absolute inset-x-0 bottom-0 h-[15%] bg-civic-ink-soft" />
       <UiHeritageVector

@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Header Halaman -->
-    <section class="bg-civic-forest text-white border-b-2 border-civic-gold-accent print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))] pb-8 md:pb-12">
+    <section class="bg-civic-band text-white border-b-2 border-civic-gold-accent print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))] pb-8 md:pb-12">
       <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem]">
         <Breadcrumbs
           theme="dark"
@@ -49,10 +49,10 @@
             :aria-pressed="activeTab === tab.value"
             @click="selectTab(tab.value)"
             :class="[
-              'shrink-0 inline-flex items-center gap-1.5 sm:gap-2 min-h-11 [@media(pointer:fine)]:min-h-10 px-3 sm:px-4 rounded-lg border text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2 focus-visible:ring-offset-civic-paper',
+              'shrink-0 inline-flex items-center gap-1.5 sm:gap-2 min-h-11 [@media(pointer:fine)]:min-h-10 px-3 sm:px-4 rounded-lg border text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-civic-paper',
               activeTab === tab.value
                 ? 'bg-civic-emerald border-civic-emerald text-white'
-                : 'bg-white border-civic-line text-civic-ink hover:bg-civic-surface'
+                : 'bg-civic-card border-civic-line text-civic-ink hover:bg-civic-surface'
             ]"
           >
             <span>{{ tab.label }}</span>
@@ -70,7 +70,7 @@
         </div>
 
         <!-- Bilah Filter -->
-        <div class="print:hidden grid grid-cols-1 sm:grid-cols-[1fr_auto] md:grid-cols-12 gap-3 items-center bg-white p-4 sm:p-5 rounded-xl border border-civic-line mb-8 relative z-50">
+        <div class="print:hidden grid grid-cols-1 sm:grid-cols-[1fr_auto] md:grid-cols-12 gap-3 items-center bg-civic-card p-4 sm:p-5 rounded-xl border border-civic-line mb-8 relative z-50">
           <div class="sm:col-span-2 md:col-span-5 lg:col-span-6 min-w-0 relative">
             <label for="opd-wilayah-search" class="sr-only">Cari nama OPD, kecamatan, kelurahan, desa, atau domain</label>
             <input
@@ -79,7 +79,7 @@
               v-model="searchQuery"
               type="text"
               placeholder="Contoh: Bappeda, Sinjai Utara, desa.id"
-              class="w-full h-11 pl-9 pr-11 border border-civic-outline rounded-lg focus:outline-none focus:border-civic-emerald focus:ring-2 focus:ring-civic-emerald focus:ring-offset-1 transition-colors text-base sm:text-sm bg-white text-civic-ink placeholder:text-civic-muted"
+              class="w-full h-11 pl-9 pr-11 border border-civic-outline rounded-lg focus:outline-none focus:border-civic-accent focus:ring-2 focus:ring-civic-accent focus:ring-offset-1 focus:ring-offset-civic-card transition-colors text-base sm:text-sm bg-civic-card text-civic-ink placeholder:text-civic-muted"
             />
             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-civic-muted" aria-hidden="true">
               <AppIcon name="magnifying-glass" class="text-xs" />
@@ -90,7 +90,7 @@
               @click="clearSearch"
               aria-label="Hapus teks pencarian"
               title="Hapus teks pencarian"
-              class="absolute inset-y-0 right-0 min-w-11 flex items-center justify-center text-civic-muted hover:text-civic-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald rounded-r-lg transition-colors"
+              class="absolute inset-y-0 right-0 min-w-11 flex items-center justify-center text-civic-muted hover:text-civic-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-accent rounded-r-lg transition-colors"
             >
               <AppIcon name="xmark" class="text-sm" />
             </button>
@@ -114,7 +114,7 @@
               type="button"
               :disabled="!canReset"
               @click="resetFilters"
-              class="w-full h-11 px-4 bg-civic-surface enabled:hover:bg-civic-variant active:bg-civic-line disabled:opacity-45 disabled:cursor-not-allowed text-civic-ink rounded-lg transition-colors flex items-center justify-center gap-2 font-semibold text-sm whitespace-nowrap border border-civic-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1"
+              class="w-full h-11 px-4 bg-civic-surface enabled:hover:bg-civic-variant active:bg-civic-line disabled:opacity-45 disabled:cursor-not-allowed text-civic-ink rounded-lg transition-colors flex items-center justify-center gap-2 font-semibold text-sm whitespace-nowrap border border-civic-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-1 focus-visible:ring-offset-civic-card"
             >
               <span>Reset Filter</span>
             </button>
@@ -122,7 +122,7 @@
         </div>
 
         <!-- Header Hasil -->
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-2 pb-3 mb-5 border-b-2 border-civic-emerald relative z-10">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-2 pb-3 mb-5 border-b-2 border-civic-accent relative z-10">
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-civic-ink tracking-[-0.015em]">
             Daftar OPD &amp; Wilayah
           </h2>
@@ -132,18 +132,18 @@
         </div>
 
         <!-- Daftar Unit -->
-        <div class="bg-white rounded-xl border border-civic-line overflow-hidden relative z-10">
+        <div class="bg-civic-card rounded-xl border border-civic-line overflow-hidden relative z-10">
           <template v-if="filteredInstitutions.length > 0">
             <!-- Tabel Desktop -->
             <div
               tabindex="0"
               role="region"
               aria-label="Area gulir daftar OPD dan wilayah"
-              class="hidden lg:block overflow-x-auto w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
+              class="hidden lg:block overflow-x-auto w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-accent"
             >
               <table aria-label="Daftar OPD dan wilayah Kabupaten Sinjai" class="w-full bg-transparent table-fixed">
                 <thead>
-                  <tr class="bg-civic-surface border-b-2 border-civic-emerald/80 text-left">
+                  <tr class="bg-civic-surface border-b-2 border-civic-accent/80 text-left">
                     <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-12 xl:w-14 text-center">No</th>
                     <th scope="col" class="py-3.5 px-4 xl:px-5 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase">Nama</th>
                     <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-28 xl:w-32">Kategori</th>
@@ -188,11 +188,11 @@
                         :href="item.website"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="group inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-9 max-w-full text-xs font-mono font-medium text-civic-emerald hover:text-civic-forest hover:underline underline-offset-4 transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1"
+                        class="group inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-9 max-w-full text-xs font-mono font-medium text-civic-accent hover:text-civic-accent-hover hover:underline underline-offset-4 transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-1"
                       >
                         <span class="truncate">{{ formatDomain(item.website) }}</span>
                         <span class="sr-only"> — buka website resmi {{ item.name }} (buka di tab baru)</span>
-                        <AppIcon name="arrow-up-right-from-square" class="text-[10px] shrink-0 text-civic-emerald/75 group-hover:text-civic-forest" />
+                        <AppIcon name="arrow-up-right-from-square" class="text-[10px] shrink-0 text-civic-accent/75 group-hover:text-civic-accent-hover" />
                       </a>
                       <span
                         v-else
@@ -211,7 +211,7 @@
               <div
                 v-for="item in filteredInstitutions"
                 :key="`mob-${item.type}-${item.name}-${item.parentRegion || ''}`"
-                class="bg-white p-4 sm:p-5 flex flex-col justify-between gap-3 break-inside-avoid"
+                class="bg-civic-card p-4 sm:p-5 flex flex-col justify-between gap-3 break-inside-avoid"
               >
                 <div class="space-y-2">
                   <div class="flex items-start justify-between gap-2">
@@ -236,7 +236,7 @@
                     :href="item.website"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="w-full inline-flex items-center justify-between gap-2 min-h-11 px-3.5 rounded-lg bg-civic-surface-low hover:bg-civic-variant active:bg-civic-variant border border-civic-line text-civic-emerald text-xs font-mono font-semibold transition-colors print:min-h-0 print:p-0 print:border-0 print:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1"
+                    class="w-full inline-flex items-center justify-between gap-2 min-h-11 px-3.5 rounded-lg bg-civic-surface-low hover:bg-civic-variant active:bg-civic-variant border border-civic-line text-civic-accent text-xs font-mono font-semibold transition-colors print:min-h-0 print:p-0 print:border-0 print:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-1"
                   >
                     <span class="truncate">{{ formatDomain(item.website) }}</span>
                     <span class="sr-only"> — buka website resmi {{ item.name }} (buka di tab baru)</span>
@@ -271,7 +271,7 @@
             <button
               type="button"
               @click="resetFilters"
-              class="mt-5 inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white rounded-lg text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+              class="mt-5 inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-band text-white rounded-lg text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2"
             >
               Reset Filter
             </button>
@@ -503,7 +503,7 @@ const typeLabel = (type: InstitutionType) => {
 const typeBadgeClass = (type: InstitutionType) => {
   switch (type) {
     case "opd":
-      return "bg-civic-variant text-civic-emerald border-civic-line";
+      return "bg-civic-variant text-civic-accent border-civic-line";
     case "kecamatan":
       return "bg-civic-surface-low text-civic-gold border-civic-gold-accent/40";
     case "kelurahan":

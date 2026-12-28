@@ -1,6 +1,6 @@
 <template>
   <div>
-    <section class="bg-civic-forest text-white border-b-2 border-civic-gold-accent print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))] pb-8 md:pb-12">
+    <section class="bg-civic-band text-white border-b-2 border-civic-gold-accent print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))] pb-8 md:pb-12">
       <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem]">
         <Breadcrumbs
           theme="dark"
@@ -28,7 +28,7 @@
             <UiPageToc :items="tocItems" aria-label="Daftar isi profil daerah" collapsible />
           </div>
 
-          <article class="lg:col-span-8 bg-white rounded-xl border border-civic-line p-5 sm:p-8 md:p-10 print:border-0 print:p-0 print:rounded-none">
+          <article class="lg:col-span-8 bg-civic-card rounded-xl border border-civic-line p-5 sm:p-8 md:p-10 print:border-0 print:p-0 print:rounded-none">
             <div class="space-y-10 text-sm sm:text-base text-civic-ink leading-relaxed">
               <!-- Sekilas Daerah -->
               <section
@@ -42,7 +42,7 @@
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-px bg-civic-line border border-civic-line rounded-xl overflow-hidden">
                   <div v-for="stat in quickStats" :key="stat.label" class="bg-civic-surface-low print:bg-white px-3 py-3.5 sm:px-4">
-                    <p class="font-mono font-semibold text-base min-[360px]:text-lg sm:text-xl text-civic-emerald tabular-nums leading-tight whitespace-nowrap">
+                    <p class="font-mono font-semibold text-base min-[360px]:text-lg sm:text-xl text-civic-accent tabular-nums leading-tight whitespace-nowrap">
                       {{ stat.value }}<span v-if="stat.unit" class="text-xs font-sans font-medium text-civic-muted ml-1">{{ stat.unit }}</span>
                     </p>
                     <p class="text-xs text-civic-muted mt-1 leading-snug">
@@ -127,7 +127,7 @@
                     <table class="w-full text-[13px] sm:text-sm text-left border-collapse">
                       <caption class="sr-only">Jumlah kelurahan dan desa per kecamatan di Kabupaten Sinjai</caption>
                       <thead>
-                        <tr class="bg-civic-surface print:bg-white border-b-2 border-civic-emerald/80 text-civic-ink">
+                        <tr class="bg-civic-surface print:bg-white border-b-2 border-civic-accent/80 text-civic-ink">
                           <th scope="col" class="px-2.5 sm:px-4 py-2.5 font-semibold">Kecamatan</th>
                           <th scope="col" class="px-2 sm:px-3 py-2.5 font-semibold text-right whitespace-nowrap">
                             <span aria-hidden="true" class="sm:hidden">Kel.</span>
@@ -138,7 +138,7 @@
                         </tr>
                       </thead>
                       <tbody class="divide-y divide-civic-line">
-                        <tr v-for="row in districtSummary" :key="row.name" class="bg-white hover:bg-civic-paper/60 transition-colors">
+                        <tr v-for="row in districtSummary" :key="row.name" class="bg-civic-card hover:bg-civic-paper/60 transition-colors">
                           <th scope="row" class="px-2.5 sm:px-4 py-2.5 font-normal text-civic-ink">
                             {{ row.name }}
                           </th>
@@ -167,7 +167,7 @@
                     Lihat daftar lengkap situs di direktori
                     <NuxtLink
                       to="/opd-wilayah"
-                      class="font-semibold text-civic-emerald hover:text-civic-forest underline underline-offset-4 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+                      class="font-semibold text-civic-accent hover:text-civic-accent-hover underline underline-offset-4 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2"
                     >
                       OPD &amp; Wilayah
                     </NuxtLink>.
@@ -228,7 +228,7 @@
                   <div
                     v-for="leader in leaders"
                     :key="leader.role"
-                    class="p-4 sm:p-5 bg-white flex flex-col gap-1.5 print:break-inside-avoid"
+                    class="p-4 sm:p-5 bg-civic-card flex flex-col gap-1.5 print:break-inside-avoid"
                   >
                     <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <h3 class="font-sans text-sm sm:text-base font-bold text-civic-ink">
@@ -238,7 +238,7 @@
                         {{ leader.period }}
                       </span>
                     </div>
-                    <p class="text-xs font-semibold uppercase tracking-[0.06em] text-civic-emerald">
+                    <p class="text-xs font-semibold uppercase tracking-[0.06em] text-civic-accent">
                       {{ leader.role }}
                     </p>
                     <p class="text-sm text-civic-muted leading-relaxed mt-0.5 max-w-[68ch] print:max-w-none">
@@ -248,7 +248,7 @@
                       :href="leader.ppidUrl"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="group print:hidden mt-1 inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-0 self-start text-xs font-semibold text-civic-emerald hover:text-civic-forest underline underline-offset-4 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+                      class="group print:hidden mt-1 inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-0 self-start text-xs font-semibold text-civic-accent hover:text-civic-accent-hover underline underline-offset-4 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2"
                     >
                       <span>Profil lengkap di PPID<span class="sr-only"> untuk {{ leader.role }} (buka di tab baru)</span></span>
                       <AppIcon name="arrow-up-right-from-square" class="text-[10px] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
@@ -269,43 +269,43 @@
             <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-1 gap-3 sm:gap-4">
               <NuxtLink
                 to="/#visi-misi"
-                class="group bg-white rounded-xl border border-civic-line hover:border-civic-emerald p-4 sm:p-5 flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+                class="group bg-civic-card rounded-xl border border-civic-line hover:border-civic-accent p-4 sm:p-5 flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2"
               >
                 <div class="min-w-0">
                   <p class="text-xs font-medium text-civic-muted">Arah pembangunan</p>
-                  <p class="font-sans text-sm font-semibold text-civic-ink group-hover:text-civic-emerald leading-snug mt-0.5">
+                  <p class="font-sans text-sm font-semibold text-civic-ink group-hover:text-civic-accent leading-snug mt-0.5">
                     Visi &amp; Misi 2025–2030
                   </p>
                 </div>
-                <AppIcon name="arrow-right" class="text-xs text-civic-emerald shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
+                <AppIcon name="arrow-right" class="text-xs text-civic-accent shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
               </NuxtLink>
 
               <NuxtLink
                 to="/opd-wilayah"
-                class="group bg-white rounded-xl border border-civic-line hover:border-civic-emerald p-4 sm:p-5 flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+                class="group bg-civic-card rounded-xl border border-civic-line hover:border-civic-accent p-4 sm:p-5 flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2"
               >
                 <div class="min-w-0">
                   <p class="text-xs font-medium text-civic-muted">Direktori resmi</p>
-                  <p class="font-sans text-sm font-semibold text-civic-ink group-hover:text-civic-emerald leading-snug mt-0.5">
+                  <p class="font-sans text-sm font-semibold text-civic-ink group-hover:text-civic-accent leading-snug mt-0.5">
                     OPD &amp; Wilayah ({{ totalOpd }} OPD, {{ totalKecamatan }} Kecamatan)
                   </p>
                 </div>
-                <AppIcon name="arrow-right" class="text-xs text-civic-emerald shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
+                <AppIcon name="arrow-right" class="text-xs text-civic-accent shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
               </NuxtLink>
 
               <a
                 href="https://ppid.sinjaikab.go.id/profil/ppid"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group bg-white rounded-xl border border-civic-line hover:border-civic-emerald p-4 sm:p-5 flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+                class="group bg-civic-card rounded-xl border border-civic-line hover:border-civic-accent p-4 sm:p-5 flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2"
               >
                 <div class="min-w-0">
                   <p class="text-xs font-medium text-civic-muted">Keterbukaan informasi</p>
-                  <p class="font-sans text-sm font-semibold text-civic-ink group-hover:text-civic-emerald leading-snug mt-0.5">
+                  <p class="font-sans text-sm font-semibold text-civic-ink group-hover:text-civic-accent leading-snug mt-0.5">
                     Profil PPID Kabupaten Sinjai<span class="sr-only"> (buka di tab baru)</span>
                   </p>
                 </div>
-                <AppIcon name="arrow-up-right-from-square" class="text-xs text-civic-emerald shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
+                <AppIcon name="arrow-up-right-from-square" class="text-xs text-civic-accent shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
               </a>
             </div>
           </aside>

@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Header Halaman -->
-    <section class="bg-civic-forest text-white border-b-2 border-civic-gold-accent print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))] pb-8 md:pb-12">
+    <section class="bg-civic-band text-white border-b-2 border-civic-gold-accent print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))] pb-8 md:pb-12">
       <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem]">
         <Breadcrumbs
           theme="dark"
@@ -39,25 +39,25 @@
                  aria-live="polite"
                  :class="[
                    'mb-6 px-4 py-3.5 rounded-xl flex items-start border',
-                   notification.type === 'red' ? 'bg-civic-crimson/5 border-civic-crimson/25 text-civic-crimson' : 'bg-civic-variant border-civic-line text-civic-emerald'
+                   notification.type === 'red' ? 'bg-civic-danger/10 border-civic-danger/35 text-civic-danger' : 'bg-civic-variant border-civic-line text-civic-accent'
                  ]">
                 <div class="flex-shrink-0 mt-0.5">
-                    <AppIcon :name="notification.type === 'red' ? 'circle-exclamation' : 'circle-check'" :class="notification.type === 'red' ? 'text-civic-crimson text-base' : 'text-civic-emerald text-base'" />
+                    <AppIcon :name="notification.type === 'red' ? 'circle-exclamation' : 'circle-check'" :class="notification.type === 'red' ? 'text-civic-danger text-base' : 'text-civic-accent text-base'" />
                 </div>
                 <div class="ml-3 flex-1">
-                    <p class="text-sm font-semibold" :class="notification.type === 'red' ? 'text-civic-crimson' : 'text-civic-emerald'">
+                    <p class="text-sm font-semibold" :class="notification.type === 'red' ? 'text-civic-danger' : 'text-civic-accent'">
                         {{ notification.type === 'red' ? 'Perhatian' : 'Berhasil' }}
                     </p>
                     <p class="mt-0.5 text-sm text-civic-ink">{{ notification.message }}</p>
                 </div>
-                <button type="button" @click="notification.message = ''" aria-label="Tutup notifikasi" class="ml-auto -mr-2 -my-2 min-w-11 min-h-11 flex items-center justify-center text-civic-muted hover:text-civic-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald rounded">
+                <button type="button" @click="notification.message = ''" aria-label="Tutup notifikasi" class="ml-auto -mr-2 -my-2 min-w-11 min-h-11 flex items-center justify-center text-civic-muted hover:text-civic-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent rounded">
                     <AppIcon name="xmark" class="text-sm" />
                 </button>
             </div>
 
             <!-- Bilah Filter -->
-            <div class="print:hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center bg-white p-4 sm:p-5 rounded-xl border border-civic-line mb-8 relative z-50">
-                    <div class="lg:col-span-3 min-w-0 relative" style="z-index: 50;">
+            <div class="print:hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center bg-civic-card p-4 sm:p-5 rounded-xl border border-civic-line mb-8 relative z-50">
+                    <div class="lg:col-span-3 min-w-0 relative z-10 focus-within:z-50 has-[.custom-select-open]:z-50">
                         <CustomSelect 
                             v-model="filters.kategori" 
                             :options="kategoriOptions" 
@@ -70,7 +70,7 @@
                         />
                     </div>
                     
-                    <div class="lg:col-span-3 min-w-0 relative" style="z-index: 49;">
+                    <div class="lg:col-span-3 min-w-0 relative z-10 focus-within:z-50 has-[.custom-select-open]:z-50">
                         <CustomSelect 
                             v-model="filters.jenis_dokumen" 
                             :options="jenisDokumenOptions" 
@@ -83,7 +83,7 @@
                         />
                     </div>
 
-                    <div class="lg:col-span-2 min-w-0 relative" style="z-index: 48;">
+                    <div class="lg:col-span-2 min-w-0 relative z-10 focus-within:z-50 has-[.custom-select-open]:z-50">
                         <CustomSelect 
                             v-model="filters.tahun" 
                             :options="tahunOptions" 
@@ -97,7 +97,7 @@
                         />
                     </div>
 
-                    <div class="lg:col-span-3 min-w-0 relative" style="z-index: 47;">
+                    <div class="lg:col-span-3 min-w-0 relative z-10">
                         <div class="relative">
                             <input 
                                 ref="searchInputRef"
@@ -107,7 +107,7 @@
                                 @keydown.enter.prevent="submitSearchNow"
                                 aria-label="Cari dokumen"
                                 placeholder="Cari judul dokumen" 
-                                class="w-full h-11 pl-9 pr-11 border border-civic-outline rounded-lg focus:outline-none focus:border-civic-emerald focus:ring-2 focus:ring-civic-emerald focus:ring-offset-1 transition-colors text-base sm:text-sm bg-white text-civic-ink placeholder:text-civic-muted"
+                                class="w-full h-11 pl-9 pr-11 border border-civic-outline rounded-lg focus:outline-none focus:border-civic-accent focus:ring-2 focus:ring-civic-accent focus:ring-offset-1 focus:ring-offset-civic-card transition-colors text-base sm:text-sm bg-civic-card text-civic-ink placeholder:text-civic-muted"
                             >
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-civic-muted">
                                 <AppIcon name="magnifying-glass" class="text-xs" />
@@ -116,11 +116,11 @@
                                 v-if="filters.search" 
                                 @click="clearSearch" 
                                 type="button" 
-                                class="absolute inset-y-0 right-0 min-w-11 flex items-center justify-center text-civic-muted hover:text-civic-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald rounded-r-lg transition-colors"
+                                class="absolute inset-y-0 right-0 min-w-11 flex items-center justify-center text-civic-muted hover:text-civic-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-accent rounded-r-lg transition-colors"
                                 title="Hapus teks pencarian"
                                 aria-label="Hapus teks pencarian"
                             >
-                                <AppIcon name="circle-xmark" class="text-sm" />
+                                <AppIcon name="xmark" class="text-sm" />
                             </button>
                         </div>
                     </div>
@@ -130,7 +130,7 @@
                             type="button"
                             :disabled="!canReset"
                             @click="resetFilters()"
-                            class="w-full h-11 px-4 lg:px-2 bg-civic-surface enabled:hover:bg-civic-variant active:bg-civic-line disabled:opacity-45 disabled:cursor-not-allowed text-civic-ink rounded-lg transition-colors flex items-center justify-center gap-2 lg:gap-0 xl:gap-1.5 font-semibold text-sm whitespace-nowrap border border-civic-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1"
+                            class="w-full h-11 px-4 lg:px-2 bg-civic-surface enabled:hover:bg-civic-variant active:bg-civic-line disabled:opacity-45 disabled:cursor-not-allowed text-civic-ink rounded-lg transition-colors flex items-center justify-center gap-2 lg:gap-0 xl:gap-1.5 font-semibold text-sm whitespace-nowrap border border-civic-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-1 focus-visible:ring-offset-civic-card"
                             title="Reset Filter"
                             aria-label="Reset filter"
                         >
@@ -140,7 +140,7 @@
                     </div>
             </div>
 
-            <div id="daftar-dokumen" class="scroll-mt-[calc(4rem+1rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+1rem+env(safe-area-inset-top))] flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-2 pb-3 mb-5 border-b-2 border-civic-emerald relative z-10">
+            <div id="daftar-dokumen" class="scroll-mt-[calc(4rem+1rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+1rem+env(safe-area-inset-top))] flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-2 pb-3 mb-5 border-b-2 border-civic-accent relative z-10">
                 <div class="flex items-center gap-3">
                     <h2 class="font-display text-2xl sm:text-3xl font-bold text-civic-ink tracking-[-0.015em]">Daftar Dokumen</h2>
                 </div>
@@ -151,19 +151,19 @@
             </div>
 
             <!-- Daftar Dokumen -->
-            <div class="bg-white rounded-xl border border-civic-line overflow-hidden relative min-h-[380px]" style="z-index: 10;" :aria-busy="isLoading ? 'true' : 'false'">
+            <div class="bg-civic-card rounded-xl border border-civic-line overflow-hidden relative min-h-[380px]" style="z-index: 10;" :aria-busy="isLoading ? 'true' : 'false'">
                     <!-- Overlay Loading -->
-                    <div v-if="isLoading && items.length > 0" role="status" aria-live="polite" class="absolute inset-0 z-50 flex flex-col items-center justify-center bg-white/80 rounded-xl">
-                        <AppIcon name="circle-notch" class="animate-spin motion-reduce:animate-none text-3xl text-civic-emerald mb-2.5" />
+                    <div v-if="isLoading && items.length > 0" role="status" aria-live="polite" class="absolute inset-0 z-50 flex flex-col items-center justify-center bg-civic-card/80 rounded-xl">
+                        <AppIcon name="circle-notch" class="animate-spin motion-reduce:animate-none text-3xl text-civic-accent mb-2.5" />
                         <p class="text-civic-ink font-semibold text-sm">Memuat dokumen...</p>
                     </div>
 
                     <!-- KONDISI 1: DATA DOKUMEN ADA -->
                     <template v-if="items.length > 0">
-                        <div tabindex="0" role="region" aria-label="Daftar dokumen informasi publik" class="hidden lg:block overflow-x-auto relative z-10 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald">
+                        <div tabindex="0" role="region" aria-label="Daftar dokumen informasi publik" class="hidden lg:block overflow-x-auto relative z-10 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-accent">
                             <table aria-label="Daftar dokumen informasi publik" class="w-full bg-transparent table-fixed">
                                 <thead>
-                                    <tr class="bg-civic-surface border-b-2 border-civic-emerald/80 text-left">
+                                    <tr class="bg-civic-surface border-b-2 border-civic-accent/80 text-left">
                                         <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-12 xl:w-14 text-center">No</th>
                                         <th scope="col" class="py-3.5 px-4 xl:px-5 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase">Judul Dokumen</th>
                                         <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-52 xl:w-64 3xl:w-72">Kategori &amp; Jenis</th>
@@ -178,7 +178,7 @@
                                             {{ String((currentPage - 1) * Number(filters.per_page) + index + 1).padStart(2, '0') }}
                                         </td>
                                         <td class="py-4 px-4 xl:px-5 whitespace-normal align-middle">
-                                            <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="block text-sm lg:text-[15px] font-semibold text-civic-ink hover:text-civic-emerald transition-colors leading-snug rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald">
+                                            <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="block text-sm lg:text-[15px] font-semibold text-civic-ink hover:text-civic-accent transition-colors leading-snug rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent">
                                                 {{ dokumen.judul }}
                                             </NuxtLink>
                                         </td>
@@ -196,7 +196,7 @@
                                             </span>
                                         </td>
                                         <td class="print:hidden py-4 px-3 xl:px-4 text-center align-middle">
-                                            <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="inline-flex items-center justify-center w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 bg-white hover:bg-civic-emerald text-civic-ink hover:text-white border border-civic-line hover:border-civic-emerald rounded-lg text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">
+                                            <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="inline-flex items-center justify-center w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 bg-civic-card hover:bg-civic-emerald text-civic-ink hover:text-white border border-civic-line hover:border-civic-accent rounded-lg text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-1" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">
                                                 <AppIcon name="eye" />
                                             </NuxtLink>
                                         </td>
@@ -206,9 +206,9 @@
                         </div>
           
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:hidden relative z-10 gap-px bg-civic-line">
-                            <div v-for="dokumen in items" :key="'mob-'+dokumen.id" class="bg-white p-4 sm:p-5 flex flex-col justify-between gap-3">
+                            <div v-for="dokumen in items" :key="'mob-'+dokumen.id" class="bg-civic-card p-4 sm:p-5 flex flex-col justify-between gap-3">
                                 <div class="space-y-2.5">
-                                    <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="block text-sm sm:text-base font-semibold text-civic-ink hover:text-civic-emerald transition-colors leading-snug rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald">
+                                    <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="block text-sm sm:text-base font-semibold text-civic-ink hover:text-civic-accent transition-colors leading-snug rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent">
                                         {{ dokumen.judul }}
                                     </NuxtLink>
               
@@ -223,7 +223,7 @@
                                     <span class="text-[11px] font-medium text-civic-muted tabular-nums">
                                         {{ formatDate(dokumen.published_at || dokumen.created_at) }}
                                     </span>
-                                    <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="print:hidden inline-flex items-center justify-center min-h-11 px-4 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest text-white rounded-lg text-xs font-semibold transition-colors gap-1.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">
+                                    <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="print:hidden inline-flex items-center justify-center min-h-11 px-4 bg-civic-emerald hover:bg-civic-band active:bg-civic-forest text-white rounded-lg text-xs font-semibold transition-colors gap-1.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">
                                         <AppIcon name="eye" class="text-[11px]" />
                                         <span>Lihat Detail</span>
                                     </NuxtLink>
@@ -239,7 +239,7 @@
                         <div aria-hidden="true" class="hidden lg:block overflow-x-auto relative z-10 w-full">
                             <table aria-label="Daftar dokumen informasi publik" class="w-full bg-transparent table-fixed">
                                 <thead>
-                                    <tr class="bg-civic-surface border-b-2 border-civic-emerald/80 text-left">
+                                    <tr class="bg-civic-surface border-b-2 border-civic-accent/80 text-left">
                                         <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-12 xl:w-14 text-center">No</th>
                                         <th class="py-3.5 px-4 xl:px-5 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase">Judul Dokumen</th>
                                         <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-52 xl:w-64 3xl:w-72">Kategori &amp; Jenis</th>
@@ -263,7 +263,7 @@
 
                         <!-- Skeleton Mobile Cards -->
                         <div aria-hidden="true" class="grid grid-cols-1 md:grid-cols-2 lg:hidden relative z-10 gap-px bg-civic-line">
-                            <div v-for="n in 4" :key="'skel-mob-' + n" class="bg-white p-5 space-y-3 animate-pulse motion-reduce:animate-none">
+                            <div v-for="n in 4" :key="'skel-mob-' + n" class="bg-civic-card p-5 space-y-3 animate-pulse motion-reduce:animate-none">
                                 <div class="h-4 bg-civic-surface rounded w-4/5"></div>
                                 <div class="h-3 bg-civic-surface rounded w-1/3"></div>
                                 <div class="flex gap-2">
@@ -294,7 +294,7 @@
                                 v-if="hasActiveFilters"
                                 type="button"
                                 @click="resetFilters(true)"
-                                class="mt-5 inline-flex items-center justify-center gap-2 min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+                                class="mt-5 inline-flex items-center justify-center gap-2 min-h-11 px-5 bg-civic-emerald hover:bg-civic-band text-white rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2"
                             >
                                 <AppIcon name="rotate-left" class="text-xs" />
                                 <span>Reset Filter</span>
@@ -309,7 +309,7 @@
                                 type="button"
                                 @click="changePage(currentPage - 1)" 
                                 :disabled="currentPage === 1" 
-                                class="w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 flex items-center justify-center rounded-lg border border-civic-line bg-white text-xs font-semibold text-civic-ink hover:bg-civic-surface disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2 focus-visible:ring-offset-civic-paper"
+                                class="w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 flex items-center justify-center rounded-lg border border-civic-line bg-civic-card text-xs font-semibold text-civic-ink hover:bg-civic-surface disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-civic-paper"
                                 title="Halaman Sebelumnya"
                                 aria-label="Halaman Sebelumnya"
                             >
@@ -329,10 +329,10 @@
                                     type="button"
                                     @click="changePage(page)" 
                                     :class="[
-                                        'w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 flex items-center justify-center font-mono text-xs sm:text-sm font-semibold tabular-nums rounded-lg border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2 focus-visible:ring-offset-civic-paper', 
+                                        'w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 flex items-center justify-center font-mono text-xs sm:text-sm font-semibold tabular-nums rounded-lg border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-civic-paper', 
                                         page === currentPage 
                                             ? 'bg-civic-emerald border-civic-emerald text-white' 
-                                            : 'bg-white border-civic-line text-civic-ink hover:bg-civic-surface'
+                                            : 'bg-civic-card border-civic-line text-civic-ink hover:bg-civic-surface'
                                     ]"
                                     :title="'Halaman ' + page"
                                     :aria-label="'Halaman ' + page"
@@ -346,7 +346,7 @@
                                 type="button"
                                 @click="changePage(currentPage + 1)" 
                                 :disabled="currentPage === lastPage" 
-                                class="w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 flex items-center justify-center rounded-lg border border-civic-line bg-white text-xs font-semibold text-civic-ink hover:bg-civic-surface disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2 focus-visible:ring-offset-civic-paper"
+                                class="w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 flex items-center justify-center rounded-lg border border-civic-line bg-civic-card text-xs font-semibold text-civic-ink hover:bg-civic-surface disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-civic-paper"
                                 title="Halaman Selanjutnya"
                                 aria-label="Halaman Selanjutnya"
                             >

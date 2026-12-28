@@ -1,7 +1,7 @@
 <template>
   <div class="inline-flex items-center gap-2 min-[360px]:gap-3">
     <div
-      class="bg-civic-paper p-1 rounded-lg shrink-0"
+      class="bg-civic-logo-bg p-1 rounded-lg shrink-0"
       :class="variant === 'light' ? 'border border-civic-line' : ''"
     >
       <picture>
@@ -26,7 +26,7 @@
       </span>
       <span
         class="text-[11px] font-semibold uppercase tracking-[0.1em] min-[360px]:tracking-[0.12em] leading-tight mt-0.5 whitespace-nowrap"
-        :class="variant === 'dark' ? 'text-civic-gold-accent' : 'text-civic-emerald'"
+        :class="variant === 'dark' ? 'text-civic-gold-accent' : 'text-civic-accent'"
       >
         Portal Resmi
       </span>

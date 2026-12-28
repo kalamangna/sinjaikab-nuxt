@@ -10,20 +10,20 @@
         aria-haspopup="listbox"
         :aria-expanded="open ? 'true' : 'false'"
         :aria-controls="open ? listboxId : undefined"
-        class="relative w-full min-w-0 h-11 flex items-center border rounded-lg pl-3.5 pr-10 text-left text-sm transition-colors duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1"
-        :class="disabled ? 'bg-civic-surface border-civic-line cursor-not-allowed opacity-70' : open ? 'bg-white border-civic-emerald cursor-pointer' : 'bg-white border-civic-outline cursor-pointer hover:border-civic-emerald focus:border-civic-emerald'">
+        class="relative w-full min-w-0 h-11 flex items-center border rounded-lg pl-3.5 pr-10 text-left text-sm transition-colors duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-1 focus-visible:ring-offset-civic-card"
+        :class="disabled ? 'bg-civic-surface-low border-civic-line cursor-not-allowed opacity-60' : open ? 'bg-civic-card border-civic-accent cursor-pointer' : 'bg-civic-card border-civic-outline cursor-pointer hover:border-civic-accent focus:border-civic-accent'">
         
         <span class="flex items-center w-full min-w-0">
             <span class="block truncate w-full transition-colors duration-200" 
-                  :class="hasActiveValue ? 'text-civic-emerald font-semibold' : 'text-civic-ink font-medium'"
+                  :class="hasActiveValue ? 'text-civic-accent font-semibold' : 'text-civic-ink font-medium'"
                   :title="displayLabel">
                   {{ displayLabel }}
             </span>
         </span>
         
         <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-            <svg class="h-4 w-4 text-civic-muted group-hover:text-civic-emerald transition-[transform,color] duration-200 motion-reduce:transition-none" 
-                 :class="open ? 'rotate-180 text-civic-emerald' : ''" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">
+            <svg class="h-4 w-4 text-civic-muted group-hover:text-civic-accent transition-[transform,color] duration-200 motion-reduce:transition-none" 
+                 :class="open ? 'rotate-180 text-civic-accent' : ''" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">
                 <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
             </svg>
         </span>
@@ -40,12 +40,12 @@
     >
       <div v-if="open"
           @keydown="handleMenuKeydown"
-          class="absolute mt-1.5 w-full rounded-lg bg-white shadow-lg z-[9999] border border-civic-line overflow-hidden outline-none focus:outline-none">
+          class="absolute mt-1.5 w-full rounded-lg bg-civic-card shadow-lg z-[9999] border border-civic-line overflow-hidden outline-none focus:outline-none">
 
           <div v-if="displaySearch" class="p-2 bg-civic-paper border-b border-civic-line">
               <div class="relative">
                   <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <AppIcon name="magnifying-glass" class="text-civic-emerald text-xs" />
+                      <AppIcon name="magnifying-glass" class="text-civic-accent text-xs" />
                   </div>
                   <input ref="searchInputRef"
                       type="text" 
@@ -60,7 +60,7 @@
                       :aria-activedescendant="activeOptionId"
                       aria-label="Cari opsi"
                       placeholder="Ketik kata kunci" 
-                      class="w-full min-h-11 [@media(pointer:fine)]:min-h-9 pl-9 pr-3 text-base sm:text-sm border border-civic-outline rounded-md focus:outline-none focus:border-civic-emerald focus:ring-2 focus:ring-civic-emerald focus:ring-offset-1 focus:ring-offset-civic-paper transition-colors bg-white text-civic-ink placeholder:text-civic-muted">
+                      class="w-full min-h-11 [@media(pointer:fine)]:min-h-9 pl-9 pr-3 text-base sm:text-sm border border-civic-outline rounded-md focus:outline-none focus:border-civic-accent focus:ring-2 focus:ring-civic-accent focus:ring-offset-1 focus:ring-offset-civic-paper transition-colors bg-civic-card text-civic-ink placeholder:text-civic-muted">
               </div>
           </div>
 
@@ -83,7 +83,7 @@
                     index === activeIndex
                       ? 'bg-civic-emerald text-white'
                       : String(modelValue) === String(item.value)
-                        ? 'bg-civic-variant text-civic-emerald'
+                        ? 'bg-civic-variant text-civic-accent'
                         : 'text-civic-ink'
                   ]">
                   
@@ -91,7 +91,7 @@
 
                   <span v-if="String(modelValue) === String(item.value)" 
                         class="absolute inset-y-0 right-0 flex items-center pr-3 transition-colors duration-150"
-                        :class="index === activeIndex ? 'text-white' : 'text-civic-emerald'">
+                        :class="index === activeIndex ? 'text-white' : 'text-civic-accent'">
                       <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">
                           <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                       </svg>

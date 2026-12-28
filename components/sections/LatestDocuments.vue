@@ -8,7 +8,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 2xl:gap-12 items-start">
         <!-- Kiri: Berita & Pengumuman Resmi (API Humas Sinjai) -->
         <div class="lg:col-span-7 flex flex-col gap-6">
-          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-3.5 border-b-2 border-civic-emerald">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-3.5 border-b-2 border-civic-accent">
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
               Berita Terbaru
             </h2>
@@ -16,7 +16,7 @@
               href="https://humas.sinjaikab.go.id/"
               target="_blank"
               rel="noopener noreferrer"
-              class="print:hidden inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-9 text-sm font-semibold text-civic-emerald hover:text-civic-forest transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+              class="print:hidden inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-9 text-sm font-semibold text-civic-accent hover:text-civic-accent-hover transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2"
             >
               <span>Semua Berita<span class="sr-only"> (buka di tab baru)</span></span>
               <AppIcon name="arrow-up-right-from-square" class="text-[11px]" />
@@ -29,7 +29,7 @@
               :href="featuredNews.link"
               target="_blank"
               rel="noopener noreferrer"
-              class="group md:col-span-6 flex flex-col overflow-hidden rounded-xl bg-white border border-civic-line hover:border-civic-emerald active:bg-civic-surface active:border-civic-emerald transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+              class="group md:col-span-6 flex flex-col overflow-hidden rounded-xl bg-civic-card border border-civic-line hover:border-civic-accent active:bg-civic-surface active:border-civic-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2"
             >
               <div class="aspect-[16/10] bg-civic-surface border-b border-civic-line overflow-hidden">
                 <img
@@ -43,7 +43,7 @@
                   decoding="async"
                   referrerpolicy="no-referrer"
                 />
-                <div v-else class="w-full h-full flex items-center justify-center text-civic-emerald/60">
+                <div v-else class="w-full h-full flex items-center justify-center text-civic-accent/60">
                   <AppIcon name="newspaper" class="text-2xl" />
                 </div>
               </div>
@@ -56,14 +56,14 @@
                   >
                     {{ formatDate(featuredNews.pubDate) }}
                   </time>
-                  <h3 class="font-display font-bold text-2xl sm:text-[1.65rem] text-civic-ink group-hover:text-civic-emerald leading-[1.2] tracking-[-0.015em] text-pretty transition-colors">
+                  <h3 class="font-display font-bold text-2xl sm:text-[1.65rem] text-civic-ink group-hover:text-civic-accent leading-[1.2] tracking-[-0.015em] text-pretty transition-colors">
                     {{ featuredNews.title }}
                   </h3>
                   <p v-if="featuredNews.description" class="text-[13px] sm:text-sm text-civic-muted leading-relaxed line-clamp-3">
                     {{ featuredNews.description }}
                   </p>
                 </div>
-                <span class="text-sm font-semibold text-civic-emerald inline-flex items-center gap-1.5">
+                <span class="text-sm font-semibold text-civic-accent inline-flex items-center gap-1.5">
                   <span>Baca Berita<span class="sr-only"> (buka di tab baru)</span></span>
                   <AppIcon name="arrow-up-right-from-square" class="text-[11px]" />
                 </span>
@@ -77,7 +77,7 @@
                 :href="item.link"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group flex-1 py-4 px-2 hover:bg-civic-surface-low active:bg-civic-surface transition-colors flex items-center gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
+                class="group flex-1 py-4 px-2 hover:bg-civic-surface-low active:bg-civic-surface transition-colors flex items-center gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-accent"
               >
                 <div class="min-w-0 flex-1 flex flex-col justify-center gap-1.5">
                   <time
@@ -87,7 +87,7 @@
                   >
                     {{ formatDate(item.pubDate) }}
                   </time>
-                  <h3 class="font-sans font-semibold text-sm sm:text-[15px] text-civic-ink group-hover:text-civic-emerald leading-snug text-pretty transition-colors">
+                  <h3 class="font-sans font-semibold text-sm sm:text-[15px] text-civic-ink group-hover:text-civic-accent leading-snug text-pretty transition-colors">
                     {{ item.title }}<span class="sr-only"> (buka di tab baru)</span>
                   </h3>
                 </div>
@@ -103,7 +103,7 @@
                     decoding="async"
                     referrerpolicy="no-referrer"
                   />
-                  <div v-else class="w-full h-full flex items-center justify-center text-civic-emerald/60">
+                  <div v-else class="w-full h-full flex items-center justify-center text-civic-accent/60">
                     <AppIcon name="newspaper" class="text-sm" />
                   </div>
                 </div>
@@ -113,9 +113,9 @@
 
           <!-- Fallback jika API Humas belum merespons -->
           <div v-else class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-            <article class="md:col-span-6 flex flex-col overflow-hidden rounded-xl bg-white border border-civic-line">
+            <article class="md:col-span-6 flex flex-col overflow-hidden rounded-xl bg-civic-card border border-civic-line">
               <div class="aspect-[16/10] bg-civic-surface border-b border-civic-line flex flex-col items-center justify-center gap-2 px-4 text-center text-civic-muted">
-                <AppIcon name="newspaper" class="text-2xl text-civic-emerald/70" />
+                <AppIcon name="newspaper" class="text-2xl text-civic-accent/70" />
                 <span class="text-xs font-medium">Berita Daerah</span>
               </div>
               <div class="p-5 flex flex-col flex-1 justify-between gap-4">
@@ -131,7 +131,7 @@
                   href="https://humas.sinjaikab.go.id/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="min-h-11 [@media(pointer:fine)]:min-h-9 text-sm font-semibold text-civic-emerald hover:text-civic-forest inline-flex items-center gap-1.5 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
+                  class="min-h-11 [@media(pointer:fine)]:min-h-9 text-sm font-semibold text-civic-accent hover:text-civic-accent-hover inline-flex items-center gap-1.5 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent"
                 >
                   <span>Buka Humas Sinjai<span class="sr-only"> (buka di tab baru)</span></span>
                   <AppIcon name="arrow-up-right-from-square" class="text-[11px]" />
@@ -154,13 +154,13 @@
 
         <!-- Kanan: 4 Dokumen PPID Terbaru (Data Nyata) -->
         <div class="lg:col-span-5 flex flex-col gap-6">
-          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-3.5 border-b-2 border-civic-emerald">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-3.5 border-b-2 border-civic-accent">
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
               Dokumen Terbaru
             </h2>
             <NuxtLink
               to="/informasi"
-              class="print:hidden inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-9 text-sm font-semibold text-civic-emerald hover:text-civic-forest transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+              class="print:hidden inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-9 text-sm font-semibold text-civic-accent hover:text-civic-accent-hover transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2"
             >
               <span>Semua Dokumen</span>
               <AppIcon name="arrow-right" class="text-[11px]" />
@@ -169,13 +169,13 @@
 
           <div
             v-if="latestDocs.length > 0"
-            class="bg-white border border-civic-line rounded-xl divide-y divide-civic-line overflow-hidden"
+            class="bg-civic-card border border-civic-line rounded-xl divide-y divide-civic-line overflow-hidden"
           >
             <NuxtLink
               v-for="doc in latestDocs"
               :key="doc.id || doc.slug"
               :to="`/informasi/${encodeURIComponent(String(doc.slug || doc.id))}`"
-              class="group hover:bg-civic-surface-low active:bg-civic-surface p-4 sm:p-5 flex items-start justify-between gap-4 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
+              class="group hover:bg-civic-surface-low active:bg-civic-surface p-4 sm:p-5 flex items-start justify-between gap-4 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-accent"
             >
               <div class="space-y-1.5 min-w-0">
                 <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -193,19 +193,19 @@
                     {{ formatDate(doc.date) }}
                   </time>
                 </div>
-                <h3 class="font-sans font-semibold text-sm sm:text-[15px] text-civic-ink group-hover:text-civic-emerald leading-snug transition-colors line-clamp-2">
+                <h3 class="font-sans font-semibold text-sm sm:text-[15px] text-civic-ink group-hover:text-civic-accent leading-snug transition-colors line-clamp-2">
                   {{ doc.judul }}
                 </h3>
               </div>
 
-              <span class="shrink-0 self-center text-sm font-semibold text-civic-emerald inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
+              <span class="shrink-0 self-center text-sm font-semibold text-civic-accent inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
                 <span class="sr-only">Lihat detail {{ doc.judul }}</span>
                 <AppIcon name="arrow-right" class="text-xs" />
               </span>
             </NuxtLink>
           </div>
 
-          <p v-else class="p-5 rounded-xl bg-white border border-civic-line text-sm text-civic-muted">
+          <p v-else class="p-5 rounded-xl bg-civic-card border border-civic-line text-sm text-civic-muted">
             Daftar dokumen belum tersedia. Buka halaman Informasi Publik.
           </p>
 
@@ -222,10 +222,10 @@
                 v-for="item in internalTransparencyLinks"
                 :key="item.label"
                 :to="{ path: '/informasi', query: { kategori: item.category } }"
-                class="group min-h-11 px-3.5 py-2.5 bg-white hover:bg-civic-surface-low active:bg-civic-surface flex items-center justify-between gap-2 text-xs font-semibold text-civic-ink hover:text-civic-emerald transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
+                class="group min-h-11 px-3.5 py-2.5 bg-civic-card hover:bg-civic-surface-low active:bg-civic-surface flex items-center justify-between gap-2 text-xs font-semibold text-civic-ink hover:text-civic-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-accent"
               >
                 <span class="leading-snug">{{ item.label }}</span>
-                <AppIcon name="arrow-right" class="text-[10px] text-civic-emerald/75 group-hover:text-civic-emerald shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
+                <AppIcon name="arrow-right" class="text-[10px] text-civic-accent/75 group-hover:text-civic-accent shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
               </NuxtLink>
               <a
                 v-for="item in externalPpidLinks"
@@ -233,10 +233,10 @@
                 :href="item.href"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group min-h-11 px-3.5 py-2.5 bg-white hover:bg-civic-surface-low active:bg-civic-surface flex items-center justify-between gap-2 text-xs font-semibold text-civic-ink hover:text-civic-emerald transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
+                class="group min-h-11 px-3.5 py-2.5 bg-civic-card hover:bg-civic-surface-low active:bg-civic-surface flex items-center justify-between gap-2 text-xs font-semibold text-civic-ink hover:text-civic-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-accent"
               >
                 <span class="leading-snug">{{ item.label }}<span class="sr-only"> (buka di tab baru)</span></span>
-                <AppIcon name="arrow-up-right-from-square" class="text-[10px] text-civic-emerald/75 group-hover:text-civic-emerald shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
+                <AppIcon name="arrow-up-right-from-square" class="text-[10px] text-civic-accent/75 group-hover:text-civic-accent shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
               </a>
             </nav>
           </div>
@@ -253,7 +253,7 @@
             href="https://komdigi.go.id/"
             target="_blank"
             rel="noopener noreferrer"
-            class="group inline-flex items-center gap-1 min-h-11 [@media(pointer:fine)]:min-h-0 text-xs font-semibold text-civic-emerald hover:text-civic-forest transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+            class="group inline-flex items-center gap-1 min-h-11 [@media(pointer:fine)]:min-h-0 text-xs font-semibold text-civic-accent hover:text-civic-accent-hover transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2"
           >
             <span>Kemkomdigi<span class="sr-only"> (buka di tab baru)</span></span>
             <AppIcon name="arrow-up-right-from-square" class="text-[10px] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
@@ -269,13 +269,13 @@
             :href="item.link"
             target="_blank"
             rel="noopener noreferrer"
-            class="group h-full min-h-11 px-4 py-3.5 bg-white hover:bg-civic-surface-low active:bg-civic-surface flex items-start justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
+            class="group h-full min-h-11 px-4 py-3.5 bg-civic-card hover:bg-civic-surface-low active:bg-civic-surface flex items-start justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-accent"
           >
             <div class="min-w-0 space-y-1.5">
               <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
                 <span
                   v-if="item.isHoaxCheck"
-                  class="px-1.5 py-0.5 rounded bg-civic-crimson/10 border border-civic-crimson/30 text-civic-crimson text-[11px] font-semibold uppercase tracking-[0.04em] leading-none"
+                  class="px-1.5 py-0.5 rounded bg-civic-danger/10 border border-civic-danger/40 text-civic-danger text-[11px] font-semibold uppercase tracking-[0.04em] leading-none"
                 >
                   Klarifikasi Hoaks
                 </span>
@@ -287,11 +287,11 @@
                   {{ formatDate(item.pubDate) }}
                 </time>
               </div>
-              <p class="text-xs sm:text-[13px] font-semibold text-civic-ink group-hover:text-civic-emerald leading-snug text-pretty transition-colors">
+              <p class="text-xs sm:text-[13px] font-semibold text-civic-ink group-hover:text-civic-accent leading-snug text-pretty transition-colors">
                 {{ item.title }}<span class="sr-only"> (buka di tab baru)</span>
               </p>
             </div>
-            <AppIcon name="arrow-up-right-from-square" class="mt-0.5 text-[10px] text-civic-emerald/75 group-hover:text-civic-emerald shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
+            <AppIcon name="arrow-up-right-from-square" class="mt-0.5 text-[10px] text-civic-accent/75 group-hover:text-civic-accent shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
           </a>
         </nav>
       </div>

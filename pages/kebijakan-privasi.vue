@@ -1,6 +1,6 @@
 <template>
   <div>
-    <section class="bg-civic-forest text-white border-b-2 border-civic-gold-accent print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))] pb-8 md:pb-12">
+    <section class="bg-civic-band text-white border-b-2 border-civic-gold-accent print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))] pb-8 md:pb-12">
       <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem]">
         <Breadcrumbs
           theme="dark"
@@ -28,7 +28,7 @@
             <UiPageToc :items="tocItems" aria-label="Daftar isi kebijakan privasi" collapsible />
           </div>
 
-          <article class="lg:col-span-8 bg-white rounded-xl border border-civic-line p-5 sm:p-8 md:p-10 print:border-0 print:p-0 print:rounded-none">
+          <article class="lg:col-span-8 bg-civic-card rounded-xl border border-civic-line p-5 sm:p-8 md:p-10 print:border-0 print:p-0 print:rounded-none">
             <p class="font-mono text-xs font-medium text-civic-muted tabular-nums pb-5 mb-6 border-b border-civic-line">
               Diperbarui: 28 Desember 2026
             </p>
@@ -45,7 +45,9 @@
                 <p>
                   Dinas Komunikasi, Informatika dan Persandian (Diskominfo-SP) Kabupaten Sinjai mengelola portal
                   <span class="font-mono text-[0.92em]">sinjaikab.go.id</span>. Anda dapat membaca informasi dan
-                  mengunduh dokumen tanpa akun, formulir pendaftaran, atau unggah berkas.
+                  mengunduh dokumen tanpa akun, formulir pendaftaran, atau unggah berkas. Peramban menyimpan
+                  pilihan mode terang atau gelap di <span class="font-mono text-[0.92em]">localStorage</span>
+                  perangkat Anda tanpa mengirimnya ke server.
                 </p>
               </section>
 
@@ -116,7 +118,7 @@
                   Untuk pertanyaan soal privasi di situs ini, kirim email ke
                   <a
                     href="mailto:info@sinjaikab.go.id"
-                    class="font-semibold text-civic-emerald hover:text-civic-forest underline underline-offset-4 break-words print:text-civic-ink print:no-underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+                    class="font-semibold text-civic-accent hover:text-civic-accent-hover underline underline-offset-4 break-words print:text-civic-ink print:no-underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2"
                   >
                     info@sinjaikab.go.id
                   </a>
@@ -136,15 +138,15 @@
 
             <NuxtLink
               to="/aksesibilitas"
-              class="group bg-white rounded-xl border border-civic-line hover:border-civic-emerald p-5 flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+              class="group bg-civic-card rounded-xl border border-civic-line hover:border-civic-accent p-5 flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2"
             >
               <div class="min-w-0">
                 <p class="text-xs font-medium text-civic-muted">Halaman terkait</p>
-                <p class="font-sans text-sm font-semibold text-civic-ink group-hover:text-civic-emerald leading-snug mt-0.5">
+                <p class="font-sans text-sm font-semibold text-civic-ink group-hover:text-civic-accent leading-snug mt-0.5">
                   Pernyataan Aksesibilitas
                 </p>
               </div>
-              <AppIcon name="arrow-right" class="text-xs text-civic-emerald shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
+              <AppIcon name="arrow-right" class="text-xs text-civic-accent shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
             </NuxtLink>
           </aside>
         </div>

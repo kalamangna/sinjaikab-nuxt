@@ -8,7 +8,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 2xl:gap-12 items-stretch">
         <!-- Kiri: Sinjai dalam Data (Data nyata dari Satu Data & PPID) -->
         <div class="lg:col-span-5 flex flex-col gap-5">
-          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-3.5 border-b-2 border-civic-emerald">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-3.5 border-b-2 border-civic-accent">
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
               Satu Data
             </h2>
@@ -16,7 +16,7 @@
               href="https://satudata.sinjaikab.go.id/"
               target="_blank"
               rel="noopener noreferrer"
-              class="print:hidden inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-9 text-xs sm:text-sm font-semibold text-civic-emerald hover:text-civic-forest transition-colors whitespace-nowrap rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
+              class="print:hidden inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-9 text-xs sm:text-sm font-semibold text-civic-accent hover:text-civic-accent-hover transition-colors whitespace-nowrap rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent"
             >
               <span>Portal Satu Data<span class="sr-only"> (buka di tab baru)</span></span>
               <AppIcon name="arrow-up-right-from-square" class="text-[11px]" />
@@ -24,17 +24,17 @@
           </div>
 
           <ul class="grid grid-cols-2 gap-px bg-civic-line border border-civic-line rounded-xl overflow-hidden">
-            <li class="p-4 sm:p-5 bg-white flex flex-col gap-1.5">
+            <li class="p-4 sm:p-5 bg-civic-card flex flex-col gap-1.5">
               <span class="text-xs font-medium text-civic-muted">Dataset Terbuka</span>
-              <span class="font-mono text-3xl sm:text-4xl font-semibold text-civic-emerald tabular-nums leading-none">
+              <span class="font-mono text-3xl sm:text-4xl font-semibold text-civic-accent tabular-nums leading-none">
                 <template v-if="satuData.datasetCount > 0">{{ satuData.datasetCount }}</template>
                 <template v-else><span aria-hidden="true">–</span><span class="sr-only">Belum tersedia</span></template>
               </span>
               <span class="text-[11px] text-civic-muted">Satu Data</span>
             </li>
-            <li class="p-4 sm:p-5 bg-white flex flex-col gap-1.5">
+            <li class="p-4 sm:p-5 bg-civic-card flex flex-col gap-1.5">
               <span class="text-xs font-medium text-civic-muted">Kategori Data</span>
-              <span class="font-mono text-3xl sm:text-4xl font-semibold text-civic-emerald tabular-nums leading-none">
+              <span class="font-mono text-3xl sm:text-4xl font-semibold text-civic-accent tabular-nums leading-none">
                 <template v-if="satuData.themeCount > 0">{{ satuData.themeCount }}</template>
                 <template v-else><span aria-hidden="true">–</span><span class="sr-only">Belum tersedia</span></template>
               </span>
@@ -44,7 +44,7 @@
 
           <div
             v-if="satuData.themes.length > 0"
-            class="p-4 sm:p-5 rounded-xl bg-white border border-civic-line flex flex-col gap-3 flex-1"
+            class="p-4 sm:p-5 rounded-xl bg-civic-card border border-civic-line flex flex-col gap-3 flex-1"
           >
             <p class="text-xs font-semibold text-civic-gold">
               Kategori Dataset Terbanyak
@@ -57,13 +57,13 @@
               >
                 <div class="flex items-center justify-between gap-3">
                   <span class="text-civic-ink truncate font-medium">{{ theme.name }}</span>
-                  <span class="font-mono text-xs font-semibold text-civic-emerald tabular-nums shrink-0 whitespace-nowrap">
+                  <span class="font-mono text-xs font-semibold text-civic-accent tabular-nums shrink-0 whitespace-nowrap">
                     {{ theme.count }} dataset
                   </span>
                 </div>
                 <div aria-hidden="true" class="w-full h-1.5 rounded-full bg-civic-variant overflow-hidden">
                   <div
-                    class="h-full rounded-full bg-civic-emerald"
+                    class="h-full rounded-full bg-civic-accent"
                     :style="{ width: `${themePercent(theme.count)}%` }"
                   ></div>
                 </div>
@@ -78,7 +78,7 @@
           </div>
           <div
             v-else
-            class="p-4 sm:p-5 rounded-xl bg-white border border-dashed border-civic-outline/60 flex flex-col gap-1.5"
+            class="p-4 sm:p-5 rounded-xl bg-civic-card border border-dashed border-civic-outline/60 flex flex-col gap-1.5"
           >
             <p class="text-xs font-semibold text-civic-gold">
               Daftar Kategori Belum Tersedia
@@ -91,7 +91,7 @@
 
         <!-- Kanan: Potensi & Peluang Investasi -->
         <div class="lg:col-span-7 flex flex-col gap-5">
-          <div class="pb-3.5 border-b-2 border-civic-emerald">
+          <div class="pb-3.5 border-b-2 border-civic-accent">
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
               Peluang Investasi
             </h2>
@@ -104,9 +104,9 @@
               :href="item.url"
               target="_blank"
               rel="noopener noreferrer"
-              class="group h-full p-5 sm:p-6 rounded-xl bg-white border border-civic-line hover:border-civic-emerald active:bg-civic-surface flex flex-col gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+              class="group h-full p-5 sm:p-6 rounded-xl bg-civic-card border border-civic-line hover:border-civic-accent active:bg-civic-surface flex flex-col gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2"
             >
-              <h3 class="font-display font-bold text-xl text-civic-ink group-hover:text-civic-emerald leading-snug tracking-[-0.01em] transition-colors">
+              <h3 class="font-display font-bold text-xl text-civic-ink group-hover:text-civic-accent leading-snug tracking-[-0.01em] transition-colors">
                 {{ item.title }}<span class="sr-only"> — buka dokumen kajian (tab baru)</span>
               </h3>
               <p v-if="item.location" class="text-xs sm:text-sm text-civic-muted leading-snug">
@@ -114,7 +114,7 @@
               </p>
               <p class="mt-auto pt-4 border-t border-civic-line/70 flex items-center justify-between gap-2 text-xs font-semibold text-civic-gold">
                 <span class="truncate">{{ item.sector }}</span>
-                <AppIcon name="arrow-up-right-from-square" class="text-[10px] text-civic-emerald/75 group-hover:text-civic-emerald shrink-0" />
+                <AppIcon name="arrow-up-right-from-square" class="text-[10px] text-civic-accent/75 group-hover:text-civic-accent shrink-0" />
               </p>
             </a>
           </div>
@@ -123,7 +123,7 @@
             <article
               v-for="item in fallbackInvestmentSlots"
               :key="item.title"
-              class="h-full p-5 sm:p-6 rounded-xl bg-white border border-dashed border-civic-outline/60 flex flex-col gap-1.5"
+              class="h-full p-5 sm:p-6 rounded-xl bg-civic-card border border-dashed border-civic-outline/60 flex flex-col gap-1.5"
             >
               <h3 class="font-display font-bold text-xl text-civic-ink leading-snug tracking-[-0.01em]">
                 {{ item.title }}
@@ -137,7 +137,7 @@
             </article>
           </div>
 
-          <div class="print:hidden p-5 rounded-xl bg-civic-surface-low border border-civic-emerald/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="print:hidden p-5 rounded-xl bg-civic-surface-low border border-civic-accent/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1">
               <p class="text-sm font-semibold text-civic-ink">
                 Portal Potensi Investasi
@@ -155,7 +155,7 @@
               href="https://potensi-investasi.sinjaikab.go.id/"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest text-white rounded-lg font-semibold text-xs sm:text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2 shrink-0"
+              class="inline-flex items-center justify-center gap-2 min-h-11 px-5 bg-civic-emerald hover:bg-civic-band active:bg-civic-forest text-white rounded-lg font-semibold text-xs sm:text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2 shrink-0"
             >
               <span>Buka Portal<span class="sr-only"> Investasi (buka di tab baru)</span></span>
               <AppIcon name="arrow-up-right-from-square" class="text-[11px]" />

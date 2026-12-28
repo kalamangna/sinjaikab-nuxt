@@ -4,7 +4,7 @@
     class="scroll-mt-[calc(4rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+env(safe-area-inset-top))] py-12 md:py-16 bg-civic-surface-low print:border-b print:border-civic-line"
   >
     <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem]">
-      <div class="flex flex-col md:flex-row md:items-baseline justify-between gap-2 pb-3.5 mb-7 border-b-2 border-civic-emerald">
+      <div class="flex flex-col md:flex-row md:items-baseline justify-between gap-2 pb-3.5 mb-7 border-b-2 border-civic-accent">
         <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
           Layanan Digital
         </h2>
@@ -48,7 +48,7 @@
               href="https://lapor.go.id/"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 min-h-11 w-full sm:w-auto px-5 bg-civic-gold-accent hover:bg-civic-gold-bright active:bg-civic-gold-bright text-civic-ink rounded-lg font-bold text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-civic-ink-soft"
+              class="inline-flex items-center justify-center gap-2 min-h-11 w-full sm:w-auto px-5 bg-civic-gold-accent hover:bg-civic-gold-bright active:bg-civic-gold-bright text-civic-on-gold rounded-lg font-bold text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-civic-ink-soft"
             >
               <span>Kirim Pengaduan<span class="sr-only"> (buka di tab baru)</span></span>
               <AppIcon name="arrow-up-right-from-square" class="text-xs" />

@@ -8,7 +8,7 @@ Website resmi Pemerintah Kabupaten Sinjai berbasis Nuxt 3 dan Tailwind CSS untuk
 - Arsip dokumen publik PPID dengan pencarian, filter, dan pratinjau berkas
 - Direktori website resmi OPD, kecamatan, kelurahan, dan desa di `/opd-wilayah`
 - Publikasi visi, misi, serta lima pilar program prioritas daerah
-- Integrasi widget aksesibilitas web, tautan pengaduan SP4N LAPOR, dan peta peluang investasi
+- Integrasi widget aksesibilitas web, mode terang/gelap, tautan pengaduan SP4N LAPOR, dan peta peluang investasi
 - Metadata JSON-LD, Open Graph, manifest web, dan sitemap dinamis
 - Halaman kepatuhan `/kebijakan-privasi` dan `/aksesibilitas`
 - Halaman `/profil` (sejarah, wilayah, lambang daerah, pimpinan) dan `/kontak` (alamat, email, jam layanan)

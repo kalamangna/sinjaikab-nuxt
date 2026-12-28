@@ -1,6 +1,21 @@
 <script lang="ts" setup>
+import { DARK_THEME_COLOR, LIGHT_THEME_COLOR, THEME_INIT_SCRIPT } from "~/composables/useTheme";
+
 const config = useRuntimeConfig();
 const route = useRoute();
+const { isDark, syncFromDom, listenToStorage } = useTheme();
+
+let stopStorageListener: (() => void) | null = null;
+onMounted(() => {
+  syncFromDom();
+  stopStorageListener = listenToStorage();
+});
+onBeforeUnmount(() => {
+  stopStorageListener?.();
+  stopStorageListener = null;
+});
+
+const themeColor = computed(() => (isDark.value ? DARK_THEME_COLOR : LIGHT_THEME_COLOR));
 
 const isAdminRoute = computed(() => route.path.startsWith("/admin"));
 
@@ -44,7 +59,7 @@ useHead({
     },
     { name: "author", content: "Diskominfo-SP Kabupaten Sinjai" },
     { name: "robots", content: robotsMeta },
-    { name: "theme-color", content: "#004129" },
+    { name: "theme-color", content: themeColor },
     // Local SEO & Geotagging (WebGIS resmi Pemkab Sinjai)
     { name: "geo.region", content: "ID-SN" },
     { name: "geo.placename", content: "Kabupaten Sinjai" },
@@ -101,6 +116,12 @@ useHead({
     },
   ],
   script: computed(() => {
+    // Pasang .dark sebelum render pertama agar halaman tidak berkedip putih
+    const themeInitScript = {
+      key: "theme-init",
+      innerHTML: THEME_INIT_SCRIPT,
+    };
+
     // Dimuat di app.vue (bukan nuxt.config) agar halaman error/404 tidak memicu telemetri widget; pin commit SHA + SRI mencegah eksekusi perubahan tak terduga
     const a11yWidgetScript = {
       key: "a11y-widget",
@@ -114,10 +135,11 @@ useHead({
     };
 
     if (isAdminRoute.value) {
-      return [a11yWidgetScript];
+      return [themeInitScript, a11yWidgetScript];
     }
 
     return [
+      themeInitScript,
       a11yWidgetScript,
       {
         key: "site-jsonld",
@@ -205,7 +227,7 @@ useHead({
     lang: "id",
   },
   bodyAttrs: {
-    class: "selection:bg-civic-variant selection:text-civic-emerald",
+    class: "selection:bg-civic-variant selection:text-civic-accent",
   },
 });
 

@@ -64,7 +64,7 @@
               :href="social.href"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 rounded-lg border border-white/25 bg-white/5 text-civic-on-dark flex items-center justify-center hover:bg-civic-gold-accent hover:border-civic-gold-accent hover:text-civic-ink transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-civic-ink-soft"
+              class="w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 rounded-lg border border-white/25 bg-white/5 text-civic-on-dark flex items-center justify-center hover:bg-civic-gold-accent hover:border-civic-gold-accent hover:text-civic-on-gold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-civic-ink-soft"
             >
               <span class="sr-only">{{ social.label }} Pemkab Sinjai (buka di tab baru)</span>
               <AppIcon :name="social.icon" class="text-base" />

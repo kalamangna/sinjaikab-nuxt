@@ -1,0 +1,111 @@
+/* Token warna semantik light/dark untuk Portal Resmi Pemerintah Kabupaten Sinjai */
+:root {
+  color-scheme: light;
+  --civic-paper: 252 249 240;        /* #FCF9F0 */
+  --civic-surface-low: 246 243 234;  /* #F6F3EA */
+  --civic-surface: 241 238 229;      /* #F1EEE5 */
+  --civic-card: 255 255 255;         /* #FFFFFF */
+  --civic-variant: 219 229 220;      /* #DBE5DC */
+  --civic-on-dark: 244 241 232;      /* #F4F1E8 */
+  --civic-on-gold: 28 28 23;         /* #1C1C17 */
+  --civic-logo-bg: 252 249 240;      /* #FCF9F0 */
+  --civic-ink: 28 28 23;             /* #1C1C17 */
+  --civic-ink-soft: 32 43 38;        /* #202B26 */
+  --civic-muted: 63 73 67;           /* #3F4943 */
+  --civic-line: 191 201 192;         /* #BFC9C0 */
+  --civic-outline: 112 121 114;      /* #707972 */
+  --civic-emerald: 0 65 41;          /* #004129 */
+  --civic-emerald-dark: 0 47 29;     /* #002F1D */
+  --civic-forest: 7 91 60;           /* #075B3C */
+  --civic-band: 7 91 60;             /* #075B3C */
+  --civic-band-deep: 0 65 41;        /* #004129 */
+  --civic-accent: 0 65 41;           /* #004129 */
+  --civic-accent-hover: 7 91 60;     /* #075B3C */
+  --civic-sage-light: 188 231 207;   /* #BCE7CF */
+  --civic-gold: 118 90 0;            /* #765A00 */
+  --civic-gold-accent: 216 172 50;   /* #D8AC32 */
+  --civic-gold-bright: 254 206 82;   /* #FECE52 */
+  --civic-crimson: 186 26 26;        /* #BA1A1A */
+  --civic-danger: 186 26 26;         /* #BA1A1A */
+}
+
+html.dark {
+  color-scheme: dark;
+  --civic-paper: 17 24 20;           /* #111814 */
+  --civic-surface-low: 22 32 27;     /* #16201B */
+  --civic-surface: 36 51 42;         /* #24332A */
+  --civic-card: 27 38 32;            /* #1B2620 */
+  --civic-variant: 42 62 50;         /* #2A3E32 */
+  --civic-on-dark: 244 241 232;      /* #F4F1E8 */
+  --civic-on-gold: 28 28 23;         /* #1C1C17 */
+  --civic-logo-bg: 244 241 232;      /* #F4F1E8 */
+  --civic-ink: 244 241 232;          /* #F4F1E8 */
+  --civic-ink-soft: 11 17 14;        /* #0B110E */
+  --civic-muted: 194 205 197;        /* #C2CDC5 */
+  --civic-line: 59 77 66;            /* #3B4D42 */
+  --civic-outline: 132 148 138;      /* #84948A */
+  --civic-emerald: 15 98 66;         /* #0F6242 */
+  --civic-emerald-dark: 7 49 33;     /* #073121 */
+  --civic-forest: 12 77 53;          /* #0C4D35 */
+  --civic-band: 10 62 42;            /* #0A3E2A */
+  --civic-band-deep: 6 46 31;        /* #062E1F */
+  --civic-accent: 116 220 167;       /* #74DCA7 */
+  --civic-accent-hover: 150 232 190; /* #96E8BE */
+  --civic-sage-light: 188 231 207;   /* #BCE7CF */
+  --civic-gold: 242 201 90;          /* #F2C95A */
+  --civic-gold-accent: 216 172 50;   /* #D8AC32 */
+  --civic-gold-bright: 254 206 82;   /* #FECE52 */
+  --civic-crimson: 179 38 30;        /* #B3261E */
+  --civic-danger: 255 138 128;       /* #FF8A80 */
+}
+
+/* Matikan transisi 1 frame saat ganti tema agar warna berpindah serempak */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+/* Override reset --tw-ring-offset-color (#fff) dari Tailwind agar fokus keyboard gelap tidak berhalo putih */
+html.dark *,
+html.dark ::before,
+html.dark ::after {
+  --tw-ring-offset-color: rgb(var(--civic-paper));
+}
+
+/* Tutupi warna latar autofill bawaan browser di mode gelap */
+html.dark input:-webkit-autofill,
+html.dark input:-webkit-autofill:hover,
+html.dark input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px rgb(var(--civic-card)) inset;
+  -webkit-text-fill-color: rgb(var(--civic-ink));
+  caret-color: rgb(var(--civic-ink));
+}
+
+/* Reset palet ke terang saat mencetak */
+@media print {
+  :root,
+  html.dark {
+    color-scheme: light;
+    --civic-paper: 255 255 255;
+    --civic-surface-low: 255 255 255;
+    --civic-surface: 246 243 234;
+    --civic-card: 255 255 255;
+    --civic-variant: 219 229 220;
+    --civic-ink: 28 28 23;
+    --civic-ink-soft: 32 43 38;
+    --civic-muted: 63 73 67;
+    --civic-line: 191 201 192;
+    --civic-outline: 112 121 114;
+    --civic-emerald: 0 65 41;
+    --civic-forest: 7 91 60;
+    --civic-band: 7 91 60;
+    --civic-band-deep: 0 65 41;
+    --civic-accent: 0 65 41;
+    --civic-accent-hover: 7 91 60;
+    --civic-gold: 118 90 0;
+    --civic-crimson: 186 26 26;
+    --civic-danger: 186 26 26;
+  }
+}

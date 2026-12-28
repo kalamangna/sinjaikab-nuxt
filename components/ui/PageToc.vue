@@ -2,11 +2,11 @@
   <details
     v-if="collapsible"
     ref="detailsRef"
-    class="group/toc bg-white rounded-xl border border-civic-line overflow-hidden"
+    class="group/toc bg-civic-card rounded-xl border border-civic-line overflow-hidden"
   >
-    <summary class="min-h-11 px-4 sm:px-5 py-3 bg-civic-surface border-b-2 border-transparent group-open/toc:border-civic-emerald/80 flex items-center justify-between gap-2 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-semibold text-civic-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald">
+    <summary class="min-h-11 px-4 sm:px-5 py-3 bg-civic-surface border-b-2 border-transparent group-open/toc:border-civic-accent/80 flex items-center justify-between gap-2 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-semibold text-civic-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-accent">
       <span class="inline-flex items-center gap-2">
-        <AppIcon name="list-ul" class="text-xs text-civic-emerald shrink-0" />
+        <AppIcon name="list-ul" class="text-xs text-civic-accent shrink-0" />
         <span>{{ title }}</span>
       </span>
       <AppIcon
@@ -21,11 +21,11 @@
             :href="`#${section.id}`"
             :aria-current="activeId === section.id ? 'location' : undefined"
             @click="onLinkClick($event, section.id)"
-            class="group min-h-11 px-4 sm:px-5 py-2.5 flex items-center justify-between gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
-            :class="activeId === section.id ? 'bg-civic-surface-low text-civic-emerald font-semibold' : 'text-civic-ink hover:bg-civic-paper hover:text-civic-emerald'"
+            class="group min-h-11 px-4 sm:px-5 py-2.5 flex items-center justify-between gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-accent"
+            :class="activeId === section.id ? 'bg-civic-surface-low text-civic-accent font-semibold' : 'text-civic-ink hover:bg-civic-paper hover:text-civic-accent'"
           >
             <span>{{ section.label }}</span>
-            <AppIcon name="arrow-right" class="text-[10px] shrink-0 transition-[transform,color] duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" :class="activeId === section.id ? 'text-civic-emerald' : 'text-civic-muted group-hover:text-civic-emerald'" />
+            <AppIcon name="arrow-right" class="text-[10px] shrink-0 transition-[transform,color] duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" :class="activeId === section.id ? 'text-civic-accent' : 'text-civic-muted group-hover:text-civic-accent'" />
           </a>
         </li>
       </ul>
@@ -35,9 +35,9 @@
   <nav
     v-else
     :aria-label="ariaLabel || title"
-    class="bg-white rounded-xl border border-civic-line overflow-hidden"
+    class="bg-civic-card rounded-xl border border-civic-line overflow-hidden"
   >
-    <div class="bg-civic-surface border-b-2 border-civic-emerald/80 px-5 py-3.5">
+    <div class="bg-civic-surface border-b-2 border-civic-accent/80 px-5 py-3.5">
       <h2 class="font-sans text-sm font-semibold text-civic-ink">
         {{ title }}
       </h2>
@@ -48,11 +48,11 @@
           :href="`#${section.id}`"
           :aria-current="activeId === section.id ? 'location' : undefined"
           @click="onLinkClick($event, section.id)"
-          class="group min-h-11 [@media(pointer:fine)]:min-h-10 px-5 py-2.5 flex items-center justify-between gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
-          :class="activeId === section.id ? 'bg-civic-surface-low text-civic-emerald font-semibold' : 'text-civic-ink hover:bg-civic-paper hover:text-civic-emerald'"
+          class="group min-h-11 [@media(pointer:fine)]:min-h-10 px-5 py-2.5 flex items-center justify-between gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-accent"
+          :class="activeId === section.id ? 'bg-civic-surface-low text-civic-accent font-semibold' : 'text-civic-ink hover:bg-civic-paper hover:text-civic-accent'"
         >
           <span>{{ section.label }}</span>
-          <AppIcon name="arrow-right" class="text-[10px] shrink-0 transition-[transform,color] duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" :class="activeId === section.id ? 'text-civic-emerald' : 'text-civic-muted group-hover:text-civic-emerald'" />
+          <AppIcon name="arrow-right" class="text-[10px] shrink-0 transition-[transform,color] duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" :class="activeId === section.id ? 'text-civic-accent' : 'text-civic-muted group-hover:text-civic-accent'" />
         </a>
       </li>
     </ul>

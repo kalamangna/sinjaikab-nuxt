@@ -1,7 +1,7 @@
 <template>
   <div class="w-full min-h-screen bg-civic-paper">
     <!-- Header Dokumen -->
-    <section class="bg-civic-forest text-white border-b-2 border-civic-gold-accent print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))] pb-8 md:pb-12">
+    <section class="bg-civic-band text-white border-b-2 border-civic-gold-accent print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))] pb-8 md:pb-12">
       <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem]">
         <Breadcrumbs
           theme="dark"
@@ -49,12 +49,12 @@
       <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem] relative z-20">
         
         <!-- KONDISI 1: ERROR / NOT FOUND -->
-        <div v-if="isError" class="bg-white rounded-xl border border-civic-line p-8 md:p-14 text-center max-w-xl mx-auto">
-          <div class="w-14 h-14 bg-civic-crimson/5 text-civic-crimson rounded-xl border border-civic-crimson/25 flex items-center justify-center mx-auto mb-5 text-2xl">
+        <div v-if="isError" class="bg-civic-card rounded-xl border border-civic-line p-8 md:p-14 text-center max-w-xl mx-auto">
+          <div class="w-14 h-14 bg-civic-danger/10 text-civic-danger rounded-xl border border-civic-danger/35 flex items-center justify-center mx-auto mb-5 text-2xl">
             <AppIcon name="triangle-exclamation" />
           </div>
           <p class="text-sm text-civic-muted mb-6">Dokumen ini tidak ada di arsip atau alamatnya sudah berubah.</p>
-          <button @click="goBack" type="button" class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
+          <button @click="goBack" type="button" class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-band text-white font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2">
             <AppIcon name="arrow-left" class="mr-2 text-xs" /> Kembali ke Daftar Dokumen
           </button>
         </div>
@@ -64,16 +64,16 @@
           <!-- Kolom Kiri (Desktop): Deskripsi & Pratinjau; Mobile: Deskripsi (order-1), Pratinjau (order-2) -->
           <div class="contents lg:flex lg:flex-col lg:col-span-8 lg:gap-6">
             <!-- Deskripsi Dokumen -->
-            <div v-if="dokumen.deskripsi" class="order-1 lg:order-none bg-white rounded-xl border border-civic-line overflow-hidden">
-              <div class="border-b-2 border-civic-emerald/80 bg-civic-surface px-5 sm:px-6 py-4">
+            <div v-if="dokumen.deskripsi" class="order-1 lg:order-none bg-civic-card rounded-xl border border-civic-line overflow-hidden">
+              <div class="border-b-2 border-civic-accent/80 bg-civic-surface px-5 sm:px-6 py-4">
                 <h2 class="font-sans text-base font-semibold text-civic-ink flex items-center gap-2">
-                  <AppIcon name="circle-info" class="text-civic-emerald text-base" />
+                  <AppIcon name="circle-info" class="text-civic-accent text-base" />
                   <span>Deskripsi</span>
                 </h2>
               </div>
               <div class="p-5 sm:p-6 overflow-x-auto">
                 <div
-                  class="max-w-none text-civic-ink leading-relaxed text-sm sm:text-base break-words [&_p]:mb-3 [&_p]:max-w-[70ch] [&_p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-3 [&_ul]:max-w-[70ch] [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-3 [&_ol]:max-w-[70ch] [&_li]:mb-1 [&_h2]:font-sans [&_h2]:font-semibold [&_h2]:text-lg [&_h2]:mt-5 [&_h2]:mb-2 [&_h3]:font-sans [&_h3]:font-semibold [&_h3]:text-base [&_h3]:mt-4 [&_h3]:mb-2 [&_h4]:font-semibold [&_h4]:mt-3 [&_h4]:mb-1 [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_a]:text-civic-emerald [&_a]:underline [&_a]:break-words [&_blockquote]:border-l-2 [&_blockquote]:border-civic-line [&_blockquote]:pl-4 [&_blockquote]:max-w-[70ch] [&_blockquote]:text-civic-muted [&_table]:w-full [&_table]:border-collapse [&_table]:my-3 [&_th]:border [&_th]:border-civic-line [&_th]:bg-civic-surface [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_td]:border [&_td]:border-civic-line [&_td]:px-3 [&_td]:py-2"
+                  class="max-w-none text-civic-ink leading-relaxed text-sm sm:text-base break-words [&_p]:mb-3 [&_p]:max-w-[70ch] [&_p:last-child]:mb-0 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-3 [&_ul]:max-w-[70ch] [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-3 [&_ol]:max-w-[70ch] [&_li]:mb-1 [&_h2]:font-sans [&_h2]:font-semibold [&_h2]:text-lg [&_h2]:mt-5 [&_h2]:mb-2 [&_h3]:font-sans [&_h3]:font-semibold [&_h3]:text-base [&_h3]:mt-4 [&_h3]:mb-2 [&_h4]:font-semibold [&_h4]:mt-3 [&_h4]:mb-1 [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_a]:text-civic-accent [&_a]:underline [&_a]:break-words [&_blockquote]:border-l-2 [&_blockquote]:border-civic-line [&_blockquote]:pl-4 [&_blockquote]:max-w-[70ch] [&_blockquote]:text-civic-muted [&_table]:w-full [&_table]:border-collapse [&_table]:my-3 [&_th]:border [&_th]:border-civic-line [&_th]:bg-civic-surface [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_td]:border [&_td]:border-civic-line [&_td]:px-3 [&_td]:py-2"
                 >
                   <div v-html="sanitizedDescription"></div>
                 </div>
@@ -81,39 +81,39 @@
             </div>
 
             <!-- Pratinjau Dokumen -->
-            <div class="print:hidden order-2 lg:order-none bg-white rounded-xl border border-civic-line overflow-hidden">
-              <div class="border-b-2 border-civic-emerald/80 bg-civic-surface px-5 sm:px-6 py-4 flex justify-between items-center flex-wrap gap-3">
+            <div class="print:hidden order-2 lg:order-none bg-civic-card rounded-xl border border-civic-line overflow-hidden">
+              <div class="border-b-2 border-civic-accent/80 bg-civic-surface px-5 sm:px-6 py-4 flex justify-between items-center flex-wrap gap-3">
                 <h2 class="font-sans text-base font-semibold text-civic-ink flex items-center gap-2">
-                  <AppIcon name="eye" class="text-civic-emerald text-base" />
+                  <AppIcon name="eye" class="text-civic-accent text-base" />
                   <span>Pratinjau Berkas</span>
                 </h2>
               </div>
               <div class="p-0 h-[65svh] min-h-[340px] max-h-[600px] lg:h-[720px] lg:max-h-none xl:h-[780px] 2xl:h-[840px] 3xl:h-[880px] w-full bg-civic-surface">
                 <template v-if="dokumen.file_path">
                   <div v-if="isGoogleDriveFolder(dokumen.file_path) || isExternalWebpage(dokumen.file_path)" class="w-full h-full flex flex-col items-center justify-center bg-civic-surface p-6 sm:p-8 text-center">
-                    <div class="w-14 h-14 rounded-xl bg-white border border-civic-line flex items-center justify-center text-civic-muted mb-4">
+                    <div class="w-14 h-14 rounded-xl bg-civic-card border border-civic-line flex items-center justify-center text-civic-muted mb-4">
                       <AppIcon name="arrow-up-right-from-square" class="text-xl" />
                     </div>
                     <h3 class="font-sans text-base font-semibold text-civic-ink mb-1">Tautan Eksternal</h3>
                     <p class="text-civic-muted text-sm max-w-sm mb-5">Tautan eksternal tidak mendukung pratinjau. Buka langsung di tab baru.</p>
-                    <a :href="getDownloadUrl(dokumen)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
+                    <a :href="getDownloadUrl(dokumen)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-band text-white font-semibold rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2">
                       Buka Tautan<span class="sr-only"> (buka di tab baru)</span> <AppIcon name="arrow-up-right-from-square" class="ml-2 text-xs" />
                     </a>
                   </div>
                   <div v-else-if="isImage(dokumen.file_path)" class="w-full h-full flex items-center justify-center p-4 bg-civic-surface overflow-hidden">
-                    <img :src="getStorageUrl(dokumen.file_path)" :alt="dokumen.judul" loading="lazy" decoding="async" class="max-w-full max-h-full object-contain rounded-lg border border-civic-line bg-white">
+                    <img :src="getStorageUrl(dokumen.file_path)" :alt="dokumen.judul" loading="lazy" decoding="async" class="max-w-full max-h-full object-contain rounded-lg border border-civic-line bg-civic-card">
                   </div>
                   <!-- Google Drive File: On-Demand Preview -->
                   <div v-else-if="isGoogleDriveFile(dokumen.file_path) && !showGoogleDrivePreview" class="w-full h-full flex flex-col items-center justify-center bg-civic-surface p-4 sm:p-8 text-center">
-                    <div class="w-full max-w-lg border border-dashed border-civic-outline/60 bg-white rounded-xl p-5 sm:p-10 flex flex-col items-center">
-                      <div class="w-14 h-14 rounded-xl bg-civic-variant border border-civic-line flex items-center justify-center text-civic-emerald mb-4">
+                    <div class="w-full max-w-lg border border-dashed border-civic-outline/60 bg-civic-card rounded-xl p-5 sm:p-10 flex flex-col items-center">
+                      <div class="w-14 h-14 rounded-xl bg-civic-variant border border-civic-line flex items-center justify-center text-civic-accent mb-4">
                         <AppIcon name="file-pdf" class="text-2xl" />
                       </div>
                       <h3 class="font-sans text-base font-semibold text-civic-ink mb-5">Berkas di Google Drive</h3>
                       <button 
                         @click="showGoogleDrivePreview = true" 
                         type="button" 
-                        class="min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg text-sm transition-colors inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+                        class="min-h-11 px-5 bg-civic-emerald hover:bg-civic-band text-white font-semibold rounded-lg text-sm transition-colors inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2"
                       >
                         <AppIcon name="eye" class="text-xs" />
                         <span>Lihat Pratinjau</span>
@@ -131,7 +131,7 @@
                     ></iframe>
                     <template #fallback>
                       <div class="w-full h-full flex items-center justify-center text-civic-muted flex-col">
-                        <AppIcon name="circle-notch" class="animate-spin motion-reduce:animate-none text-3xl text-civic-emerald mb-3" />
+                        <AppIcon name="circle-notch" class="animate-spin motion-reduce:animate-none text-3xl text-civic-accent mb-3" />
                         <p class="text-sm font-medium text-civic-muted">Memuat pratinjau dokumen...</p>
                       </div>
                     </template>
@@ -150,7 +150,7 @@
                      target="_blank" 
                      rel="noopener noreferrer"
                      :download="(!isGoogleDriveFolder(dokumen.file_path) && !isExternalWebpage(dokumen.file_path)) ? (dokumen.judul || 'dokumen') : undefined"
-                     class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
+                     class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-band text-white font-semibold rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2">
                     <AppIcon :name="(isGoogleDriveFolder(dokumen.file_path) || isExternalWebpage(dokumen.file_path)) ? 'arrow-up-right-from-square' : 'cloud-arrow-down'" class="mr-2 text-xs" />
                     {{ (isGoogleDriveFolder(dokumen.file_path) || isExternalWebpage(dokumen.file_path)) ? 'Buka Tautan' : 'Unduh Dokumen' }}<span class="sr-only"> (buka di tab baru)</span>
                   </a>
@@ -161,12 +161,12 @@
 
                 <button type="button" @click="copyShareLink(dokumen)" 
                    :class="[
-                     'inline-flex items-center justify-center min-h-11 px-5 border font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2',
+                     'inline-flex items-center justify-center min-h-11 px-5 border font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2',
                      isCopied 
-                       ? 'bg-civic-variant border-civic-emerald text-civic-emerald' 
-                       : 'bg-white hover:bg-civic-surface border-civic-line text-civic-ink'
+                       ? 'bg-civic-variant border-civic-accent text-civic-accent' 
+                       : 'bg-civic-card hover:bg-civic-surface border-civic-line text-civic-ink'
                    ]">
-                  <AppIcon :name="isCopied ? 'check' : 'share-nodes'" :class="[isCopied ? 'text-civic-emerald' : '', 'mr-2 text-xs']" />
+                  <AppIcon :name="isCopied ? 'check' : 'share-nodes'" :class="[isCopied ? 'text-civic-accent' : '', 'mr-2 text-xs']" />
                   {{ isCopied ? 'Tautan Disalin' : 'Salin Tautan' }}
                 </button>
                 <span class="sr-only" role="status" aria-live="polite">{{ isCopied ? 'Tautan dokumen disalin' : '' }}</span>
@@ -176,8 +176,8 @@
 
           <!-- Kolom Kanan (Desktop): Sidebar Metadata & Kembali; Mobile: Metadata (order-3), Dokumen Terkait (order-4), Kembali (order-5) -->
           <div class="contents lg:flex lg:flex-col lg:col-span-4 lg:gap-4 lg:sticky lg:top-[calc(6.5rem+1.5rem+env(safe-area-inset-top))] lg:self-start">
-            <div class="print:break-inside-avoid order-3 lg:order-none bg-white rounded-xl border border-civic-line overflow-hidden">
-              <div class="border-b-2 border-civic-emerald/80 bg-civic-surface px-5 py-4">
+            <div class="print:break-inside-avoid order-3 lg:order-none bg-civic-card rounded-xl border border-civic-line overflow-hidden">
+              <div class="border-b-2 border-civic-accent/80 bg-civic-surface px-5 py-4">
                 <h2 class="font-sans text-base font-semibold text-civic-ink">
                   Rincian Dokumen
                 </h2>
@@ -196,8 +196,8 @@
                   </li>
                   <li class="py-4 flex flex-col gap-1">
                     <span class="text-xs font-medium text-civic-muted uppercase tracking-wider">Sifat Akses</span>
-                    <span v-if="dokumen.visibility === 'public'" class="inline-flex items-center gap-1.5 text-sm font-semibold text-civic-emerald">
-                      <span aria-hidden="true" class="w-2 h-2 rounded-full bg-civic-emerald"></span>
+                    <span v-if="dokumen.visibility === 'public'" class="inline-flex items-center gap-1.5 text-sm font-semibold text-civic-accent">
+                      <span aria-hidden="true" class="w-2 h-2 rounded-full bg-civic-accent"></span>
                       Publik
                     </span>
                     <span v-else class="inline-flex items-center gap-1.5 text-sm font-semibold text-civic-gold">
@@ -216,8 +216,8 @@
             </div>
 
             <!-- Dokumen Terkait (Kategori Sama) -->
-            <div v-if="relatedDocs.length > 0" class="print:hidden order-4 lg:order-none bg-white rounded-xl border border-civic-line overflow-hidden">
-              <div class="border-b-2 border-civic-emerald/80 bg-civic-surface px-5 py-4">
+            <div v-if="relatedDocs.length > 0" class="print:hidden order-4 lg:order-none bg-civic-card rounded-xl border border-civic-line overflow-hidden">
+              <div class="border-b-2 border-civic-accent/80 bg-civic-surface px-5 py-4">
                 <h2 class="font-sans text-base font-semibold text-civic-ink">
                   Dokumen Terkait
                 </h2>
@@ -226,18 +226,18 @@
                 <li v-for="item in relatedDocs" :key="item.id || item.slug">
                   <NuxtLink
                     :to="`/informasi/${encodeURIComponent(String(item.slug || item.id))}`"
-                    class="group min-h-11 px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
+                    class="group min-h-11 px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-accent"
                   >
-                    <span class="text-sm font-semibold text-civic-ink group-hover:text-civic-emerald transition-colors line-clamp-2 leading-snug">
+                    <span class="text-sm font-semibold text-civic-ink group-hover:text-civic-accent transition-colors line-clamp-2 leading-snug">
                       {{ item.judul }}
                     </span>
-                    <AppIcon name="chevron-right" class="text-xs text-civic-muted group-hover:text-civic-emerald shrink-0 transition-colors" />
+                    <AppIcon name="chevron-right" class="text-xs text-civic-muted group-hover:text-civic-accent shrink-0 transition-colors" />
                   </NuxtLink>
                 </li>
               </ul>
             </div>
 
-            <button @click="goBack" type="button" class="print:hidden order-5 lg:order-none w-full min-h-11 flex items-center justify-center px-5 bg-white border border-civic-line text-civic-ink hover:border-civic-emerald hover:text-civic-emerald hover:bg-civic-paper font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
+            <button @click="goBack" type="button" class="print:hidden order-5 lg:order-none w-full min-h-11 flex items-center justify-center px-5 bg-civic-card border border-civic-line text-civic-ink hover:border-civic-accent hover:text-civic-accent hover:bg-civic-paper font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2">
               <AppIcon name="arrow-left" class="mr-2 text-xs" /> Kembali ke Daftar Dokumen
             </button>
           </div>
@@ -246,16 +246,16 @@
         <!-- KONDISI 3: SKELETON LOADING STATE -->
         <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           <div class="lg:col-span-8">
-            <div class="bg-white rounded-xl border border-civic-line overflow-hidden">
-              <div class="border-b-2 border-civic-emerald/80 bg-civic-surface px-5 sm:px-6 py-4 flex justify-between items-center gap-3">
+            <div class="bg-civic-card rounded-xl border border-civic-line overflow-hidden">
+              <div class="border-b-2 border-civic-accent/80 bg-civic-surface px-5 sm:px-6 py-4 flex justify-between items-center gap-3">
                 <span class="font-sans font-semibold text-civic-ink text-base flex items-center gap-2">
-                  <AppIcon name="eye" class="text-civic-emerald text-base" />
+                  <AppIcon name="eye" class="text-civic-accent text-base" />
                   Pratinjau Berkas
                 </span>
               </div>
               <div class="h-[65svh] min-h-[340px] max-h-[600px] lg:h-[720px] lg:max-h-none xl:h-[780px] 2xl:h-[840px] 3xl:h-[880px] w-full bg-civic-surface flex flex-col items-center justify-center p-8">
                 <div class="text-center" role="status" aria-live="polite">
-                  <AppIcon name="circle-notch" class="animate-spin motion-reduce:animate-none text-3xl text-civic-emerald mb-3" />
+                  <AppIcon name="circle-notch" class="animate-spin motion-reduce:animate-none text-3xl text-civic-accent mb-3" />
                   <p class="text-civic-ink font-semibold text-sm">Memuat detail dokumen...</p>
                 </div>
               </div>
@@ -267,8 +267,8 @@
           </div>
 
           <div class="lg:col-span-4 space-y-4 lg:sticky lg:top-[calc(6.5rem+1.5rem+env(safe-area-inset-top))] self-start">
-            <div class="bg-white rounded-xl border border-civic-line overflow-hidden">
-              <div class="border-b-2 border-civic-emerald/80 bg-civic-surface px-5 py-4">
+            <div class="bg-civic-card rounded-xl border border-civic-line overflow-hidden">
+              <div class="border-b-2 border-civic-accent/80 bg-civic-surface px-5 py-4">
                 <span class="font-sans font-semibold text-civic-ink text-base">Rincian Dokumen</span>
               </div>
               <div class="px-5 py-4 space-y-5 animate-pulse motion-reduce:animate-none">
@@ -279,7 +279,7 @@
               </div>
             </div>
 
-            <button @click="goBack" type="button" class="w-full min-h-11 flex items-center justify-center px-5 bg-white border border-civic-line text-civic-ink hover:bg-civic-surface font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
+            <button @click="goBack" type="button" class="w-full min-h-11 flex items-center justify-center px-5 bg-civic-card border border-civic-line text-civic-ink hover:bg-civic-surface font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2">
               <AppIcon name="arrow-left" class="mr-2 text-xs" /> Kembali ke Daftar Dokumen
             </button>
           </div>
