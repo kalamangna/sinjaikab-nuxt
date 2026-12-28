@@ -23,6 +23,21 @@ interface HomeSatuDataSummary {
   themes: Array<{ name: string; count: number }>;
 }
 
+interface HomeInvestmentItem {
+  id: string;
+  title: string;
+  sector: string;
+  location: string;
+  description: string;
+  url: string;
+}
+
+interface HomeInvestmentSummary {
+  totalDocuments: number;
+  totalCategories: number;
+  items: HomeInvestmentItem[];
+}
+
 const docsAsync = useAsyncData<{ count: number; items: HomeDocItem[] }>(
   "home-docs",
   () => $fetch("/api/home-docs"),
@@ -38,15 +53,21 @@ const satuDataAsync = useAsyncData<HomeSatuDataSummary>(
   () => $fetch("/api/home-satudata"),
   { lazy: true, default: () => ({ datasetCount: 0, themeCount: 0, themes: [] }) }
 );
+const investmentAsync = useAsyncData<HomeInvestmentSummary>(
+  "home-investment",
+  () => $fetch("/api/home-investment"),
+  { lazy: true, default: () => ({ totalDocuments: 0, totalCategories: 0, items: [] }) }
+);
 
 // Tunggu hanya saat SSR/prerender agar navigasi klien dari /informasi ke / tidak terblokir API lambat
 if (import.meta.server) {
-  await Promise.all([docsAsync, newsAsync, satuDataAsync]);
+  await Promise.all([docsAsync, newsAsync, satuDataAsync, investmentAsync]);
 }
 
 const { data: homeDocs } = docsAsync;
 const { data: homeNews } = newsAsync;
 const { data: homeSatuData } = satuDataAsync;
+const { data: homeInvestment } = investmentAsync;
 
 useHead({
   link: [
@@ -138,6 +159,7 @@ const services = [
     <UiSectionDivider variant="from-emerald" />
     <SectionsFeaturedBanners
       :initial-satudata="homeSatuData || { datasetCount: 0, themeCount: 0, themes: [] }"
+      :initial-investment="homeInvestment || { totalDocuments: 0, totalCategories: 0, items: [] }"
     />
     <UiSectionDivider variant="to-services" />
     <SectionsServices :services="services" />

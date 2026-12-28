@@ -97,19 +97,41 @@
             </h2>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch flex-1">
+          <div v-if="investment.items.length > 0" class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch flex-1">
+            <a
+              v-for="item in investment.items"
+              :key="item.id"
+              :href="item.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group h-full p-5 sm:p-6 rounded-xl bg-white border border-civic-line hover:border-civic-emerald active:bg-civic-surface flex flex-col gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+            >
+              <h3 class="font-display font-bold text-xl text-civic-ink group-hover:text-civic-emerald leading-snug tracking-[-0.01em] transition-colors">
+                {{ item.title }}<span class="sr-only"> — buka dokumen kajian (tab baru)</span>
+              </h3>
+              <p v-if="item.location" class="text-xs sm:text-sm text-civic-muted leading-snug">
+                {{ item.location }}
+              </p>
+              <p class="mt-auto pt-4 border-t border-civic-line/70 flex items-center justify-between gap-2 text-xs font-semibold text-civic-gold">
+                <span class="truncate">{{ item.sector }}</span>
+                <AppIcon name="arrow-up-right-from-square" class="text-[10px] text-civic-emerald/75 group-hover:text-civic-emerald shrink-0" />
+              </p>
+            </a>
+          </div>
+
+          <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch flex-1">
             <article
-              v-for="item in investmentSlots"
+              v-for="item in fallbackInvestmentSlots"
               :key="item.title"
-              class="h-full p-5 sm:p-6 rounded-xl bg-white border border-dashed border-civic-outline/60 flex flex-col gap-2"
+              class="h-full p-5 sm:p-6 rounded-xl bg-white border border-dashed border-civic-outline/60 flex flex-col gap-1.5"
             >
               <h3 class="font-display font-bold text-xl text-civic-ink leading-snug tracking-[-0.01em]">
                 {{ item.title }}
               </h3>
-              <p class="text-xs sm:text-sm text-civic-muted leading-relaxed text-pretty">
-                {{ item.description }}
+              <p class="text-xs sm:text-sm text-civic-muted leading-snug">
+                {{ item.location }}
               </p>
-              <p class="mt-auto pt-3 border-t border-civic-line/70 text-xs font-semibold text-civic-gold">
+              <p class="mt-auto pt-4 border-t border-civic-line/70 text-xs font-semibold text-civic-gold">
                 {{ item.sector }}
               </p>
             </article>
@@ -120,8 +142,13 @@
               <p class="text-sm font-semibold text-civic-ink">
                 Portal Potensi Investasi
               </p>
-              <p class="text-xs sm:text-sm text-civic-muted leading-snug">
-                Dokumen kajian, IPRO, dan peta potensi investasi.
+              <p class="text-xs sm:text-sm text-civic-muted leading-snug tabular-nums">
+                <template v-if="investment.totalDocuments > 0 && investment.totalCategories > 0">
+                  {{ investment.totalDocuments }} dokumen kajian peluang pada {{ investment.totalCategories }} sektor.
+                </template>
+                <template v-else>
+                  Dokumen kajian dan peta peluang investasi.
+                </template>
               </p>
             </div>
             <a
@@ -149,11 +176,28 @@ interface SatuDataSummary {
   themes: Array<{ name: string; count: number }>;
 }
 
+interface InvestmentItem {
+  id: string;
+  title: string;
+  sector: string;
+  location: string;
+  description: string;
+  url: string;
+}
+
+interface InvestmentSummary {
+  totalDocuments: number;
+  totalCategories: number;
+  items: InvestmentItem[];
+}
+
 const props = defineProps<{
   initialSatudata: SatuDataSummary;
+  initialInvestment: InvestmentSummary;
 }>();
 
 const satuData = ref<SatuDataSummary>(props.initialSatudata);
+const investment = ref<InvestmentSummary>(props.initialInvestment);
 
 const themePercent = (count: number) => {
   if (satuData.value.datasetCount <= 0) return 0;
@@ -165,6 +209,15 @@ watch(
   (val) => {
     if (satuData.value.datasetCount === 0 && val.datasetCount > 0) {
       satuData.value = val;
+    }
+  }
+);
+
+watch(
+  () => props.initialInvestment,
+  (val) => {
+    if (investment.value.items.length === 0 && val.items.length > 0) {
+      investment.value = val;
     }
   }
 );
@@ -189,50 +242,66 @@ const summarizeCatalog = (catalog: { dataset?: Array<{ theme?: unknown }> }): Sa
 };
 
 onMounted(async () => {
-  if (satuData.value.datasetCount > 0) return;
-  try {
-    const res = await $fetch<SatuDataSummary>("/api/home-satudata", { timeout: 8000 });
-    if (res?.datasetCount > 0) {
-      satuData.value = res;
-      return;
+  const loadSatuData = async () => {
+    if (satuData.value.datasetCount > 0) return;
+    try {
+      const res = await $fetch<SatuDataSummary>("/api/home-satudata", { timeout: 8000 });
+      if (res?.datasetCount > 0) {
+        satuData.value = res;
+        return;
+      }
+    } catch {
+      // Lanjut ke fallback langsung dari browser
     }
-  } catch {
-    // Lanjut ke fallback langsung dari browser
-  }
-  try {
-    const catalog = await $fetch<{ dataset?: Array<{ theme?: unknown }> }>(
-      "https://satudata.sinjaikab.go.id/api/dataset",
-      { timeout: 10000 }
-    );
-    const summary = summarizeCatalog(catalog);
-    if (summary.datasetCount > 0) {
-      satuData.value = summary;
+    try {
+      const catalog = await $fetch<{ dataset?: Array<{ theme?: unknown }> }>(
+        "https://satudata.sinjaikab.go.id/api/dataset",
+        { timeout: 10000 }
+      );
+      const summary = summarizeCatalog(catalog);
+      if (summary.datasetCount > 0) {
+        satuData.value = summary;
+      }
+    } catch {
+      // Tetap tampilkan fallback ringkas jika Satu Data tidak merespons
     }
-  } catch {
-    // Tetap tampilkan fallback ringkas jika Satu Data tidak merespons
-  }
+  };
+
+  const loadInvestment = async () => {
+    if (investment.value.items.length > 0) return;
+    try {
+      const res = await $fetch<InvestmentSummary>("/api/home-investment", { timeout: 8000 });
+      if (Array.isArray(res?.items) && res.items.length > 0) {
+        investment.value = res;
+      }
+    } catch {
+      // Pertahankan kartu fallback jika API Potensi Investasi belum merespons
+    }
+  };
+
+  await Promise.all([loadSatuData(), loadInvestment()]);
 });
 
-const investmentSlots = [
+const fallbackInvestmentSlots = [
   {
     sector: "Perikanan",
     title: "Pengalengan Ikan Muara Lappa",
-    description: "Hilirisasi tuna dan cakalang dari Teluk Bone dekat PPI Lappa, Sinjai Utara, untuk produk kaleng.",
+    location: "Kawasan Muara Lappa, Kab. Sinjai",
   },
   {
     sector: "Budidaya",
     title: "Budidaya & Olahan Rumput Laut",
-    description: "Pasokan rumput laut tambak pesisir dan Pulau Sembilan untuk bahan agar-agar serta karaginan.",
+    location: "Pesisir Sinjai & Pulau Sembilan",
   },
   {
     sector: "Perkebunan",
     title: "Pengolahan Pala Sinjai",
-    description: "Pengolahan biji pala, fuli, dan minyak atsiri dari kebun dataran tinggi Sinjai Barat serta Sinjai Borong.",
+    location: "Kecamatan Sinjai Barat & Borong",
   },
   {
     sector: "Infrastruktur",
     title: "Terminal Serbaguna Pasimarannu",
-    description: "Dermaga logistik antarpulau di Teluk Bone dan kawasan industri terpadu, dengan nilai MoU USD 20 juta.",
+    location: "Pelabuhan Pasimarannu, Kab. Sinjai",
   },
 ];
 </script>

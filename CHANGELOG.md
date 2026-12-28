@@ -7,6 +7,7 @@ Format ini berpedoman pada [Keep a Changelog](https://keepachangelog.com/id/1.0.
 ## [Unreleased]
 
 ### Ditambahkan
+- **Integrasi API Potensi Investasi (`server/api/home-investment.get.ts`, `pages/index.vue`, `components/sections/FeaturedBanners.vue`)**: Menambahkan proxy server baca-saja ke `https://potensi-investasi.sinjaikab.go.id/api/v1` (`/statistik` dan `/dokumen?per_page=20`, cache `maxAge: 900s`, `staleMaxAge: 86400s`, `timeout: 6s`, validasi host ketat `https://`) untuk mengambil 4 proyek sektor unggulan beserta jumlah total dokumen dan sektor. Menjadikan keempat kartu `Peluang Investasi` di beranda solid dan dapat diklik menuju `url_detail` dengan tampilan ringkas tiga elemen (judul, lokasi, sektor), menambahkan jumlah live pada kotak CTA (`8 dokumen kajian peluang pada 5 sektor.`), serta mempertahankan kartu fallback `border-dashed` bila API tidak merespons.
 - **Thumbnail Berita Sekunder (`components/sections/LatestDocuments.vue`)**: Menambahkan thumbnail kanan (`w-20 sm:w-24 aspect-[16/10]`, `loading="lazy"`, `alt=""`, `referrerpolicy="no-referrer"`, fallback ikon `newspaper`, dan `motion-reduce:`) pada tiga berita sekunder di beranda agar seluruh empat berita menampilkan gambar tanpa mengganggu rata kiri teks.
 
 ### Diubah
