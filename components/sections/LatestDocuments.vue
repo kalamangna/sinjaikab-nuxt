@@ -56,7 +56,7 @@
                   >
                     {{ formatDate(featuredNews.pubDate) }}
                   </time>
-                  <h3 class="font-display font-bold text-2xl sm:text-[1.65rem] text-civic-ink group-hover:text-civic-emerald leading-[1.15] tracking-[-0.015em] transition-colors line-clamp-3">
+                  <h3 class="font-display font-bold text-2xl sm:text-[1.65rem] text-civic-ink group-hover:text-civic-emerald leading-[1.2] tracking-[-0.015em] text-pretty transition-colors">
                     {{ featuredNews.title }}
                   </h3>
                   <p v-if="featuredNews.description" class="text-[13px] sm:text-sm text-civic-muted leading-relaxed line-clamp-3">
@@ -87,7 +87,7 @@
                   >
                     {{ formatDate(item.pubDate) }}
                   </time>
-                  <h3 class="font-sans font-semibold text-sm sm:text-[15px] text-civic-ink group-hover:text-civic-emerald leading-snug transition-colors line-clamp-3">
+                  <h3 class="font-sans font-semibold text-sm sm:text-[15px] text-civic-ink group-hover:text-civic-emerald leading-snug text-pretty transition-colors">
                     {{ item.title }}<span class="sr-only"> (buka di tab baru)</span>
                   </h3>
                 </div>

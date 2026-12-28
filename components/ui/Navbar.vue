@@ -6,33 +6,12 @@
     <!-- Utility Bar Institusional (Desktop) -->
     <div class="hidden md:block bg-civic-emerald text-white border-b border-civic-forest">
       <div class="container mx-auto pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem] h-8 flex items-center justify-between gap-4 text-[11px]">
-        <div class="flex items-center gap-3 min-w-0">
-          <span class="font-mono font-semibold text-civic-gold-bright tracking-[0.04em] whitespace-nowrap">
-            #samasamaki
-          </span>
-          <span class="text-white/90 truncate">
-            Kabupaten Sinjai, Sulawesi Selatan
-          </span>
-        </div>
-        <div class="flex items-center gap-2 shrink-0 font-semibold">
-          <a
-            href="https://ppid.sinjaikab.go.id/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center min-h-8 px-1.5 text-white hover:text-civic-gold-bright transition-colors whitespace-nowrap rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright"
-          >
-            PPID<span class="sr-only"> (buka di tab baru)</span>
-          </a>
-          <span aria-hidden="true" class="text-white/30 select-none">|</span>
-          <a
-            href="https://satudata.sinjaikab.go.id/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center min-h-8 px-1.5 text-white hover:text-civic-gold-bright transition-colors whitespace-nowrap rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright"
-          >
-            Satu Data<span class="sr-only"> (buka di tab baru)</span>
-          </a>
-        </div>
+        <span class="font-mono font-semibold text-civic-gold-bright tracking-[0.04em] whitespace-nowrap">
+          #samasamaki
+        </span>
+        <span class="text-white/90 truncate">
+          Kabupaten Sinjai, Sulawesi Selatan
+        </span>
       </div>
     </div>
 
@@ -43,7 +22,7 @@
       <!-- Identitas Resmi -->
       <NuxtLink
         to="/"
-        @click.prevent="onNavClick('/')"
+        @click="onNavClick($event, '/')"
         class="inline-flex items-center min-h-11 shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
       >
         <UiBrandMark />
@@ -53,42 +32,42 @@
       <div class="hidden lg:flex items-center gap-6 xl:gap-8">
         <NuxtLink
           to="/"
-          @click.prevent="onNavClick('/')"
-          :aria-current="isHomeActive ? 'page' : undefined"
-          class="relative py-2 text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
-          :class="isHomeActive ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
+          @click="onNavClick($event, '/')"
+          :aria-current="isHome ? 'page' : undefined"
+          class="relative inline-flex items-center min-h-11 text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          :class="isHome ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
         >
           Beranda
           <span
-            v-if="isHomeActive"
+            v-if="isHome"
             aria-hidden="true"
-            class="absolute inset-x-0 -bottom-[1px] h-[3px] bg-civic-gold-accent"
+            class="absolute inset-x-0 bottom-1.5 h-[3px] bg-civic-gold-accent"
           ></span>
         </NuxtLink>
         <NuxtLink
           to="/informasi"
           :aria-current="isInfoPage ? 'page' : undefined"
-          class="relative py-2 text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          class="relative inline-flex items-center min-h-11 text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
           :class="isInfoPage ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
         >
           Informasi Publik
           <span
             v-if="isInfoPage"
             aria-hidden="true"
-            class="absolute inset-x-0 -bottom-[1px] h-[3px] bg-civic-gold-accent"
+            class="absolute inset-x-0 bottom-1.5 h-[3px] bg-civic-gold-accent"
           ></span>
         </NuxtLink>
         <NuxtLink
           to="/opd-wilayah"
           :aria-current="isOpdWilayahPage ? 'page' : undefined"
-          class="relative py-2 text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          class="relative inline-flex items-center min-h-11 text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
           :class="isOpdWilayahPage ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
         >
           OPD &amp; Wilayah
           <span
             v-if="isOpdWilayahPage"
             aria-hidden="true"
-            class="absolute inset-x-0 -bottom-[1px] h-[3px] bg-civic-gold-accent"
+            class="absolute inset-x-0 bottom-1.5 h-[3px] bg-civic-gold-accent"
           ></span>
         </NuxtLink>
       </div>
@@ -97,7 +76,7 @@
       <div class="flex items-center gap-1.5 min-[360px]:gap-2 shrink-0">
         <NuxtLink
           :to="isHome ? '#kontak-darurat' : '/#kontak-darurat'"
-          @click.prevent="onNavClick('#kontak-darurat')"
+          @click="onNavClick($event, '#kontak-darurat')"
           class="inline-flex items-center justify-center gap-1.5 lg:gap-2 min-h-11 [@media(pointer:fine)]:min-h-10 px-2.5 min-[360px]:px-3 lg:px-4 xl:px-5 bg-civic-crimson hover:brightness-90 active:brightness-[0.85] text-white rounded-lg text-[11px] min-[360px]:text-xs uppercase tracking-[0.05em] min-[360px]:tracking-[0.06em] font-bold transition-[filter] duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson focus-visible:ring-offset-2"
         >
           <AppIcon name="phone" class="max-[359px]:hidden text-[11px] min-[360px]:text-xs" />
@@ -111,6 +90,7 @@
         >
           <AppIcon name="newspaper" class="text-xs" />
           <span>Portal Berita<span class="sr-only"> (buka di tab baru)</span></span>
+          <AppIcon name="arrow-up-right-from-square" class="text-[10px] opacity-85" />
         </a>
 
         <button
@@ -134,18 +114,19 @@
       class="lg:hidden fixed inset-x-0 bottom-0 top-[calc(4rem+env(safe-area-inset-top))] md:top-[calc(6.5rem+env(safe-area-inset-top))] bg-civic-ink/30"
       @click="closeMobileMenu(false)"
     ></div>
-    <div
+    <nav
       v-if="mobileMenuOpen"
       id="mobile-nav-panel"
+      aria-label="Menu navigasi"
       class="lg:hidden relative z-10 bg-civic-surface-low border-t border-b border-civic-line max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] md:max-h-[calc(100dvh-6.5rem-env(safe-area-inset-top))] overflow-y-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
     >
       <div class="flex flex-col gap-1">
         <NuxtLink
           to="/"
-          @click.prevent="onNavClick('/')"
-          :aria-current="isHomeActive ? 'page' : undefined"
+          @click="onNavClick($event, '/')"
+          :aria-current="isHome ? 'page' : undefined"
           class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
-          :class="isHomeActive ? 'bg-civic-variant text-civic-emerald font-semibold' : 'text-civic-ink hover:bg-civic-surface'"
+          :class="isHome ? 'bg-civic-variant text-civic-emerald font-semibold' : 'text-civic-ink hover:bg-civic-surface'"
         >
           Beranda
         </NuxtLink>
@@ -177,10 +158,11 @@
           >
             <AppIcon name="newspaper" class="text-xs" />
             <span>Portal Berita<span class="sr-only"> (buka di tab baru)</span></span>
+            <AppIcon name="arrow-up-right-from-square" class="text-[10px] opacity-85" />
           </a>
         </div>
       </div>
-    </div>
+    </nav>
   </header>
 </template>
 
@@ -196,7 +178,6 @@ const { handleNavClick } = useScrollTo();
 const isHome = computed(() => route.path === "/");
 const isInfoPage = computed(() => route.path.startsWith("/informasi"));
 const isOpdWilayahPage = computed(() => route.path.startsWith("/opd-wilayah"));
-const isHomeActive = isHome;
 
 const closeMobileMenu = (restoreFocus = false) => {
   if (!mobileMenuOpen.value) return;
@@ -206,7 +187,11 @@ const closeMobileMenu = (restoreFocus = false) => {
   }
 };
 
-const onNavClick = async (target: string) => {
+const onNavClick = async (event: MouseEvent, target: string) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+    return;
+  }
+  event.preventDefault();
   mobileMenuOpen.value = false;
   await nextTick();
   handleNavClick(target);
