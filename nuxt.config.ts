@@ -31,7 +31,8 @@ export default defineNuxtConfig({
 
   routeRules: {
     "/": { prerender: true },
-    "/instansi": { prerender: true },
+    "/opd-wilayah": { prerender: true },
+    "/instansi": { redirect: { to: "/opd-wilayah", statusCode: 301 } },
     "/sitemap.xml": { swr: 900 },
     "/informasi/*": { swr: 3600 },
   },

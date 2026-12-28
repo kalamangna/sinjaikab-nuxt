@@ -1,7 +1,7 @@
 <template>
   <section
     id="kontak-darurat"
-    class="scroll-mt-[calc(4rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+env(safe-area-inset-top))] py-14 md:py-20 bg-civic-surface border-t-4 border-t-civic-crimson print:bg-white print:border-t print:border-civic-line"
+    class="scroll-mt-[calc(4rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+env(safe-area-inset-top))] py-14 md:py-20 bg-civic-surface border-t-4 border-t-civic-crimson focus:outline-none print:bg-white print:border-t print:border-civic-line"
   >
     <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
       <div class="flex flex-col md:flex-row md:items-baseline justify-between gap-2 pb-3.5 mb-7 border-b-2 border-civic-crimson print:border-civic-line">

@@ -9,15 +9,25 @@ const getScrollBehavior = (): ScrollBehavior =>
 const waitForElement = (selector: string, maxFrames = 90): Promise<HTMLElement | null> =>
   new Promise((resolve) => {
     let frames = 0
+    let lastTop: number | null = null
+    let stableFrames = 0
     const check = () => {
       const el = document.querySelector<HTMLElement>(selector)
       if (el) {
-        // Tunggu satu frame tambahan agar layout dan tinggi header stabil
-        requestAnimationFrame(() => resolve(el))
-        return
+        const currentTop = Math.round(el.getBoundingClientRect().top + window.scrollY)
+        if (lastTop === currentTop) {
+          stableFrames += 1
+          if (stableFrames >= 3) {
+            resolve(el)
+            return
+          }
+        } else {
+          lastTop = currentTop
+          stableFrames = 0
+        }
       }
       if (++frames >= maxFrames) {
-        resolve(null)
+        resolve(document.querySelector<HTMLElement>(selector))
         return
       }
       requestAnimationFrame(check)

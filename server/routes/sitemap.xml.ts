@@ -37,7 +37,7 @@ export default defineCachedEventHandler(
         priority: "0.9",
       },
       {
-        loc: `${baseUrl}/instansi`,
+        loc: `${baseUrl}/opd-wilayah`,
         lastmod: today,
         changefreq: "weekly",
         priority: "0.8",

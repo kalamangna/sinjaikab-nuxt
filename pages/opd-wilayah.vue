@@ -7,36 +7,27 @@
           theme="dark"
           :breadcrumbs="[
             { title: 'Beranda', url: '/' },
-            { title: 'Instansi' }
+            { title: 'OPD & Wilayah' }
           ]"
         />
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div class="max-w-2xl">
             <h1 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white print:text-civic-ink leading-[1.06] tracking-[-0.02em] mb-3.5">
-              Direktori Instansi &amp; Wilayah
+              OPD &amp; Wilayah
             </h1>
             <div aria-hidden="true" class="w-14 h-[3px] bg-civic-gold-accent print:bg-civic-emerald mb-3.5"></div>
             <p class="text-civic-sage-light print:text-civic-muted text-sm sm:text-base md:text-lg leading-relaxed">
-              Daftar OPD, kecamatan, kelurahan, dan desa beserta website resmi.
+              Website resmi OPD, kecamatan, kelurahan, dan desa.
             </p>
-            <a
-              href="https://webmon.sinjaikab.go.id/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="print:hidden mt-3 inline-flex items-center gap-1.5 min-h-11 [@media(pointer:fine)]:min-h-0 text-xs sm:text-sm font-medium text-white underline underline-offset-4 decoration-white/50 hover:decoration-civic-gold-bright hover:text-civic-gold-bright transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-civic-forest"
-            >
-              <span>Pantau status website di WebMon Sinjai<span class="sr-only"> (buka di tab baru)</span></span>
-              <AppIcon name="arrow-up-right-from-square" class="text-[10px] shrink-0" />
-            </a>
           </div>
           <div
-            class="print:hidden inline-flex items-center gap-3 px-3.5 py-2 rounded-lg bg-civic-emerald border border-white/25 text-xs text-white self-start md:self-auto shrink-0"
+            class="print:hidden inline-flex flex-wrap items-center gap-x-3 gap-y-1 px-3.5 py-2 rounded-lg bg-civic-emerald border border-white/25 text-xs text-white self-start md:self-auto shrink-0"
           >
             <span class="inline-flex items-center gap-1.5">
               <span aria-hidden="true" class="w-2 h-2 rounded-full bg-civic-gold-bright"></span>
-              <span class="font-mono font-semibold tabular-nums">{{ totalCount }} Unit</span>
+              <span class="font-mono font-semibold tabular-nums">{{ totalCount }} OPD &amp; Wilayah</span>
             </span>
-            <span aria-hidden="true" class="text-white/30 select-none">|</span>
+            <span aria-hidden="true" class="hidden min-[360px]:inline text-white/30 select-none">|</span>
             <span class="font-mono font-medium tabular-nums text-civic-sage-light">{{ activeWebsiteCount }} Website Aktif</span>
           </div>
         </div>
@@ -48,8 +39,8 @@
         <!-- Tab Kategori -->
         <div
           role="group"
-          aria-label="Filter kategori instansi dan wilayah"
-          class="print:hidden flex items-center gap-2 p-1 -m-1 mb-4 overflow-x-auto"
+          aria-label="Filter kategori OPD dan wilayah"
+          class="print:hidden flex flex-wrap items-center gap-2 mb-5"
         >
           <button
             v-for="tab in categoryTabs"
@@ -58,7 +49,7 @@
             :aria-pressed="activeTab === tab.value"
             @click="selectTab(tab.value)"
             :class="[
-              'shrink-0 inline-flex items-center gap-2 min-h-11 [@media(pointer:fine)]:min-h-10 px-4 rounded-lg border text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2 focus-visible:ring-offset-civic-paper',
+              'shrink-0 inline-flex items-center gap-1.5 sm:gap-2 min-h-11 [@media(pointer:fine)]:min-h-10 px-3 sm:px-4 rounded-lg border text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2 focus-visible:ring-offset-civic-paper',
               activeTab === tab.value
                 ? 'bg-civic-emerald border-civic-emerald text-white'
                 : 'bg-white border-civic-line text-civic-ink hover:bg-civic-surface'
@@ -79,15 +70,15 @@
         </div>
 
         <!-- Bilah Filter -->
-        <div class="print:hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center bg-white p-4 sm:p-5 rounded-xl border border-civic-line mb-8 relative z-50">
-          <div class="lg:col-span-6 min-w-0 relative">
-            <label for="instansi-search" class="sr-only">Cari nama instansi, kecamatan, kelurahan, atau desa</label>
+        <div class="print:hidden grid grid-cols-1 sm:grid-cols-[1fr_auto] md:grid-cols-12 gap-3 items-center bg-white p-4 sm:p-5 rounded-xl border border-civic-line mb-8 relative z-50">
+          <div class="sm:col-span-2 md:col-span-5 lg:col-span-6 min-w-0 relative">
+            <label for="opd-wilayah-search" class="sr-only">Cari nama OPD, kecamatan, kelurahan, desa, atau domain</label>
             <input
-              id="instansi-search"
+              id="opd-wilayah-search"
               ref="searchInputRef"
               v-model="searchQuery"
-              type="search"
-              placeholder="Cari nama instansi, kecamatan, atau domain"
+              type="text"
+              placeholder="Contoh: Bappeda, Sinjai Utara, desa.id"
               class="w-full h-11 pl-9 pr-11 border border-civic-outline rounded-lg focus:outline-none focus:border-civic-emerald focus:ring-2 focus:ring-civic-emerald focus:ring-offset-1 transition-colors text-base sm:text-sm bg-white text-civic-ink placeholder:text-civic-muted"
             />
             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-civic-muted" aria-hidden="true">
@@ -105,27 +96,25 @@
             </button>
           </div>
 
-          <div class="lg:col-span-4 min-w-0 relative z-40">
+          <div class="md:col-span-4 min-w-0 relative z-40">
             <CustomSelect
               v-model="selectedDistrict"
               :options="districtOptions"
               labelKey="label"
               valueKey="value"
-              placeholder="Semua Kecamatan"
-              aria-label="Filter berdasarkan kecamatan induk"
+              :placeholder="isDistrictFilterEnabled ? 'Semua Kecamatan' : 'Khusus Kelurahan & Desa'"
+              aria-label="Filter berdasarkan kecamatan"
               :disabled="!isDistrictFilterEnabled"
               :searchable="false"
             />
           </div>
 
-          <div class="sm:col-span-2 lg:col-span-2">
+          <div class="md:col-span-3 lg:col-span-2">
             <button
               type="button"
               :disabled="!canReset"
               @click="resetFilters"
               class="w-full h-11 px-4 bg-civic-surface enabled:hover:bg-civic-variant active:bg-civic-line disabled:opacity-45 disabled:cursor-not-allowed text-civic-ink rounded-lg transition-colors flex items-center justify-center gap-2 font-semibold text-sm whitespace-nowrap border border-civic-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1"
-              title="Reset Filter"
-              aria-label="Reset filter"
             >
               <span>Reset Filter</span>
             </button>
@@ -135,10 +124,10 @@
         <!-- Header Hasil -->
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-2 pb-3 mb-5 border-b-2 border-civic-emerald relative z-10">
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-civic-ink tracking-[-0.015em]">
-            Daftar Unit
+            Daftar OPD &amp; Wilayah
           </h2>
           <p class="text-xs text-civic-muted tabular-nums" role="status" aria-live="polite">
-            Menampilkan <span class="font-semibold text-civic-ink">{{ filteredInstitutions.length }}</span> dari <span class="font-semibold text-civic-ink">{{ totalCount }}</span> unit
+            Menampilkan <span class="font-semibold text-civic-ink">{{ filteredInstitutions.length }}</span> dari <span class="font-semibold text-civic-ink">{{ totalCount }}</span>
           </p>
         </div>
 
@@ -149,16 +138,16 @@
             <div
               tabindex="0"
               role="region"
-              aria-label="Daftar instansi dan wilayah Kabupaten Sinjai"
+              aria-label="Area gulir daftar OPD dan wilayah"
               class="hidden lg:block overflow-x-auto w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
             >
-              <table aria-label="Daftar instansi dan wilayah Kabupaten Sinjai" class="w-full bg-transparent table-fixed">
+              <table aria-label="Daftar OPD dan wilayah Kabupaten Sinjai" class="w-full bg-transparent table-fixed">
                 <thead>
                   <tr class="bg-civic-surface border-b-2 border-civic-emerald/80 text-left">
                     <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-12 xl:w-14 text-center">No</th>
-                    <th scope="col" class="py-3.5 px-4 xl:px-5 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase">Nama Unit</th>
+                    <th scope="col" class="py-3.5 px-4 xl:px-5 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase">Nama</th>
                     <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-28 xl:w-32">Kategori</th>
-                    <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-48 xl:w-56">Kecamatan Induk</th>
+                    <th v-if="isDistrictFilterEnabled" scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-48 xl:w-56">Kecamatan</th>
                     <th scope="col" class="py-3.5 px-3 xl:px-5 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-[272px] xl:w-72">Website Resmi</th>
                   </tr>
                 </thead>
@@ -166,7 +155,7 @@
                   <tr
                     v-for="(item, index) in filteredInstitutions"
                     :key="`${item.type}-${item.name}-${item.parentRegion || ''}`"
-                    class="transition-colors hover:bg-civic-paper"
+                    class="transition-colors hover:bg-civic-paper break-inside-avoid"
                   >
                     <td class="py-3.5 px-3 xl:px-4 text-center align-middle font-mono font-medium text-xs text-civic-muted tabular-nums">
                       {{ String(index + 1).padStart(2, '0') }}
@@ -184,13 +173,13 @@
                         {{ typeLabel(item.type) }}
                       </span>
                     </td>
-                    <td class="py-3.5 px-3 xl:px-4 align-middle">
+                    <td v-if="isDistrictFilterEnabled" class="py-3.5 px-3 xl:px-4 align-middle">
                       <span v-if="item.parentRegion" class="block text-xs font-medium text-civic-muted leading-snug">
                         {{ item.parentRegion }}
                       </span>
                       <span v-else class="block text-xs font-medium text-civic-muted leading-snug">
                         <span aria-hidden="true">—</span>
-                        <span class="sr-only">Tidak berlaku</span>
+                        <span class="sr-only">Tidak ada</span>
                       </span>
                     </td>
                     <td class="py-3.5 px-3 xl:px-5 align-middle">
@@ -222,7 +211,7 @@
               <div
                 v-for="item in filteredInstitutions"
                 :key="`mob-${item.type}-${item.name}-${item.parentRegion || ''}`"
-                class="bg-white p-4 sm:p-5 flex flex-col justify-between gap-3"
+                class="bg-white p-4 sm:p-5 flex flex-col justify-between gap-3 break-inside-avoid"
               >
                 <div class="space-y-2">
                   <div class="flex items-start justify-between gap-2">
@@ -247,7 +236,7 @@
                     :href="item.website"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="w-full inline-flex items-center justify-between gap-2 min-h-11 px-3.5 rounded-lg bg-civic-surface-low hover:bg-civic-variant active:bg-civic-variant border border-civic-line text-civic-emerald text-xs font-mono font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1"
+                    class="w-full inline-flex items-center justify-between gap-2 min-h-11 px-3.5 rounded-lg bg-civic-surface-low hover:bg-civic-variant active:bg-civic-variant border border-civic-line text-civic-emerald text-xs font-mono font-semibold transition-colors print:min-h-0 print:p-0 print:border-0 print:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1"
                   >
                     <span class="truncate">{{ formatDomain(item.website) }}</span>
                     <span class="sr-only"> — buka website resmi {{ item.name }} (buka di tab baru)</span>
@@ -261,14 +250,23 @@
                   </span>
                 </div>
               </div>
+
+              <!-- Pengisi dekoratif slot ganjil di tablet (2 kolom) -->
+              <div
+                v-if="filteredInstitutions.length % 2 === 1"
+                aria-hidden="true"
+                class="hidden md:block lg:hidden relative bg-civic-surface overflow-hidden print:hidden"
+              >
+                <UiHeritageVector :name="fillerVectorName" class="absolute inset-0 w-full h-full block" />
+              </div>
             </div>
           </template>
 
           <!-- Kondisi Kosong -->
           <div v-else class="px-6 py-14 text-center">
-            <p class="text-base font-semibold text-civic-ink">Unit tidak ditemukan</p>
+            <p class="text-base font-semibold text-civic-ink">Tidak ada hasil yang cocok</p>
             <p class="mt-1 text-sm text-civic-muted">
-              Ubah kata kunci pencarian, kategori, atau kecamatan yang dipilih.
+              Ubah kata kunci, pilih kategori lain, atau reset filter.
             </p>
             <button
               type="button"
@@ -281,16 +279,7 @@
         </div>
 
         <p class="mt-5 text-xs text-civic-muted leading-relaxed">
-          Data direktori disinkronkan dari
-          <a
-            href="https://webmon.sinjaikab.go.id/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-civic-emerald font-medium underline underline-offset-4 hover:text-civic-forest rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
-          >
-            WebMon Sinjai<span class="sr-only"> (buka di tab baru)</span>
-          </a>
-          (28 Desember 2026). Unit berstatus belum aktif ditampilkan tanpa tautan website.
+          Data per 28 Desember 2026. Label &ldquo;Belum tersedia&rdquo; menandakan website resmi belum aktif.
         </p>
       </div>
     </div>
@@ -298,8 +287,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
-import { institutions, type InstitutionType } from "~/data/instansi";
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from "vue";
+import { institutions, type InstitutionType } from "~/data/opd-wilayah";
 
 type TabValue = "semua" | InstitutionType;
 
@@ -355,6 +344,17 @@ const isDistrictFilterEnabled = computed(
   () => activeTab.value === "semua" || activeTab.value === "kelurahan" || activeTab.value === "desa"
 );
 
+const fillerVectorName = computed<'karampuang' | 'tongke-tongke' | 'pulau-sembilan'>(() => {
+  switch (activeTab.value) {
+    case "kelurahan":
+      return "tongke-tongke";
+    case "desa":
+      return "pulau-sembilan";
+    default:
+      return "karampuang";
+  }
+});
+
 const canReset = computed(
   () => activeTab.value !== "semua" || selectedDistrict.value !== "" || searchQuery.value.trim() !== ""
 );
@@ -398,14 +398,45 @@ const syncQuery = () => {
   const q = searchQuery.value.trim();
   if (q) nextQuery.q = q;
 
+  const sameTab = String(route.query.tab || "") === (nextQuery.tab || "");
+  const sameDistrict = String(route.query.kecamatan || "") === (nextQuery.kecamatan || "");
+  const sameQuery = String(route.query.q || "") === (nextQuery.q || "");
+  if (sameTab && sameDistrict && sameQuery) return;
+
   router.replace({ query: nextQuery });
 };
 
+const applyQueryToState = () => {
+  const rawTab = String(route.query.tab || "semua").toLowerCase() as TabValue;
+  const nextTab: TabValue = VALID_TABS.includes(rawTab) ? rawTab : "semua";
+  const allowDistrict = nextTab === "semua" || nextTab === "kelurahan" || nextTab === "desa";
+  const rawDistrict = String(route.query.kecamatan || "");
+  const nextDistrict =
+    allowDistrict && rawDistrict && districtOptions.value.some((opt) => opt.value === rawDistrict)
+      ? rawDistrict
+      : "";
+  const nextSearch = String(route.query.q || "");
+
+  if (activeTab.value !== nextTab) activeTab.value = nextTab;
+  if (selectedDistrict.value !== nextDistrict) selectedDistrict.value = nextDistrict;
+  if (searchQuery.value.trim() !== nextSearch.trim()) searchQuery.value = nextSearch;
+};
+
 let searchTimer: ReturnType<typeof setTimeout> | null = null;
+const cancelSearchTimer = () => {
+  if (searchTimer) {
+    clearTimeout(searchTimer);
+    searchTimer = null;
+  }
+};
+
 watch(searchQuery, () => {
   if (!isReady.value) return;
-  if (searchTimer) clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => syncQuery(), 200);
+  cancelSearchTimer();
+  searchTimer = setTimeout(() => {
+    searchTimer = null;
+    syncQuery();
+  }, 200);
 });
 
 watch(selectedDistrict, () => {
@@ -413,28 +444,27 @@ watch(selectedDistrict, () => {
   syncQuery();
 });
 
-onMounted(() => {
-  const rawTab = String(route.query.tab || "semua").toLowerCase() as TabValue;
-  if (VALID_TABS.includes(rawTab)) {
-    activeTab.value = rawTab;
+watch(
+  () => route.query,
+  () => {
+    if (!isReady.value) return;
+    cancelSearchTimer();
+    applyQueryToState();
   }
-  const rawDistrict = String(route.query.kecamatan || "");
-  if (
-    rawDistrict &&
-    isDistrictFilterEnabled.value &&
-    districtOptions.value.some((opt) => opt.value === rawDistrict)
-  ) {
-    selectedDistrict.value = rawDistrict;
-  }
-  searchQuery.value = String(route.query.q || "");
+);
+
+onMounted(async () => {
+  applyQueryToState();
+  await nextTick();
   isReady.value = true;
 });
 
 onBeforeUnmount(() => {
-  if (searchTimer) clearTimeout(searchTimer);
+  cancelSearchTimer();
 });
 
 const selectTab = (tab: TabValue) => {
+  cancelSearchTimer();
   activeTab.value = tab;
   if (tab === "opd" || tab === "kecamatan") {
     selectedDistrict.value = "";
@@ -443,11 +473,14 @@ const selectTab = (tab: TabValue) => {
 };
 
 const clearSearch = () => {
+  cancelSearchTimer();
   searchQuery.value = "";
+  syncQuery();
   searchInputRef.value?.focus();
 };
 
 const resetFilters = () => {
+  cancelSearchTimer();
   activeTab.value = "semua";
   selectedDistrict.value = "";
   searchQuery.value = "";
@@ -485,8 +518,8 @@ const formatDomain = (url: string) => url.replace(/^https?:\/\//i, "").replace(/
 // SEO & Metadata
 const rawBaseUrl = (config.public.baseUrl as string) || "https://sinjaikab.go.id";
 const baseUrl = rawBaseUrl.endsWith("/") ? rawBaseUrl.slice(0, -1) : rawBaseUrl;
-const pageUrl = `${baseUrl}/instansi`;
-const pageTitle = "Direktori Instansi & Wilayah";
+const pageUrl = `${baseUrl}/opd-wilayah`;
+const pageTitle = "OPD & Wilayah";
 const pageDescription = `Daftar ${totalCount} OPD, kecamatan, kelurahan, dan desa di Kabupaten Sinjai beserta tautan website resmi.`;
 
 useSeoMeta({
@@ -503,7 +536,7 @@ useHead({
   link: [{ key: "canonical", rel: "canonical", href: pageUrl }],
   script: [
     {
-      key: "instansi-jsonld",
+      key: "opd-wilayah-jsonld",
       type: "application/ld+json",
       innerHTML: JSON.stringify({
         "@context": "https://schema.org",
@@ -523,7 +556,7 @@ useHead({
             ...(item.website ? { url: item.website } : {}),
           })),
         },
-      }),
+      }).replace(/</g, "\\u003c"),
     },
   ],
 });

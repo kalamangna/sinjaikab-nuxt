@@ -16,7 +16,7 @@
         </div>
         <div class="flex items-center gap-2 shrink-0 font-semibold">
           <a
-            href="https://ppidkab.sinjaikab.go.id/"
+            href="https://ppid.sinjaikab.go.id/"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center min-h-8 px-1.5 text-white hover:text-civic-gold-bright transition-colors whitespace-nowrap rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright"
@@ -50,12 +50,12 @@
       </NuxtLink>
 
       <!-- Navigasi Desktop (mulai lg agar tablet 768px tetap lega) -->
-      <div class="hidden lg:flex items-center gap-4 xl:gap-7">
+      <div class="hidden lg:flex items-center gap-6 xl:gap-8">
         <NuxtLink
           to="/"
           @click.prevent="onNavClick('/')"
           :aria-current="isHomeActive ? 'page' : undefined"
-          class="relative py-2 text-[13px] xl:text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          class="relative py-2 text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
           :class="isHomeActive ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
         >
           Beranda
@@ -68,7 +68,7 @@
         <NuxtLink
           to="/informasi"
           :aria-current="isInfoPage ? 'page' : undefined"
-          class="relative py-2 text-[13px] xl:text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          class="relative py-2 text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
           :class="isInfoPage ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
         >
           Informasi Publik
@@ -79,42 +79,14 @@
           ></span>
         </NuxtLink>
         <NuxtLink
-          to="/instansi"
-          :aria-current="isInstansiPage ? 'page' : undefined"
-          class="relative py-2 text-[13px] xl:text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
-          :class="isInstansiPage ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
+          to="/opd-wilayah"
+          :aria-current="isOpdWilayahPage ? 'page' : undefined"
+          class="relative py-2 text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          :class="isOpdWilayahPage ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
         >
-          Instansi
+          OPD &amp; Wilayah
           <span
-            v-if="isInstansiPage"
-            aria-hidden="true"
-            class="absolute inset-x-0 -bottom-[1px] h-[3px] bg-civic-gold-accent"
-          ></span>
-        </NuxtLink>
-        <NuxtLink
-          :to="isHome ? '#data-investasi' : '/#data-investasi'"
-          @click.prevent="onNavClick('#data-investasi')"
-          :aria-current="isSectionActive('data-investasi') ? 'location' : undefined"
-          class="relative py-2 text-[13px] xl:text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
-          :class="isSectionActive('data-investasi') ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
-        >
-          Data &amp; Investasi
-          <span
-            v-if="isSectionActive('data-investasi')"
-            aria-hidden="true"
-            class="absolute inset-x-0 -bottom-[1px] h-[3px] bg-civic-gold-accent"
-          ></span>
-        </NuxtLink>
-        <NuxtLink
-          :to="isHome ? '#layanan' : '/#layanan'"
-          @click.prevent="onNavClick('#layanan')"
-          :aria-current="isSectionActive('layanan') ? 'location' : undefined"
-          class="relative py-2 text-[13px] xl:text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
-          :class="isSectionActive('layanan') ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
-        >
-          Layanan Digital
-          <span
-            v-if="isSectionActive('layanan')"
+            v-if="isOpdWilayahPage"
             aria-hidden="true"
             class="absolute inset-x-0 -bottom-[1px] h-[3px] bg-civic-gold-accent"
           ></span>
@@ -126,9 +98,9 @@
         <NuxtLink
           :to="isHome ? '#kontak-darurat' : '/#kontak-darurat'"
           @click.prevent="onNavClick('#kontak-darurat')"
-          class="inline-flex items-center justify-center gap-1.5 lg:gap-2 min-h-11 [@media(pointer:fine)]:min-h-10 px-2.5 min-[360px]:px-3 lg:px-4 xl:px-5 bg-civic-crimson hover:bg-civic-crimson/90 active:bg-civic-crimson/85 text-white rounded-lg text-[11px] min-[360px]:text-xs uppercase tracking-[0.05em] min-[360px]:tracking-[0.06em] font-bold transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson focus-visible:ring-offset-2"
+          class="inline-flex items-center justify-center gap-1.5 lg:gap-2 min-h-11 [@media(pointer:fine)]:min-h-10 px-2.5 min-[360px]:px-3 lg:px-4 xl:px-5 bg-civic-crimson hover:brightness-90 active:brightness-[0.85] text-white rounded-lg text-[11px] min-[360px]:text-xs uppercase tracking-[0.05em] min-[360px]:tracking-[0.06em] font-bold transition-[filter] duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson focus-visible:ring-offset-2"
         >
-          <AppIcon name="phone" class="text-[11px] min-[360px]:text-xs" />
+          <AppIcon name="phone" class="max-[359px]:hidden text-[11px] min-[360px]:text-xs" />
           <span>Darurat</span>
         </NuxtLink>
         <a
@@ -187,31 +159,13 @@
           Informasi Publik
         </NuxtLink>
         <NuxtLink
-          to="/instansi"
+          to="/opd-wilayah"
           @click="mobileMenuOpen = false"
-          :aria-current="isInstansiPage ? 'page' : undefined"
+          :aria-current="isOpdWilayahPage ? 'page' : undefined"
           class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
-          :class="isInstansiPage ? 'bg-civic-variant text-civic-emerald font-semibold' : 'text-civic-ink hover:bg-civic-surface'"
+          :class="isOpdWilayahPage ? 'bg-civic-variant text-civic-emerald font-semibold' : 'text-civic-ink hover:bg-civic-surface'"
         >
-          Instansi
-        </NuxtLink>
-        <NuxtLink
-          :to="isHome ? '#data-investasi' : '/#data-investasi'"
-          @click.prevent="onNavClick('#data-investasi')"
-          :aria-current="isSectionActive('data-investasi') ? 'location' : undefined"
-          class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
-          :class="isSectionActive('data-investasi') ? 'bg-civic-variant text-civic-emerald font-semibold' : 'text-civic-ink hover:bg-civic-surface'"
-        >
-          Data &amp; Investasi
-        </NuxtLink>
-        <NuxtLink
-          :to="isHome ? '#layanan' : '/#layanan'"
-          @click.prevent="onNavClick('#layanan')"
-          :aria-current="isSectionActive('layanan') ? 'location' : undefined"
-          class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
-          :class="isSectionActive('layanan') ? 'bg-civic-variant text-civic-emerald font-semibold' : 'text-civic-ink hover:bg-civic-surface'"
-        >
-          Layanan Digital
+          OPD &amp; Wilayah
         </NuxtLink>
         <div class="mt-2 pt-3 border-t border-civic-line">
           <a
@@ -231,66 +185,18 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from "vue";
-
-const SPY_SECTION_IDS = [
-  "berita-ppid",
-  "jelajah",
-  "visi-misi",
-  "program-prioritas",
-  "data-investasi",
-  "layanan",
-  "kontak-darurat",
-] as const;
+import { ref, computed, watch, nextTick } from "vue";
 
 const mobileMenuOpen = ref(false);
 const menuToggleRef = ref<HTMLButtonElement | null>(null);
-const activeSection = ref("");
 
 const route = useRoute();
 const { handleNavClick } = useScrollTo();
 
 const isHome = computed(() => route.path === "/");
 const isInfoPage = computed(() => route.path.startsWith("/informasi"));
-const isInstansiPage = computed(() => route.path.startsWith("/instansi"));
-
-const isSectionActive = (id: string) => isHome.value && activeSection.value === id;
-const isHomeActive = computed(
-  () =>
-    isHome.value &&
-    activeSection.value !== "data-investasi" &&
-    activeSection.value !== "layanan" &&
-    activeSection.value !== "kontak-darurat"
-);
-
-let rafId: number | null = null;
-
-const updateActiveSection = () => {
-  if (!import.meta.client) return;
-  if (!isHome.value) {
-    activeSection.value = "";
-    return;
-  }
-  const threshold = getHeaderBottomOffset() + 48;
-  let current = "";
-  for (const id of SPY_SECTION_IDS) {
-    const el = document.getElementById(id);
-    if (!el) continue;
-    if (el.getBoundingClientRect().top <= threshold) {
-      current = id;
-    }
-  }
-  // Anggap puncak halaman sebagai Beranda saat belum melewati seksi pertama
-  activeSection.value = window.scrollY < 160 ? "" : current;
-};
-
-const onScroll = () => {
-  if (rafId !== null) return;
-  rafId = window.requestAnimationFrame(() => {
-    rafId = null;
-    updateActiveSection();
-  });
-};
+const isOpdWilayahPage = computed(() => route.path.startsWith("/opd-wilayah"));
+const isHomeActive = isHome;
 
 const closeMobileMenu = (restoreFocus = false) => {
   if (!mobileMenuOpen.value) return;
@@ -306,27 +212,10 @@ const onNavClick = async (target: string) => {
   handleNavClick(target);
 };
 
-onMounted(() => {
-  updateActiveSection();
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll, { passive: true });
-});
-
-onBeforeUnmount(() => {
-  if (rafId !== null) {
-    window.cancelAnimationFrame(rafId);
-    rafId = null;
-  }
-  window.removeEventListener("scroll", onScroll);
-  window.removeEventListener("resize", onScroll);
-});
-
 watch(
   () => route.fullPath,
-  async () => {
+  () => {
     mobileMenuOpen.value = false;
-    await nextTick();
-    updateActiveSection();
   }
 );
 </script>
