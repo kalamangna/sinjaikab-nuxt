@@ -228,7 +228,22 @@
               class="hidden lg:block"
             />
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-1 gap-3 sm:gap-4">
+              <a
+                href="https://ppid.sinjaikab.go.id/laporan/survei"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group bg-white rounded-xl border border-civic-line hover:border-civic-emerald p-4 sm:p-5 flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+              >
+                <div class="min-w-0">
+                  <p class="text-xs font-medium text-civic-muted">Evaluasi layanan</p>
+                  <p class="font-sans text-sm font-semibold text-civic-ink group-hover:text-civic-emerald leading-snug mt-0.5">
+                    Survei Kepuasan Masyarakat<span class="sr-only"> (buka di tab baru)</span>
+                  </p>
+                </div>
+                <AppIcon name="arrow-up-right-from-square" class="text-xs text-civic-emerald shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
+              </a>
+
               <NuxtLink
                 to="/opd-wilayah"
                 class="group bg-white rounded-xl border border-civic-line hover:border-civic-emerald p-4 sm:p-5 flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"

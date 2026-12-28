@@ -17,6 +17,13 @@ interface HomeNewsItem {
   image: string;
 }
 
+interface HomeGprItem {
+  title: string;
+  link: string;
+  pubDate: string;
+  isHoaxCheck: boolean;
+}
+
 interface HomeSatuDataSummary {
   datasetCount: number;
   themeCount: number;
@@ -48,6 +55,11 @@ const newsAsync = useAsyncData<{ items: HomeNewsItem[] }>(
   () => $fetch("/api/home-news"),
   { lazy: true, default: () => ({ items: [] }) }
 );
+const gprAsync = useAsyncData<{ items: HomeGprItem[] }>(
+  "home-gpr",
+  () => $fetch("/api/home-gpr"),
+  { lazy: true, default: () => ({ items: [] }) }
+);
 const satuDataAsync = useAsyncData<HomeSatuDataSummary>(
   "home-satudata",
   () => $fetch("/api/home-satudata"),
@@ -61,11 +73,12 @@ const investmentAsync = useAsyncData<HomeInvestmentSummary>(
 
 // Tunggu hanya saat SSR/prerender agar navigasi klien dari /informasi ke / tidak terblokir API lambat
 if (import.meta.server) {
-  await Promise.all([docsAsync, newsAsync, satuDataAsync, investmentAsync]);
+  await Promise.all([docsAsync, newsAsync, gprAsync, satuDataAsync, investmentAsync]);
 }
 
 const { data: homeDocs } = docsAsync;
 const { data: homeNews } = newsAsync;
+const { data: homeGpr } = gprAsync;
 const { data: homeSatuData } = satuDataAsync;
 const { data: homeInvestment } = investmentAsync;
 
@@ -151,6 +164,7 @@ const services = [
     <SectionsLatestDocuments
       :initial-docs="homeDocs?.items || []"
       :initial-news="homeNews?.items || []"
+      :initial-gpr="homeGpr?.items || []"
     />
     <SectionsExploreSinjai />
     <UiSectionDivider variant="to-forest" />

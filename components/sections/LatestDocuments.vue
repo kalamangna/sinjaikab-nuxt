@@ -242,6 +242,59 @@
           </div>
         </div>
       </div>
+
+      <!-- Berita Nasional GPR Kemkomdigi (penuh 4 kolom agar tidak menyisakan ruang kosong di bawah Dokumen Terbaru) -->
+      <div v-if="gprItems.length > 0" class="print:hidden mt-10 pt-8 border-t border-civic-line space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-0">
+          <h3 class="text-xs font-semibold uppercase tracking-[0.08em] text-civic-muted">
+            Berita Nasional
+          </h3>
+          <a
+            href="https://komdigi.go.id/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex items-center gap-1 min-h-11 [@media(pointer:fine)]:min-h-0 text-xs font-semibold text-civic-emerald hover:text-civic-forest transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
+          >
+            <span>Kemkomdigi<span class="sr-only"> (buka di tab baru)</span></span>
+            <AppIcon name="arrow-up-right-from-square" class="text-[10px] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
+          </a>
+        </div>
+        <nav
+          aria-label="Berita nasional dari Kemkomdigi"
+          class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-px bg-civic-line border border-civic-line rounded-xl overflow-hidden"
+        >
+          <a
+            v-for="item in gprItems"
+            :key="item.link"
+            :href="item.link"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group h-full min-h-11 px-4 py-3.5 bg-white hover:bg-civic-surface-low active:bg-civic-surface flex items-start justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
+          >
+            <div class="min-w-0 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span
+                  v-if="item.isHoaxCheck"
+                  class="px-1.5 py-0.5 rounded bg-civic-crimson/10 border border-civic-crimson/30 text-civic-crimson text-[11px] font-semibold uppercase tracking-[0.04em] leading-none"
+                >
+                  Klarifikasi Hoaks
+                </span>
+                <time
+                  v-if="item.pubDate"
+                  :datetime="item.pubDate"
+                  class="font-mono font-medium text-civic-muted tabular-nums"
+                >
+                  {{ formatDate(item.pubDate) }}
+                </time>
+              </div>
+              <p class="text-xs sm:text-[13px] font-semibold text-civic-ink group-hover:text-civic-emerald leading-snug text-pretty transition-colors">
+                {{ item.title }}<span class="sr-only"> (buka di tab baru)</span>
+              </p>
+            </div>
+            <AppIcon name="arrow-up-right-from-square" class="mt-0.5 text-[10px] text-civic-emerald/75 group-hover:text-civic-emerald shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
+          </a>
+        </nav>
+      </div>
     </div>
   </section>
 </template>
@@ -265,9 +318,17 @@ interface NewsItem {
   image: string;
 }
 
+interface GprItem {
+  title: string;
+  link: string;
+  pubDate: string;
+  isHoaxCheck: boolean;
+}
+
 const props = defineProps<{
   initialDocs: DocItem[];
   initialNews: NewsItem[];
+  initialGpr?: GprItem[];
 }>();
 
 const internalTransparencyLinks = [
@@ -284,6 +345,7 @@ const externalPpidLinks = [
 
 const latestDocs = ref<DocItem[]>(props.initialDocs);
 const newsItems = ref<NewsItem[]>(props.initialNews);
+const gprItems = ref<GprItem[]>(props.initialGpr || []);
 
 const featuredNews = computed(() => newsItems.value[0] || null);
 const secondaryNews = computed(() => newsItems.value.slice(1, 4));
@@ -302,6 +364,15 @@ watch(
   (items) => {
     if (newsItems.value.length === 0 && items.length > 0) {
       newsItems.value = items;
+    }
+  }
+);
+
+watch(
+  () => props.initialGpr,
+  (items) => {
+    if (gprItems.value.length === 0 && Array.isArray(items) && items.length > 0) {
+      gprItems.value = items;
     }
   }
 );
@@ -354,6 +425,17 @@ onMounted(async () => {
     }
   };
 
-  await Promise.all([fetchDocs(), fetchNews()]);
+  const fetchGpr = async () => {
+    try {
+      const res = await $fetch<{ items?: GprItem[] }>("/api/home-gpr", { timeout: 6000 });
+      if (Array.isArray(res?.items) && res.items.length > 0) {
+        gprItems.value = res.items;
+      }
+    } catch {
+      // Abaikan bila feed Kemkomdigi tidak merespons
+    }
+  };
+
+  await Promise.all([fetchDocs(), fetchNews(), fetchGpr()]);
 });
 </script>

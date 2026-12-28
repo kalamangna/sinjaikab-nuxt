@@ -266,7 +266,7 @@
               class="hidden lg:block"
             />
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3 sm:gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-1 gap-3 sm:gap-4">
               <NuxtLink
                 to="/#visi-misi"
                 class="group bg-white rounded-xl border border-civic-line hover:border-civic-emerald p-4 sm:p-5 flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"

@@ -4,7 +4,7 @@ Website resmi Pemerintah Kabupaten Sinjai berbasis Nuxt 3 dan Tailwind CSS untuk
 
 ## Fitur Utama
 
-- Portal berita daerah, direktori layanan digital, dan kontak darurat 24 jam
+- Portal berita daerah, berita nasional Kemkomdigi, direktori layanan digital, dan kontak darurat 24 jam
 - Arsip dokumen publik PPID dengan pencarian, filter, dan pratinjau berkas
 - Direktori website resmi OPD, kecamatan, kelurahan, dan desa di `/opd-wilayah`
 - Publikasi visi, misi, serta lima pilar program prioritas daerah
