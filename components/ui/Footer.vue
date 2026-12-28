@@ -74,20 +74,42 @@
       </div>
 
       <div
-        class="pt-6 border-t border-white/20 print:border-civic-line flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-civic-on-dark/80 print:text-civic-muted"
+        class="pt-6 border-t border-white/20 print:border-civic-line flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs text-civic-on-dark/80 print:text-civic-muted"
       >
         <p class="font-mono font-semibold tabular-nums text-civic-gold-bright print:text-civic-ink">
           &copy; {{ currentYear }} Pemerintah Kabupaten Sinjai
         </p>
-        <p class="text-civic-on-dark/80 print:text-civic-muted">
-          Dinas Komunikasi, Informatika dan Persandian
-        </p>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <nav aria-label="Informasi kebijakan" class="print:hidden flex flex-wrap items-center gap-x-4 gap-y-1">
+            <NuxtLink
+              to="/kebijakan-privasi"
+              :aria-current="route.path === '/kebijakan-privasi' ? 'page' : undefined"
+              class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 hover:text-white hover:underline underline-offset-4 transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright"
+              :class="route.path === '/kebijakan-privasi' ? 'text-white underline font-semibold' : 'text-civic-on-dark/85'"
+            >
+              Kebijakan Privasi
+            </NuxtLink>
+            <NuxtLink
+              to="/aksesibilitas"
+              :aria-current="route.path === '/aksesibilitas' ? 'page' : undefined"
+              class="inline-flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 hover:text-white hover:underline underline-offset-4 transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright"
+              :class="route.path === '/aksesibilitas' ? 'text-white underline font-semibold' : 'text-civic-on-dark/85'"
+            >
+              Aksesibilitas
+            </NuxtLink>
+          </nav>
+          <span aria-hidden="true" class="hidden sm:inline text-white/30 print:hidden select-none">|</span>
+          <p class="text-civic-on-dark/80 print:text-civic-muted">
+            Dinas Komunikasi, Informatika dan Persandian
+          </p>
+        </div>
       </div>
     </div>
   </footer>
 </template>
 
 <script setup lang="ts">
+const route = useRoute();
 const { handleNavClick } = useScrollTo();
 
 const currentYear = new Intl.DateTimeFormat("en-US", {

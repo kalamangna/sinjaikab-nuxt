@@ -6,8 +6,22 @@ Format ini berpedoman pada [Keep a Changelog](https://keepachangelog.com/id/1.0.
 
 ## [Unreleased]
 
+### Ditambahkan
+- **Halaman `Kebijakan Privasi` & `Pernyataan Aksesibilitas` (`pages/kebijakan-privasi.vue`, `pages/aksesibilitas.vue`, `components/ui/Footer.vue`, `nuxt.config.ts`, `server/routes/sitemap.xml.ts`)**: Tambah dua halaman kepatuhan UU PDP dan SPBE dengan tata letak dua kolom (`lg:col-span-8` artikel + `lg:col-span-4 lg:sticky` panel `Isi Halaman` dan tautan silang), mode cetak bersih, navigasi fokus anchor (`tabindex="-1"`, `scroll-mt-*`), serta bahasa warga tanpa jargon teknis. Daftarkan kedua rute di `prerender`, `sitemap.xml` (`yearly`, prioritas `0.4`), dan baris bawah `Footer.vue` lengkap dengan `aria-current="page"`.
+- **Web App Manifest (`public/manifest.webmanifest`, `app.vue`)**: Tambah `manifest.webmanifest` (`Pemkab Sinjai`, `theme_color` `#004129`, `background_color` `#FCF9F0`, ikon `180x180` dan `500x500`) dan tautan `<link rel="manifest">` pada `<head>`.
+- **Script Pemeriksaan Tipe (`package.json`)**: Tambah script `"typecheck": "nuxt typecheck"`.
+
 ### Diubah
+- **Header `Strict-Transport-Security` (`vercel.json`)**: Tambah `Strict-Transport-Security: max-age=31536000` pada seluruh rute tanpa `includeSubDomains` maupun `preload` agar subdomain OPD dan desa tidak terblokir bila ada sertifikat TLS belum aktif; redirect `/cpanel`, `/whm`, dan `/webmail` dipertahankan.
 - **Penyederhanaan Utility Bar & Aksesibilitas Navigasi (`components/ui/Navbar.vue`)**: Hapus tautan `PPID` dan `Satu Data` dari utility bar desktop dan pindahkan teks `Kabupaten Sinjai, Sulawesi Selatan` ke sisi kanan sejajar `#samasamaki` sehingga tinggi bar tetap `h-8` tanpa target sentuh kecil di tablet. Ubah `#mobile-nav-panel` menjadi landmark `<nav aria-label="Menu navigasi">`, naikkan tinggi tautan nav desktop ke `min-h-11` (`bottom-1.5` untuk garis emas aktif), tambahkan ikon `arrow-up-right-from-square` pada tombol eksternal `Portal Berita`, serta izinkan Cmd/Ctrl/middle-click pada `BrandMark`, `Beranda`, dan `Darurat` lewat pengecekan `MouseEvent`. Hapus alias redundan `isHomeActive`.
+
+### Diperbaiki
+- **Escape JSON-LD Global (`app.vue`)**: Tambah `.replace(/</g, "\\u003c")` pada `site-jsonld` agar aman dari injeksi penutup tag `<script>`.
+
+### Dihapus
+- **Aset Gambar Tidak Terpakai (`public/meta.png`, `public/images/explore/*`)**: Hapus `public/meta.png` (sudah digantikan `public/og-sinjai.jpg`) serta `batupake-gojeng.webp`, `masjid-nujumul-ittihad.webp`, dan `pulau-sembilan.webp` yang tidak lagi direferensikan kode sumber.
+
+### Diubah
 - **Adaptasi Layar Besar & Videotron 16:9 (`tailwind.config.ts`, `components/ui/Navbar.vue`, `components/ui/Footer.vue`, `components/ui/SectionDivider.vue`, `components/sections/*.vue`, `pages/index.vue`, `pages/informasi/index.vue`, `pages/informasi/[slug].vue`, `pages/opd-wilayah.vue`)**: Tambah breakpoint `3xl: 1920px` dan perluas 17 wrapper publik ke `max-w-7xl 2xl:max-w-[90rem] 3xl:max-w-[110rem]` (`1440px` di `1536px+`, `1760px` di `1920px+`) agar margin kosong kiri dan kanan menyusut tanpa melebar ke 4K. Perbesar potret `Hero` (`2xl:max-w-[580px] 3xl:max-w-[660px]`) beserta `sizes` dan `imageSizes`, atur ulang jarak antar kolom beranda, perbesar thumbnail berita sekunder (`3xl:w-36`), perbesar skala keempat `SectionDivider` dan sinkronkan offset kanan `balangnipa`, perluas kolom tabel `/informasi` (`3xl:w-72` / `3xl:w-80`) dan `/opd-wilayah` (`3xl:w-64` / `3xl:w-96`), naikkan tinggi iframe pratinjau `/informasi/[slug]` (`2xl:h-[840px] 3xl:h-[880px]`), serta batasi panjang baris prosa (`max-w-[70ch]` pada deskripsi dokumen, `max-w-[68ch]` pada teks 8 misi).
 - **Penyeimbangan Panjang Meta Description (`app.vue`, `pages/informasi/index.vue`, `pages/informasi/[slug].vue`, `pages/opd-wilayah.vue`)**: Memperpanjang deskripsi statis ke rentang `98–125` karakter agar lebih informatif di hasil pencarian sekaligus tetap ringkas pada pratinjau tautan.
 

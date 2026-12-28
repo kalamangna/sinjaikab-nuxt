@@ -9,7 +9,8 @@ Website resmi Pemerintah Kabupaten Sinjai berbasis Nuxt 3 dan Tailwind CSS untuk
 - Direktori website resmi OPD, kecamatan, kelurahan, dan desa di `/opd-wilayah`
 - Publikasi visi, misi, serta lima pilar program prioritas daerah
 - Integrasi widget aksesibilitas web, tautan pengaduan SP4N LAPOR, dan peta peluang investasi
-- Metadata JSON-LD, Open Graph, dan sitemap dinamis
+- Metadata JSON-LD, Open Graph, manifest web, dan sitemap dinamis
+- Halaman kepatuhan `/kebijakan-privasi` dan `/aksesibilitas`
 
 ## Prasyarat Sistem
 
@@ -36,4 +37,7 @@ npm run generate
 
 # Pratinjau hasil build produksi
 npm run preview
+
+# Periksa tipe TypeScript Nuxt
+npm run typecheck
 ```

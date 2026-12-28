@@ -42,6 +42,18 @@ export default defineCachedEventHandler(
         changefreq: "weekly",
         priority: "0.8",
       },
+      {
+        loc: `${baseUrl}/kebijakan-privasi`,
+        lastmod: today,
+        changefreq: "yearly",
+        priority: "0.4",
+      },
+      {
+        loc: `${baseUrl}/aksesibilitas`,
+        lastmod: today,
+        changefreq: "yearly",
+        priority: "0.4",
+      },
     ];
 
     let items: any[] = [];

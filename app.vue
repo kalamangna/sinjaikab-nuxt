@@ -80,6 +80,7 @@ useHead({
   link: [
     { rel: "icon", type: "image/png", href: `${config.app.baseURL}sinjai.png` },
     { rel: "apple-touch-icon", sizes: "180x180", href: `${config.app.baseURL}apple-touch-icon.png` },
+    { rel: "manifest", href: `${config.app.baseURL}manifest.webmanifest` },
     { key: "canonical", rel: "canonical", href: canonicalUrl },
     { rel: "preconnect", href: "https://cdn.jsdelivr.net" },
     { rel: "dns-prefetch", href: "https://cdn.jsdelivr.net" },
@@ -181,7 +182,7 @@ useHead({
                   },
                 },
               ],
-            }),
+            }).replace(/</g, "\\u003c"),
           },
         ]
   ),

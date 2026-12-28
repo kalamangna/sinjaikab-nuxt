@@ -1,0 +1,24 @@
+{
+  "name": "Pemerintah Kabupaten Sinjai",
+  "short_name": "Pemkab Sinjai",
+  "description": "Portal resmi Pemkab Sinjai: berita daerah, dokumen PPID, daftar OPD & wilayah, layanan publik, investasi, dan kontak darurat.",
+  "lang": "id",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FCF9F0",
+  "theme_color": "#004129",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/sinjai.png",
+      "sizes": "500x500",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
