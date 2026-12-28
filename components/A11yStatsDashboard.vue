@@ -174,7 +174,7 @@ const sortedFeatureList = computed(() => {
       Lewati ke konten utama
     </a>
     <!-- Header -->
-    <header class="bg-white border-b border-civic-line sticky top-0 z-30 pt-[env(safe-area-inset-top)]">
+    <header class="bg-white border-b-2 border-civic-emerald sticky top-0 z-30 pt-[env(safe-area-inset-top)]">
       <div class="max-w-5xl mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] h-16 flex items-center justify-between gap-2 sm:gap-3">
         <div class="flex items-center gap-2 sm:gap-3 min-w-0">
           <picture class="shrink-0">
@@ -226,7 +226,8 @@ const sortedFeatureList = computed(() => {
     <main id="main-content" tabindex="-1" class="max-w-5xl mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] pt-8 pb-[max(5rem,env(safe-area-inset-bottom))] focus:outline-none">
       <!-- Form Kunci Akses -->
       <div v-if="!isAuthenticated" class="max-w-sm mx-auto my-12 bg-white border border-civic-line rounded-xl p-6">
-        <h2 class="font-sans text-lg font-bold text-civic-ink text-center mb-1">Akses Statistik</h2>
+        <h2 class="font-display text-2xl font-bold text-civic-ink text-center tracking-[-0.015em] mb-2.5">Akses Statistik</h2>
+        <div aria-hidden="true" class="w-10 h-[3px] bg-civic-gold-accent mx-auto mb-3"></div>
         <p class="text-xs text-civic-muted text-center mb-5">Masukkan kunci akses untuk melihat data widget.</p>
 
         <form @submit.prevent="handleLogin" class="space-y-3">
@@ -283,33 +284,33 @@ const sortedFeatureList = computed(() => {
         <div class="space-y-2">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-civic-line border border-civic-line rounded-lg overflow-hidden">
             <div class="bg-white p-4 sm:p-5">
-              <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Domain Terpasang</span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-civic-muted block">Domain Terpasang</span>
               <div class="mt-2 flex items-baseline gap-1.5">
-                <span class="text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums tracking-[-0.02em]">{{ formatNumber(stats?.totalDomains) }}</span>
+                <span class="text-2xl sm:text-3xl font-extrabold text-civic-emerald tabular-nums tracking-[-0.02em]">{{ formatNumber(stats?.totalDomains) }}</span>
                 <span class="text-xs text-civic-muted">domain</span>
               </div>
             </div>
 
             <div class="bg-white p-4 sm:p-5">
-              <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Tayangan</span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-civic-muted block">Tayangan</span>
               <div class="mt-2 flex items-baseline gap-1.5">
-                <span class="text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums tracking-[-0.02em]">{{ formatNumber(stats?.totalImpressions) }}</span>
+                <span class="text-2xl sm:text-3xl font-extrabold text-civic-emerald tabular-nums tracking-[-0.02em]">{{ formatNumber(stats?.totalImpressions) }}</span>
                 <span class="text-xs text-civic-muted">kali</span>
               </div>
             </div>
 
             <div class="bg-white p-4 sm:p-5">
-              <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Buka Panel</span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-civic-muted block">Buka Panel</span>
               <div class="mt-2 flex items-baseline gap-1.5">
-                <span class="text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums tracking-[-0.02em]">{{ formatNumber(stats?.totalModalOpens) }}</span>
+                <span class="text-2xl sm:text-3xl font-extrabold text-civic-emerald tabular-nums tracking-[-0.02em]">{{ formatNumber(stats?.totalModalOpens) }}</span>
                 <span class="text-xs text-civic-muted">kali</span>
               </div>
             </div>
 
             <div class="bg-white p-4 sm:p-5">
-              <span class="text-[11px] uppercase tracking-wider text-civic-muted block">Pemakaian Fitur</span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-civic-muted block">Pemakaian Fitur</span>
               <div class="mt-2 flex items-baseline gap-1.5">
-                <span class="text-2xl sm:text-3xl font-extrabold text-civic-ink tabular-nums tracking-[-0.02em]">{{ formatNumber(totalFeatureUsage) }}</span>
+                <span class="text-2xl sm:text-3xl font-extrabold text-civic-emerald tabular-nums tracking-[-0.02em]">{{ formatNumber(totalFeatureUsage) }}</span>
                 <span class="text-xs text-civic-muted">kali</span>
               </div>
             </div>
@@ -322,7 +323,7 @@ const sortedFeatureList = computed(() => {
         <!-- Grid: Preferensi Fitur & Daftar Domain -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="bg-white border border-civic-line rounded-lg overflow-hidden flex flex-col">
-            <div class="px-5 py-3.5 border-b border-civic-line bg-civic-surface">
+            <div class="px-5 py-3.5 border-b-2 border-civic-emerald/80 bg-civic-surface">
               <h2 class="font-sans text-sm font-bold text-civic-ink">Preferensi Fitur</h2>
             </div>
 
@@ -348,7 +349,7 @@ const sortedFeatureList = computed(() => {
           </div>
 
           <div class="lg:col-span-2 bg-white border border-civic-line rounded-lg overflow-hidden flex flex-col">
-            <div class="px-5 py-3.5 border-b border-civic-line bg-civic-surface flex items-center justify-between gap-2">
+            <div class="px-5 py-3.5 border-b-2 border-civic-emerald/80 bg-civic-surface flex items-center justify-between gap-2">
               <h2 class="font-sans text-sm font-bold text-civic-ink truncate">Daftar Domain</h2>
               <span role="status" aria-live="polite" class="font-mono font-medium text-[11px] text-civic-muted tabular-nums whitespace-nowrap shrink-0">Diperbarui {{ lastUpdated }}</span>
             </div>
@@ -417,7 +418,7 @@ const sortedFeatureList = computed(() => {
 
         <!-- Log Interaksi Terkini -->
         <div class="bg-white border border-civic-line rounded-lg overflow-hidden">
-          <div class="px-5 py-3.5 border-b border-civic-line bg-civic-surface flex items-center justify-between gap-2">
+          <div class="px-5 py-3.5 border-b-2 border-civic-emerald/80 bg-civic-surface flex items-center justify-between gap-2">
             <div>
               <h2 class="font-sans text-sm font-bold text-civic-ink">Riwayat Interaksi</h2>
             </div>

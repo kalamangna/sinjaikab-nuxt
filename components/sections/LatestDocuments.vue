@@ -8,7 +8,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <!-- Kiri: Berita & Pengumuman Resmi (RSS Humas Sinjai) -->
         <div class="lg:col-span-7 flex flex-col gap-6">
-          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-4 border-b border-civic-line">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-3.5 border-b-2 border-civic-emerald">
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
               Berita Terbaru
             </h2>
@@ -24,12 +24,12 @@
           </div>
 
           <!-- Data Live RSS Humas -->
-          <div v-if="featuredNews" class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+          <div v-if="featuredNews" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
             <a
               :href="featuredNews.link"
               target="_blank"
               rel="noopener noreferrer"
-              class="group md:col-span-6 flex flex-col overflow-hidden rounded-xl bg-civic-surface-low border border-civic-line hover:border-civic-emerald active:bg-civic-surface active:border-civic-emerald transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
+              class="group md:col-span-6 flex flex-col overflow-hidden rounded-xl bg-white border border-civic-line hover:border-civic-emerald active:bg-civic-surface active:border-civic-emerald transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
             >
               <div class="aspect-[16/10] bg-civic-surface border-b border-civic-line overflow-hidden">
                 <img
@@ -38,7 +38,7 @@
                   :alt="featuredNews.title"
                   width="640"
                   height="400"
-                  class="w-full h-full object-cover block"
+                  class="w-full h-full object-cover block transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                   loading="lazy"
                   decoding="async"
                   referrerpolicy="no-referrer"
@@ -48,7 +48,7 @@
                 </div>
               </div>
               <div class="p-5 flex flex-col flex-1 justify-between gap-4">
-                <div class="space-y-2">
+                <div class="space-y-2.5">
                   <time
                     v-if="featuredNews.pubDate"
                     :datetime="featuredNews.pubDate"
@@ -56,7 +56,7 @@
                   >
                     {{ formatDate(featuredNews.pubDate) }}
                   </time>
-                  <h3 class="font-sans font-semibold text-base text-civic-ink group-hover:text-civic-emerald leading-snug transition-colors line-clamp-3">
+                  <h3 class="font-display font-bold text-2xl sm:text-[1.65rem] text-civic-ink group-hover:text-civic-emerald leading-[1.15] tracking-[-0.015em] transition-colors line-clamp-3">
                     {{ featuredNews.title }}
                   </h3>
                   <p v-if="featuredNews.description" class="text-[13px] sm:text-sm text-civic-muted leading-relaxed line-clamp-3">
@@ -70,14 +70,14 @@
               </div>
             </a>
 
-            <div class="md:col-span-6 flex flex-col gap-3">
+            <div class="md:col-span-6 flex flex-col divide-y divide-civic-line border-y border-civic-line">
               <a
                 v-for="item in secondaryNews"
                 :key="item.link"
                 :href="item.link"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group flex-1 p-4 sm:p-5 rounded-xl bg-civic-surface-low border border-civic-line hover:border-civic-emerald active:bg-civic-surface active:border-civic-emerald transition-colors flex flex-col justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
+                class="group flex-1 py-4 px-2 hover:bg-civic-surface-low active:bg-civic-surface transition-colors flex flex-col justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-gold-accent"
               >
                 <time
                   v-if="item.pubDate"
@@ -94,15 +94,15 @@
           </div>
 
           <!-- Fallback jika feed RSS Humas belum merespons -->
-          <div v-else class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
-            <article class="md:col-span-6 flex flex-col overflow-hidden rounded-xl bg-civic-surface-low border border-civic-line">
+          <div v-else class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+            <article class="md:col-span-6 flex flex-col overflow-hidden rounded-xl bg-white border border-civic-line">
               <div class="aspect-[16/10] bg-civic-surface border-b border-civic-line flex flex-col items-center justify-center gap-2 px-4 text-center text-civic-muted">
                 <AppIcon name="newspaper" class="text-2xl text-civic-emerald/70" />
                 <span class="text-xs font-medium">Berita Daerah</span>
               </div>
               <div class="p-5 flex flex-col flex-1 justify-between gap-4">
                 <div class="space-y-2">
-                  <h3 class="font-sans font-semibold text-base text-civic-ink leading-snug">
+                  <h3 class="font-display font-bold text-2xl text-civic-ink leading-tight tracking-[-0.015em]">
                     Berita resmi Pemerintah Kabupaten Sinjai
                   </h3>
                   <p class="text-xs sm:text-sm text-civic-muted leading-relaxed">
@@ -120,11 +120,11 @@
                 </a>
               </div>
             </article>
-            <div class="md:col-span-6 flex flex-col gap-3">
+            <div class="md:col-span-6 flex flex-col divide-y divide-civic-line border-y border-dashed border-civic-outline/60">
               <div
                 v-for="idx in 3"
                 :key="idx"
-                class="flex-1 p-4 sm:p-5 rounded-xl bg-civic-surface-low border border-dashed border-civic-outline/60 flex flex-col justify-center"
+                class="flex-1 py-4 px-2 flex flex-col justify-center"
               >
                 <p class="text-xs sm:text-sm text-civic-muted">
                   Berita belum tersedia.
@@ -136,7 +136,7 @@
 
         <!-- Kanan: 4 Dokumen PPID Terbaru (Data Nyata) -->
         <div class="lg:col-span-5 flex flex-col gap-6">
-          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-4 border-b border-civic-line">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-3.5 border-b-2 border-civic-emerald">
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
               Dokumen Terbaru
             </h2>
@@ -149,18 +149,21 @@
             </NuxtLink>
           </div>
 
-          <div v-if="latestDocs.length > 0" class="flex flex-col gap-3">
+          <div
+            v-if="latestDocs.length > 0"
+            class="bg-white border border-civic-line rounded-xl divide-y divide-civic-line overflow-hidden"
+          >
             <NuxtLink
               v-for="doc in latestDocs"
               :key="doc.id || doc.slug"
               :to="`/informasi/${encodeURIComponent(String(doc.slug || doc.id))}`"
-              class="group bg-civic-surface-low border border-civic-line hover:border-civic-emerald active:bg-civic-surface rounded-xl p-4 sm:p-5 flex items-start justify-between gap-4 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2"
+              class="group hover:bg-civic-surface-low active:bg-civic-surface p-4 sm:p-5 flex items-start justify-between gap-4 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-gold-accent"
             >
               <div class="space-y-1.5 min-w-0">
                 <div class="flex flex-wrap items-center gap-2 text-xs">
                   <span
                     v-if="doc.kategori"
-                    class="px-2 py-0.5 rounded bg-civic-variant text-civic-muted text-[11px] font-semibold uppercase tracking-[0.04em] leading-snug"
+                    class="px-2 py-0.5 rounded bg-civic-surface border border-civic-line text-civic-ink text-[11px] font-semibold leading-snug"
                   >
                     {{ doc.kategori }}
                   </span>
@@ -177,14 +180,14 @@
                 </h3>
               </div>
 
-              <span class="shrink-0 self-center text-sm font-semibold text-civic-emerald inline-flex items-center gap-1">
+              <span class="shrink-0 self-center text-sm font-semibold text-civic-emerald inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
                 <span class="sr-only">Lihat detail {{ doc.judul }}</span>
                 <AppIcon name="arrow-right" class="text-xs" />
               </span>
             </NuxtLink>
           </div>
 
-          <p v-else class="p-5 rounded-xl bg-civic-surface-low border border-civic-line text-sm text-civic-muted">
+          <p v-else class="p-5 rounded-xl bg-white border border-civic-line text-sm text-civic-muted">
             Daftar dokumen belum tersedia. Buka halaman Informasi Publik.
           </p>
         </div>

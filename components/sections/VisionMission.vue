@@ -5,16 +5,17 @@
   >
     <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl flex flex-col gap-10 md:gap-12">
       <!-- Baris Visi -->
-      <div class="pb-8 md:pb-10 border-b border-white/20 print:border-civic-line flex flex-col gap-4">
-        <div class="flex flex-wrap items-end justify-between gap-2">
+      <div class="pb-10 md:pb-12 border-b border-white/25 print:border-civic-line flex flex-col gap-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
           <h2 class="font-display font-bold text-3xl sm:text-4xl text-white print:text-civic-ink tracking-[-0.015em]">
             Visi Daerah
           </h2>
-          <span class="font-mono text-xs font-medium text-civic-gold-bright print:text-civic-muted tabular-nums">
+          <span class="font-mono text-xs font-semibold text-civic-gold-bright print:text-civic-muted tabular-nums">
             2025–2030
           </span>
         </div>
-        <blockquote class="max-w-4xl font-display italic font-bold text-3xl sm:text-4xl lg:text-[3rem] leading-[1.1] tracking-[-0.015em] text-white print:text-civic-ink text-balance">
+        <div aria-hidden="true" class="w-14 h-[3px] bg-civic-gold-accent print:bg-civic-emerald"></div>
+        <blockquote class="max-w-5xl font-display italic font-bold text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.06] tracking-[-0.02em] text-white print:text-civic-ink text-balance">
           &ldquo;Sinjai Maju, Sejahtera, Mandiri dan Berkeadilan&rdquo;
         </blockquote>
       </div>
@@ -24,19 +25,19 @@
         <h2 class="font-display font-bold text-3xl sm:text-4xl text-white print:text-civic-ink tracking-[-0.015em] mb-6">
           Misi Daerah
         </h2>
-        <ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
+        <ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
           <li
             v-for="(misi, index) in misiList"
             :key="index"
-            class="pt-4 border-t border-white/20 print:border-civic-line flex gap-3.5 items-baseline"
+            class="pt-4 border-t border-white/25 print:border-civic-line flex gap-4 items-baseline"
           >
             <span
               aria-hidden="true"
-              class="font-mono text-sm font-semibold text-civic-gold-bright print:text-civic-emerald shrink-0 w-7 tabular-nums"
+              class="font-mono text-base font-semibold text-civic-gold-bright print:text-civic-emerald shrink-0 w-7 tabular-nums"
             >
               {{ String(index + 1).padStart(2, "0") }}
             </span>
-            <p class="text-civic-on-dark print:text-civic-ink text-sm leading-relaxed">
+            <p class="text-civic-on-dark print:text-civic-ink text-[15px] leading-relaxed">
               {{ misi }}
             </p>
           </li>

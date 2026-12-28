@@ -1,5 +1,5 @@
 <template>
-  <footer class="bg-civic-ink-soft text-civic-on-dark print:bg-white print:text-civic-ink print:border-t print:border-civic-line pt-14 md:pt-16 print:pt-6 pb-[max(5rem,calc(4.5rem+env(safe-area-inset-bottom)))] md:pb-[max(2rem,env(safe-area-inset-bottom))] print:pb-4">
+  <footer class="bg-civic-ink-soft text-civic-on-dark border-t-2 border-civic-gold-accent print:bg-white print:text-civic-ink print:border-t print:border-civic-line pt-14 md:pt-16 print:pt-6 pb-[max(5rem,calc(4.5rem+env(safe-area-inset-bottom)))] md:pb-[max(2rem,env(safe-area-inset-bottom))] print:pb-4">
     <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
       <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-12 md:mb-14 print:mb-6">
         <!-- Brand & Alamat -->
@@ -34,7 +34,7 @@
 
         <!-- Tautan Cepat (Portal Eksternal) -->
         <nav aria-label="Tautan cepat" class="print:hidden lg:col-span-4">
-          <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-civic-gold-accent mb-4">
+          <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-civic-gold-bright pb-2.5 mb-4 border-b border-white/15">
             Tautan Cepat
           </h2>
           <ul class="grid grid-cols-1 min-[360px]:grid-cols-2 gap-x-6 gap-y-0 [@media(pointer:fine)]:gap-y-2.5 text-sm">
@@ -54,7 +54,7 @@
 
         <!-- Media Sosial -->
         <div class="print:hidden md:col-span-2 lg:col-span-4 lg:flex lg:flex-col lg:items-end">
-          <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-civic-gold-accent mb-4">
+          <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-civic-gold-bright pb-2.5 mb-4 border-b border-white/15 w-full lg:w-auto lg:text-right">
             Media Sosial
           </h2>
           <div class="flex flex-wrap lg:justify-end gap-2">
@@ -64,7 +64,7 @@
               :href="social.href"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 rounded-lg border border-white/15 bg-white/5 text-civic-on-dark flex items-center justify-center hover:bg-civic-forest hover:border-civic-forest hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2 focus-visible:ring-offset-civic-ink-soft"
+              class="w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 rounded-lg border border-white/25 bg-white/5 text-civic-on-dark flex items-center justify-center hover:bg-civic-gold-accent hover:border-civic-gold-accent hover:text-civic-ink transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-civic-ink-soft"
             >
               <span class="sr-only">{{ social.label }} Pemkab Sinjai (buka di tab baru)</span>
               <AppIcon :name="social.icon" class="text-base" />
@@ -74,9 +74,9 @@
       </div>
 
       <div
-        class="pt-6 border-t border-white/15 print:border-civic-line flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-civic-on-dark/80 print:text-civic-muted"
+        class="pt-6 border-t border-white/20 print:border-civic-line flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-civic-on-dark/80 print:text-civic-muted"
       >
-        <p class="font-mono font-medium tabular-nums text-civic-gold-accent print:text-civic-ink">
+        <p class="font-mono font-semibold tabular-nums text-civic-gold-bright print:text-civic-ink">
           &copy; {{ currentYear }} Pemerintah Kabupaten Sinjai
         </p>
         <p class="text-civic-on-dark/80 print:text-civic-muted">

@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Header Halaman -->
-    <section class="bg-civic-forest text-white print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))] pb-8 md:pb-12">
+    <section class="bg-civic-forest text-white border-b-2 border-civic-gold-accent print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))] pb-8 md:pb-12">
       <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
         <Breadcrumbs
           theme="dark"
@@ -12,19 +12,20 @@
         />
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div class="max-w-2xl">
-            <h1 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white print:text-civic-ink tracking-[-0.02em] mb-3">
+            <h1 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white print:text-civic-ink leading-[1.06] tracking-[-0.02em] mb-3.5">
               {{ pageTitle }}
             </h1>
-            <p class="text-civic-on-dark/90 print:text-civic-muted text-sm sm:text-base md:text-lg leading-relaxed">
+            <div aria-hidden="true" class="w-14 h-[3px] bg-civic-gold-accent print:bg-civic-emerald mb-3.5"></div>
+            <p class="text-civic-sage-light print:text-civic-muted text-sm sm:text-base md:text-lg leading-relaxed">
               Cari dan unduh dokumen resmi.
             </p>
           </div>
           <div
             v-if="!isLoading && totalItems > 0"
-            class="print:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-civic-emerald border border-white/20 text-xs text-civic-on-dark self-start md:self-auto shrink-0"
+            class="print:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-civic-emerald border border-white/25 text-xs text-white self-start md:self-auto shrink-0"
           >
             <span aria-hidden="true" class="w-2 h-2 rounded-full bg-civic-gold-bright"></span>
-            <span class="font-mono font-medium tabular-nums">{{ totalItems }} Dokumen</span>
+            <span class="font-mono font-semibold tabular-nums">{{ totalItems }} Dokumen</span>
           </div>
         </div>
       </div>
@@ -139,7 +140,7 @@
                     </div>
             </div>
 
-            <div id="daftar-dokumen" class="scroll-mt-[calc(4rem+1rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+1rem+env(safe-area-inset-top))] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4 relative z-10">
+            <div id="daftar-dokumen" class="scroll-mt-[calc(4rem+1rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+1rem+env(safe-area-inset-top))] flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-2 pb-3 mb-5 border-b-2 border-civic-emerald relative z-10">
                 <div class="flex items-center gap-3">
                     <h2 class="font-display text-2xl sm:text-3xl font-bold text-civic-ink tracking-[-0.015em]">Daftar Dokumen</h2>
                 </div>
@@ -162,13 +163,13 @@
                         <div tabindex="0" role="region" aria-label="Daftar dokumen informasi publik" class="hidden lg:block overflow-x-auto relative z-10 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-gold-accent">
                             <table aria-label="Daftar dokumen informasi publik" class="w-full bg-transparent table-fixed">
                                 <thead>
-                                    <tr class="bg-civic-surface border-b border-civic-line text-left">
-                                        <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-12 xl:w-14 text-center">No</th>
-                                        <th scope="col" class="py-3.5 px-4 xl:px-5 font-semibold text-civic-muted text-[11px] tracking-wider uppercase">Judul Dokumen</th>
-                                        <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-52 xl:w-64">Kategori &amp; Jenis</th>
-                                        <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-44 xl:w-56">Instansi</th>
-                                        <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-36 whitespace-nowrap text-center">Tgl. Publikasi</th>
-                                        <th scope="col" class="print:hidden py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-20 text-center">Aksi</th>
+                                    <tr class="bg-civic-surface border-b-2 border-civic-emerald/80 text-left">
+                                        <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-12 xl:w-14 text-center">No</th>
+                                        <th scope="col" class="py-3.5 px-4 xl:px-5 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase">Judul Dokumen</th>
+                                        <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-52 xl:w-64">Kategori &amp; Jenis</th>
+                                        <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-44 xl:w-56">Instansi</th>
+                                        <th scope="col" class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-36 whitespace-nowrap text-center">Tgl. Publikasi</th>
+                                        <th scope="col" class="print:hidden py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-20 text-center">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-civic-line">
@@ -238,13 +239,13 @@
                         <div aria-hidden="true" class="hidden lg:block overflow-x-auto relative z-10 w-full">
                             <table aria-label="Daftar dokumen informasi publik" class="w-full bg-transparent table-fixed">
                                 <thead>
-                                    <tr class="bg-civic-surface border-b border-civic-line text-left">
-                                        <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-12 xl:w-14 text-center">No</th>
-                                        <th class="py-3.5 px-4 xl:px-5 font-semibold text-civic-muted text-[11px] tracking-wider uppercase">Judul Dokumen</th>
-                                        <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-52 xl:w-64">Kategori &amp; Jenis</th>
-                                        <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-44 xl:w-56">Instansi</th>
-                                        <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-36 whitespace-nowrap text-center">Tgl. Publikasi</th>
-                                        <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-muted text-[11px] tracking-wider uppercase w-20 text-center">Aksi</th>
+                                    <tr class="bg-civic-surface border-b-2 border-civic-emerald/80 text-left">
+                                        <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-12 xl:w-14 text-center">No</th>
+                                        <th class="py-3.5 px-4 xl:px-5 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase">Judul Dokumen</th>
+                                        <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-52 xl:w-64">Kategori &amp; Jenis</th>
+                                        <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-44 xl:w-56">Instansi</th>
+                                        <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-36 whitespace-nowrap text-center">Tgl. Publikasi</th>
+                                        <th class="py-3.5 px-3 xl:px-4 font-semibold text-civic-ink/80 text-[11px] tracking-wider uppercase w-20 text-center">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-civic-line">

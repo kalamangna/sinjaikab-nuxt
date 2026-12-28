@@ -8,7 +8,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
         <!-- Kiri: Sinjai dalam Data (Data nyata dari Satu Data & PPID) -->
         <div class="lg:col-span-5 flex flex-col gap-5">
-          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-3 border-b border-civic-line">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-3.5 border-b-2 border-civic-emerald">
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
               Satu Data
             </h2>
@@ -23,18 +23,18 @@
             </a>
           </div>
 
-          <ul class="grid grid-cols-2 gap-3">
-            <li class="p-4 sm:p-5 rounded-xl bg-civic-surface-low border border-civic-line flex flex-col gap-1.5">
+          <ul class="grid grid-cols-2 gap-px bg-civic-line border border-civic-line rounded-xl overflow-hidden">
+            <li class="p-4 sm:p-5 bg-white flex flex-col gap-1.5">
               <span class="text-xs font-medium text-civic-muted">Dataset Terbuka</span>
-              <span class="font-mono text-2xl sm:text-3xl font-semibold text-civic-emerald tabular-nums leading-none">
+              <span class="font-mono text-3xl sm:text-4xl font-semibold text-civic-emerald tabular-nums leading-none">
                 <template v-if="satuData.datasetCount > 0">{{ satuData.datasetCount }}</template>
                 <template v-else><span aria-hidden="true">–</span><span class="sr-only">Belum tersedia</span></template>
               </span>
               <span class="text-[11px] text-civic-muted">Satu Data</span>
             </li>
-            <li class="p-4 sm:p-5 rounded-xl bg-civic-surface-low border border-civic-line flex flex-col gap-1.5">
+            <li class="p-4 sm:p-5 bg-white flex flex-col gap-1.5">
               <span class="text-xs font-medium text-civic-muted">Kategori Data</span>
-              <span class="font-mono text-2xl sm:text-3xl font-semibold text-civic-emerald tabular-nums leading-none">
+              <span class="font-mono text-3xl sm:text-4xl font-semibold text-civic-emerald tabular-nums leading-none">
                 <template v-if="satuData.themeCount > 0">{{ satuData.themeCount }}</template>
                 <template v-else><span aria-hidden="true">–</span><span class="sr-only">Belum tersedia</span></template>
               </span>
@@ -44,24 +44,24 @@
 
           <div
             v-if="satuData.themes.length > 0"
-            class="p-4 sm:p-5 rounded-xl bg-civic-surface-low border border-civic-line flex flex-col gap-3 flex-1"
+            class="p-4 sm:p-5 rounded-xl bg-white border border-civic-line flex flex-col gap-3 flex-1"
           >
             <p class="text-xs font-semibold text-civic-gold">
               Kategori Dataset Terbanyak
             </p>
-            <ul class="space-y-2.5 text-xs sm:text-sm">
+            <ul class="space-y-3 text-xs sm:text-sm">
               <li
                 v-for="theme in satuData.themes"
                 :key="theme.name"
                 class="flex flex-col gap-1.5"
               >
                 <div class="flex items-center justify-between gap-3">
-                  <span class="text-civic-ink truncate">{{ theme.name }}</span>
-                  <span class="font-mono text-xs font-medium text-civic-emerald tabular-nums shrink-0 whitespace-nowrap">
+                  <span class="text-civic-ink truncate font-medium">{{ theme.name }}</span>
+                  <span class="font-mono text-xs font-semibold text-civic-emerald tabular-nums shrink-0 whitespace-nowrap">
                     {{ theme.count }} dataset
                   </span>
                 </div>
-                <div aria-hidden="true" class="w-full h-1 rounded-full bg-civic-variant overflow-hidden">
+                <div aria-hidden="true" class="w-full h-1.5 rounded-full bg-civic-variant overflow-hidden">
                   <div
                     class="h-full rounded-full bg-civic-emerald"
                     :style="{ width: `${themePercent(theme.count)}%` }"
@@ -71,14 +71,14 @@
             </ul>
             <p
               v-if="satuData.themeCount > satuData.themes.length"
-              class="pt-2 mt-auto border-t border-civic-line text-xs text-civic-muted"
+              class="pt-2.5 mt-auto border-t border-civic-line text-xs text-civic-muted"
             >
               <span class="font-mono font-medium tabular-nums">{{ satuData.themeCount - satuData.themes.length }}</span> kategori lainnya ada di Portal Satu Data.
             </p>
           </div>
           <div
             v-else
-            class="p-4 sm:p-5 rounded-xl bg-civic-surface-low border border-dashed border-civic-outline/60 flex flex-col gap-1.5"
+            class="p-4 sm:p-5 rounded-xl bg-white border border-dashed border-civic-outline/60 flex flex-col gap-1.5"
           >
             <p class="text-xs font-semibold text-civic-gold">
               Daftar Kategori Belum Tersedia
@@ -91,7 +91,7 @@
 
         <!-- Kanan: Potensi & Peluang Investasi -->
         <div class="lg:col-span-7 flex flex-col gap-5">
-          <div class="pb-3 border-b border-civic-line">
+          <div class="pb-3.5 border-b-2 border-civic-emerald">
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
               Peluang Investasi
             </h2>
@@ -101,23 +101,23 @@
             <article
               v-for="item in investmentSlots"
               :key="item.title"
-              class="h-full p-5 sm:p-6 rounded-xl bg-white border border-dashed border-civic-outline/60 flex flex-col justify-center gap-2"
+              class="h-full p-5 sm:p-6 rounded-xl bg-white border border-dashed border-civic-outline/60 flex flex-col gap-2"
             >
-              <span class="block text-xs font-semibold text-civic-gold">
-                {{ item.sector }}
-              </span>
-              <h3 class="font-sans font-semibold text-sm sm:text-base text-civic-ink leading-snug">
+              <h3 class="font-display font-bold text-xl text-civic-ink leading-snug tracking-[-0.01em]">
                 {{ item.title }}
               </h3>
               <p class="text-xs sm:text-sm text-civic-muted leading-relaxed text-pretty">
                 {{ item.description }}
               </p>
+              <p class="mt-auto pt-3 border-t border-civic-line/70 text-xs font-semibold text-civic-gold">
+                {{ item.sector }}
+              </p>
             </article>
           </div>
 
-          <div class="print:hidden p-5 rounded-xl bg-civic-surface border border-civic-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="print:hidden p-5 rounded-xl bg-civic-surface-low border border-civic-emerald/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1">
-              <p class="text-xs font-semibold text-civic-gold">
+              <p class="text-sm font-semibold text-civic-ink">
                 Portal Potensi Investasi
               </p>
               <p class="text-xs sm:text-sm text-civic-muted leading-snug">
@@ -128,7 +128,7 @@
               href="https://potensi-investasi.sinjaikab.go.id/"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 min-h-11 px-4 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest text-white rounded-lg font-semibold text-xs sm:text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2 shrink-0"
+              class="inline-flex items-center justify-center gap-2 min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest text-white rounded-lg font-semibold text-xs sm:text-sm whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2 shrink-0"
             >
               <span>Buka Portal<span class="sr-only"> Investasi (buka di tab baru)</span></span>
               <AppIcon name="arrow-up-right-from-square" class="text-[11px]" />

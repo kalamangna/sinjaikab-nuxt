@@ -8,10 +8,12 @@
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-10 items-stretch">
         <div class="md:col-span-6 flex flex-col justify-center gap-4 sm:gap-5">
           <h1
-            class="font-display font-bold text-[clamp(2.25rem,4.6vw,3.75rem)] text-civic-ink leading-[1.06] tracking-[-0.02em] text-balance"
+            class="font-display font-bold text-[clamp(2.4rem,4.9vw,4.25rem)] text-civic-ink leading-[1.02] tracking-[-0.025em] text-balance"
           >
             Sinjai Maju, Sejahtera, Mandiri dan Berkeadilan
           </h1>
+
+          <div aria-hidden="true" class="w-14 h-[3px] bg-civic-gold-accent print:bg-civic-emerald"></div>
 
           <p class="text-sm sm:text-base text-civic-muted leading-relaxed max-w-[52ch] text-pretty">
             Layanan publik, dokumen PPID, berita daerah, dan kontak darurat Pemerintah Kabupaten Sinjai.
@@ -23,12 +25,12 @@
             action="/informasi"
             method="get"
             @submit.prevent="submitSearch"
-            class="print:hidden flex items-stretch gap-2 p-1.5 sm:p-2 bg-white border border-civic-outline rounded-lg has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-civic-gold-accent focus-within:border-civic-emerald transition-colors w-full"
+            class="print:hidden flex items-stretch gap-2 p-1.5 sm:p-2 bg-white border-[1.5px] border-civic-emerald/80 rounded-lg has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-civic-gold-accent focus-within:border-civic-emerald transition-colors w-full"
           >
             <label for="hero-search" class="sr-only">
               Cari dokumen publik PPID
             </label>
-            <div class="flex items-center pl-2 sm:pl-3 text-civic-muted shrink-0" aria-hidden="true">
+            <div class="flex items-center pl-2 sm:pl-3 text-civic-emerald shrink-0" aria-hidden="true">
               <AppIcon name="magnifying-glass" class="text-sm sm:text-base" />
             </div>
             <input
@@ -48,11 +50,11 @@
             </button>
           </form>
 
-          <!-- Grid 2x2 Kartu Layanan Esensial -->
-          <div class="print:hidden grid grid-cols-1 min-[360px]:grid-cols-2 auto-rows-fr gap-2.5 sm:gap-3 items-stretch">
+          <!-- Grid 2x2 Kartu Layanan Esensial (Hairline selaras Services.vue) -->
+          <div class="print:hidden grid grid-cols-1 min-[360px]:grid-cols-2 auto-rows-fr gap-px bg-civic-line border border-civic-line rounded-xl overflow-hidden items-stretch">
             <NuxtLink
               to="/informasi"
-              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-3.5 py-3 rounded-xl bg-white border border-civic-line hover:border-civic-emerald active:bg-civic-surface active:border-civic-emerald transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
+              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-gold-accent"
             >
               <AppIcon name="circle-info" class="text-lg text-civic-emerald shrink-0" />
               <div class="min-w-0">
@@ -69,7 +71,7 @@
               href="https://lapor.go.id/"
               target="_blank"
               rel="noopener noreferrer"
-              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-3.5 py-3 rounded-xl bg-white border border-civic-line hover:border-civic-emerald active:bg-civic-surface active:border-civic-emerald transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
+              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-gold-accent"
             >
               <AppIcon name="bullhorn" class="text-lg text-civic-emerald shrink-0" />
               <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-emerald leading-snug min-w-0">
@@ -81,7 +83,7 @@
               href="https://mpp.sinjaikab.go.id/"
               target="_blank"
               rel="noopener noreferrer"
-              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-3.5 py-3 rounded-xl bg-white border border-civic-line hover:border-civic-emerald active:bg-civic-surface active:border-civic-emerald transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent"
+              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-gold-accent"
             >
               <AppIcon name="building-columns" class="text-lg text-civic-emerald shrink-0" />
               <h2 class="font-sans font-semibold text-sm text-civic-ink group-hover:text-civic-emerald leading-snug min-w-0">
@@ -92,7 +94,7 @@
             <NuxtLink
               to="#kontak-darurat"
               @click.prevent="scrollToSection('#kontak-darurat')"
-              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-3.5 py-3 rounded-xl bg-white border border-civic-line hover:border-civic-crimson active:bg-civic-surface active:border-civic-crimson transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson"
+              class="group h-full flex flex-col lg:flex-row items-start justify-center lg:justify-start lg:items-center gap-2 lg:gap-3 px-4 py-3.5 bg-white hover:bg-civic-paper active:bg-civic-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-crimson"
             >
               <AppIcon name="triangle-exclamation" class="text-lg text-civic-crimson shrink-0" />
               <div class="min-w-0">
@@ -109,7 +111,7 @@
 
         <!-- Kanan: Foto Resmi Bupati & Wakil Bupati -->
         <figure class="md:col-span-6 flex flex-col justify-between bg-civic-ink-soft print:bg-white rounded-xl border border-civic-line overflow-hidden">
-          <div class="relative flex-1 flex items-end justify-center pt-4 px-2 sm:px-4 border-b-2 border-civic-gold-accent/80 print:border-b print:border-civic-line bg-[radial-gradient(ellipse_70%_55%_at_50%_26%,rgba(255,255,255,0.09)_0%,rgba(255,255,255,0.02)_50%,transparent_75%)] print:bg-none">
+          <div class="relative flex-1 flex items-end justify-center pt-4 px-2 sm:px-4 border-b-2 border-civic-gold-accent print:border-b print:border-civic-line bg-[radial-gradient(ellipse_70%_55%_at_50%_26%,rgba(255,255,255,0.10)_0%,rgba(255,255,255,0.02)_50%,transparent_75%)] print:bg-none">
             <picture class="relative block w-full max-w-[520px]">
               <source
                 type="image/webp"

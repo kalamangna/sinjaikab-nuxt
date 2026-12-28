@@ -6,6 +6,20 @@ Format ini berpedoman pada [Keep a Changelog](https://keepachangelog.com/id/1.0.
 
 ## [Unreleased]
 
+### Diubah
+- **Penguatan Hierarki Visual Beranda (`Hero.vue`, `LatestDocuments.vue`, `ExploreSinjai.vue`, `VisionMission.vue`, `PriorityPrograms.vue`, `FeaturedBanners.vue`, `Services.vue`, `EmergencyContacts.vue`)**:
+  - Mempertahankan latar *Warm Ivory* sambil menyeragamkan garis kepala seksi `border-b-2 border-civic-emerald` (`border-civic-crimson` pada `EmergencyContacts`) dan garis datum emas `h-[3px] bg-civic-gold-accent` di `Hero` dan `VisionMission`.
+  - **`Hero.vue`**: Memperkuat skala `h1` (`clamp(2.4rem,4.9vw,4.25rem)`, `leading-[1.02]`), menegaskan batas pencarian `border-[1.5px] border-civic-emerald/80`, meredam 4 kartu layanan esensial ke satu grid hairline, dan menguatkan garis emas frame foto ke opasitas penuh.
+  - **`LatestDocuments.vue`**: Mengangkat berita utama ke kartu `bg-white` dengan judul `font-display text-2xl sm:text-[1.65rem]` dan zoom halus `group-hover:scale-[1.02]`, meredam 3 berita sekunder ke daftar baris bergaris langsung di atas `civic-paper`, menyatukan 4 dokumen PPID ke satu arsip `bg-white divide-y`, dan menyelaraskan badge `kategori` dengan `DocumentBadges`.
+  - **`ExploreSinjai.vue`**: Memindahkan label `place.category` ke footer kartu `Wisata Sinjai` (menghapus *eyebrow* di atas `<h3>`) serta meredam `Warisan Budaya Takbenda` menjadi daftar datar bergaris.
+  - **`VisionMission.vue` & `PriorityPrograms.vue`**: Memperkuat kutipan Visi (`clamp(2rem,4.4vw,3.5rem)`), mempertegas indeks `01`–`08` dan teks Misi (`15px`), serta mengangkat judul 5 program prioritas ke `font-display text-xl sm:text-[1.35rem]`.
+  - **`FeaturedBanners.vue`, `Services.vue`, dan `EmergencyContacts.vue`**: Menyatukan 2 statistik `Satu Data` ke blok hairline `bg-white` (`text-3xl sm:text-4xl`), memindahkan `item.sector` ke footer kartu `Peluang Investasi`, mengalihkan tombol kartu `SP4N LAPOR` ke `bg-civic-gold-accent text-civic-ink` (`8.04:1`), serta menegaskan tombol nomor tunggal darurat (`min-h-[56px]`, `border-civic-crimson/40`, `text-[1.75rem]`).
+- **Penguatan `Navbar.vue` dan `Footer.vue`**: Menambahkan pemisah `|` di utility bar, menaikkan berat tautan navigasi desktop ke `font-semibold` dengan garis aktif `h-[3px] bg-civic-gold-accent` (tinggi header tetap `65px`/`106px`), menambahkan `border-t-2 border-civic-gold-accent` di atas `Footer`, menaikkan judul kolom dan copyright ke `text-civic-gold-bright`, serta mengubah hover ikon media sosial ke `bg-civic-gold-accent text-civic-ink`.
+- **Penguatan Halaman `/informasi`, `/informasi/[slug]`, dan `/admin/a11y-stats` (`pages/informasi/index.vue`, `pages/informasi/[slug].vue`, `components/A11yStatsDashboard.vue`)**: Menambahkan `border-b-2 border-civic-gold-accent` dan garis datum emas pada header hijau `/informasi*`, menyeragamkan `border-b-2 border-civic-emerald/80` pada header tabel dan seluruh kepala kartu/panel (termasuk skeleton), serta mempertegas judul form login dan warna angka metrik `text-civic-emerald` pada dashboard aksesibilitas.
+
+### Diperbaiki
+- **Garis Pemisah `Warisan Budaya Takbenda` di Tablet (`components/sections/ExploreSinjai.vue`)**: Mengganti `sm:divide-y-0` dan `sm:gap-y-6` dengan border per item sehingga tampilan tablet (`2×2`, `640–1023px`) memiliki garis silang `+` simetris tanpa celah `64px` antar baris, sekaligus menjaga tampilan mobile (`1×4`) dan desktop (`4×1`).
+
 ### Ditambahkan
 - **Gambar Kartu Sosial `og-sinjai.jpg` dan `apple-touch-icon.png` (`public/og-sinjai.jpg`, `public/apple-touch-icon.png`)**: Membuat gambar Open Graph/Twitter baru `1200×630` RGB JPEG progresif (`98.8 KB`) dengan nama file baru untuk melewati cache `immutable` 1 tahun pada `/meta.png`, menampilkan medalion lambang resmi Sinjai, `Pemerintah Kabupaten Sinjai` (`Cormorant`), `sinjaikab.go.id` (`Spline Sans Mono`), foto resmi Bupati & Wakil Bupati, dan empat ilustrasi `HeritageVector.vue` (`Karampuang`, `Pulau Sembilan`, `Tongke-Tongke`, `Balangnipa`), serta ikon iOS solid `180×180` (`20.2 KB`, `#FCF9F0`) agar area transparan tidak berubah hitam.
 

@@ -7,14 +7,14 @@
     <div class="hidden md:block bg-civic-emerald text-white border-b border-civic-forest">
       <div class="container mx-auto pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl h-8 flex items-center justify-between gap-4 text-[11px]">
         <div class="flex items-center gap-3 min-w-0">
-          <span class="font-mono font-medium text-civic-gold-bright tracking-[0.04em] whitespace-nowrap">
+          <span class="font-mono font-semibold text-civic-gold-bright tracking-[0.04em] whitespace-nowrap">
             #samasamaki
           </span>
           <span class="text-white/90 truncate">
             Kabupaten Sinjai, Sulawesi Selatan
           </span>
         </div>
-        <div class="flex items-center gap-3 shrink-0 font-medium">
+        <div class="flex items-center gap-2 shrink-0 font-semibold">
           <a
             href="https://ppidkab.sinjaikab.go.id/"
             target="_blank"
@@ -23,11 +23,12 @@
           >
             PPID<span class="sr-only"> (buka di tab baru)</span>
           </a>
+          <span aria-hidden="true" class="text-white/30 select-none">|</span>
           <a
             href="https://satudata.sinjaikab.go.id/"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center min-h-8 px-1 text-white hover:text-civic-gold-bright transition-colors whitespace-nowrap rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright"
+            class="inline-flex items-center min-h-8 px-1.5 text-white hover:text-civic-gold-bright transition-colors whitespace-nowrap rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright"
           >
             Satu Data<span class="sr-only"> (buka di tab baru)</span>
           </a>
@@ -54,55 +55,55 @@
           to="/"
           @click.prevent="onNavClick('/')"
           :aria-current="isHomeActive ? 'page' : undefined"
-          class="relative py-2 text-sm font-medium whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
-          :class="isHomeActive ? 'text-civic-emerald font-semibold' : 'text-civic-muted hover:text-civic-ink'"
+          class="relative py-2 text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          :class="isHomeActive ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
         >
           Beranda
           <span
             v-if="isHomeActive"
             aria-hidden="true"
-            class="absolute inset-x-0 -bottom-[1px] h-0.5 bg-civic-emerald"
+            class="absolute inset-x-0 -bottom-[1px] h-[3px] bg-civic-gold-accent"
           ></span>
         </NuxtLink>
         <NuxtLink
           to="/informasi"
           :aria-current="isInfoPage ? 'page' : undefined"
-          class="relative py-2 text-sm font-medium whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
-          :class="isInfoPage ? 'text-civic-emerald font-semibold' : 'text-civic-muted hover:text-civic-ink'"
+          class="relative py-2 text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          :class="isInfoPage ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
         >
           Informasi Publik
           <span
             v-if="isInfoPage"
             aria-hidden="true"
-            class="absolute inset-x-0 -bottom-[1px] h-0.5 bg-civic-emerald"
+            class="absolute inset-x-0 -bottom-[1px] h-[3px] bg-civic-gold-accent"
           ></span>
         </NuxtLink>
         <NuxtLink
           :to="isHome ? '#data-investasi' : '/#data-investasi'"
           @click.prevent="onNavClick('#data-investasi')"
           :aria-current="isSectionActive('data-investasi') ? 'location' : undefined"
-          class="relative py-2 text-sm font-medium whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
-          :class="isSectionActive('data-investasi') ? 'text-civic-emerald font-semibold' : 'text-civic-muted hover:text-civic-ink'"
+          class="relative py-2 text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          :class="isSectionActive('data-investasi') ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
         >
           Data &amp; Investasi
           <span
             v-if="isSectionActive('data-investasi')"
             aria-hidden="true"
-            class="absolute inset-x-0 -bottom-[1px] h-0.5 bg-civic-emerald"
+            class="absolute inset-x-0 -bottom-[1px] h-[3px] bg-civic-gold-accent"
           ></span>
         </NuxtLink>
         <NuxtLink
           :to="isHome ? '#layanan' : '/#layanan'"
           @click.prevent="onNavClick('#layanan')"
           :aria-current="isSectionActive('layanan') ? 'location' : undefined"
-          class="relative py-2 text-sm font-medium whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
-          :class="isSectionActive('layanan') ? 'text-civic-emerald font-semibold' : 'text-civic-muted hover:text-civic-ink'"
+          class="relative py-2 text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          :class="isSectionActive('layanan') ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
         >
           Layanan Digital
           <span
             v-if="isSectionActive('layanan')"
             aria-hidden="true"
-            class="absolute inset-x-0 -bottom-[1px] h-0.5 bg-civic-emerald"
+            class="absolute inset-x-0 -bottom-[1px] h-[3px] bg-civic-gold-accent"
           ></span>
         </NuxtLink>
       </div>

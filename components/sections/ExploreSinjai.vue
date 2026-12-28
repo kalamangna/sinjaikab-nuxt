@@ -5,7 +5,7 @@
     class="scroll-mt-[calc(4rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+env(safe-area-inset-top))] py-14 md:py-20 bg-civic-surface-low border-t border-civic-line"
   >
     <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl flex flex-col gap-8 md:gap-10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-2">
+      <div class="flex flex-col md:flex-row md:items-baseline justify-between gap-2 pb-3.5 border-b-2 border-civic-emerald">
         <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
           Wisata Sinjai
         </h2>
@@ -23,22 +23,23 @@
           <div class="aspect-[24/13] border-b border-civic-line overflow-hidden">
             <UiHeritageVector :name="place.vector" class="w-full h-full block" />
           </div>
-          <div class="p-4 lg:p-5 flex flex-col gap-1.5 flex-1">
-            <span class="text-xs font-semibold text-civic-gold">
-              {{ place.category }}
-            </span>
-            <h3 class="font-display font-bold text-2xl text-civic-ink leading-tight tracking-[-0.01em]">
+          <div class="p-4 lg:p-5 flex flex-col gap-2 flex-1">
+            <h3 class="font-display font-bold text-2xl lg:text-[1.6rem] text-civic-ink leading-[1.12] tracking-[-0.015em]">
               {{ place.title }}
             </h3>
             <p class="text-sm text-civic-muted leading-relaxed">
               {{ place.description }}
             </p>
+            <p class="mt-auto pt-3 border-t border-civic-line/70 text-xs font-semibold text-civic-gold">
+              {{ place.category }}
+            </p>
           </div>
         </article>
       </div>
-      <div class="border-t border-civic-line pt-8 flex flex-col gap-4">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1">
-          <h3 class="font-display font-bold text-xl sm:text-2xl text-civic-ink tracking-[-0.01em]">
+
+      <div class="pt-4 flex flex-col gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+          <h3 class="font-display font-bold text-2xl sm:text-[1.75rem] text-civic-ink tracking-[-0.015em]">
             Warisan Budaya Takbenda
           </h3>
           <p class="text-xs text-civic-muted">
@@ -46,26 +47,32 @@
           </p>
         </div>
 
-        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-civic-line border border-civic-line rounded-xl overflow-hidden">
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-civic-line">
           <li
-            v-for="item in heritageItems"
+            v-for="(item, index) in heritageItems"
             :key="item.title"
-            class="bg-white p-4 flex flex-col gap-1.5"
+            class="py-4 sm:py-5 border-civic-line flex flex-col gap-1.5 lg:px-5 lg:first:pl-0 lg:last:pr-0"
+            :class="[
+              index > 0 ? 'border-t lg:border-t-0' : '',
+              index === 1 ? 'sm:border-t-0' : '',
+              index % 2 === 0 ? 'sm:pr-6 sm:border-r' : 'sm:pl-6',
+              index < heritageItems.length - 1 ? 'lg:border-r' : 'lg:border-r-0',
+            ]"
           >
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold text-civic-gold">
-                {{ item.domain }}
-              </span>
-              <span class="font-mono text-xs text-civic-muted tabular-nums">
+            <div class="flex items-baseline justify-between gap-2">
+              <h4 class="font-sans font-semibold text-sm sm:text-[15px] text-civic-ink leading-snug">
+                {{ item.title }}
+              </h4>
+              <span class="font-mono font-semibold text-xs text-civic-emerald tabular-nums shrink-0">
                 {{ item.year }}
               </span>
             </div>
-            <h4 class="font-sans font-semibold text-sm text-civic-ink leading-snug">
-              {{ item.title }}
-            </h4>
             <p class="text-xs text-civic-muted leading-relaxed">
               {{ item.description }}
             </p>
+            <span class="mt-auto pt-1 text-[11px] font-semibold text-civic-gold">
+              {{ item.domain }}
+            </span>
           </li>
         </ul>
       </div>

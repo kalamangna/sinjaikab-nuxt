@@ -1,7 +1,7 @@
 <template>
   <div class="w-full min-h-screen bg-civic-paper">
     <!-- Header Dokumen -->
-    <section class="bg-civic-forest text-white print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))] pb-8 md:pb-12">
+    <section class="bg-civic-forest text-white border-b-2 border-civic-gold-accent print:bg-white print:text-civic-ink print:pt-4 print:pb-4 print:border-b print:border-civic-line pt-[calc(4rem+2rem+env(safe-area-inset-top))] md:pt-[calc(6.5rem+3rem+env(safe-area-inset-top))] pb-8 md:pb-12">
       <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
         <Breadcrumbs
           theme="dark"
@@ -14,11 +14,12 @@
 
         <!-- Dokumen Selesai Dimuat -->
         <template v-if="dokumen">
-          <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-[42px] text-white print:text-civic-ink tracking-[-0.02em] leading-[1.12] max-w-4xl break-words">
+          <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-[42px] text-white print:text-civic-ink tracking-[-0.02em] leading-[1.1] max-w-4xl break-words">
             {{ dokumen.judul }}
           </h1>
-          <ul class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-civic-on-dark/90 print:text-civic-muted">
-            <li class="text-pretty">{{ formatOrgName(dokumen.organization?.name) }}</li>
+          <div aria-hidden="true" class="w-14 h-[3px] bg-civic-gold-accent print:bg-civic-emerald mt-4"></div>
+          <ul class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-civic-sage-light print:text-civic-muted">
+            <li class="text-pretty font-medium">{{ formatOrgName(dokumen.organization?.name) }}</li>
             <li class="tabular-nums">{{ formatDate(dokumen.published_at || dokumen.created_at) }}</li>
             <li class="tabular-nums">{{ dokumen.views_count || 0 }} kali dilihat</li>
           </ul>
@@ -62,7 +63,7 @@
           <div class="contents lg:flex lg:flex-col lg:col-span-8 lg:gap-6">
             <!-- Deskripsi Dokumen -->
             <div v-if="dokumen.deskripsi" class="order-1 lg:order-none bg-white rounded-xl border border-civic-line overflow-hidden">
-              <div class="border-b border-civic-line bg-civic-surface px-5 sm:px-6 py-4">
+              <div class="border-b-2 border-civic-emerald/80 bg-civic-surface px-5 sm:px-6 py-4">
                 <h2 class="font-sans text-base font-semibold text-civic-ink flex items-center gap-2">
                   <i class="fas fa-info-circle text-civic-emerald text-base" aria-hidden="true"></i>
                   <span>Deskripsi</span>
@@ -79,7 +80,7 @@
 
             <!-- Pratinjau Dokumen -->
             <div class="print:hidden order-2 lg:order-none bg-white rounded-xl border border-civic-line overflow-hidden">
-              <div class="border-b border-civic-line bg-civic-surface px-5 sm:px-6 py-4 flex justify-between items-center flex-wrap gap-3">
+              <div class="border-b-2 border-civic-emerald/80 bg-civic-surface px-5 sm:px-6 py-4 flex justify-between items-center flex-wrap gap-3">
                 <h2 class="font-sans text-base font-semibold text-civic-ink flex items-center gap-2">
                   <i class="fas fa-eye text-civic-emerald text-base" aria-hidden="true"></i>
                   <span>Pratinjau Berkas</span>
@@ -174,7 +175,7 @@
           <!-- Kolom Kanan (Desktop): Sidebar Metadata & Kembali; Mobile: Metadata (order-3), Dokumen Terkait (order-4), Kembali (order-5) -->
           <div class="contents lg:flex lg:flex-col lg:col-span-4 lg:gap-4 lg:sticky lg:top-[calc(6.5rem+1.5rem+env(safe-area-inset-top))] lg:self-start">
             <div class="print:break-inside-avoid order-3 lg:order-none bg-white rounded-xl border border-civic-line overflow-hidden">
-              <div class="border-b border-civic-line bg-civic-surface px-5 py-4">
+              <div class="border-b-2 border-civic-emerald/80 bg-civic-surface px-5 py-4">
                 <h2 class="font-sans text-base font-semibold text-civic-ink">
                   Rincian Dokumen
                 </h2>
@@ -214,7 +215,7 @@
 
             <!-- Dokumen Terkait (Kategori Sama) -->
             <div v-if="relatedDocs.length > 0" class="print:hidden order-4 lg:order-none bg-white rounded-xl border border-civic-line overflow-hidden">
-              <div class="border-b border-civic-line bg-civic-surface px-5 py-4">
+              <div class="border-b-2 border-civic-emerald/80 bg-civic-surface px-5 py-4">
                 <h2 class="font-sans text-base font-semibold text-civic-ink">
                   Dokumen Terkait
                 </h2>
@@ -234,7 +235,7 @@
               </ul>
             </div>
 
-            <button @click="goBack" type="button" class="print:hidden order-5 lg:order-none w-full min-h-11 flex items-center justify-center px-5 bg-white border border-civic-line text-civic-ink hover:bg-civic-surface font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2">
+            <button @click="goBack" type="button" class="print:hidden order-5 lg:order-none w-full min-h-11 flex items-center justify-center px-5 bg-white border border-civic-line text-civic-ink hover:border-civic-emerald hover:text-civic-emerald hover:bg-civic-paper font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2">
               <i class="fas fa-arrow-left mr-2 text-xs" aria-hidden="true"></i> Kembali ke Daftar Dokumen
             </button>
           </div>
@@ -244,7 +245,7 @@
         <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           <div class="lg:col-span-8">
             <div class="bg-white rounded-xl border border-civic-line overflow-hidden">
-              <div class="border-b border-civic-line bg-civic-surface px-5 sm:px-6 py-4 flex justify-between items-center gap-3">
+              <div class="border-b-2 border-civic-emerald/80 bg-civic-surface px-5 sm:px-6 py-4 flex justify-between items-center gap-3">
                 <span class="font-sans font-semibold text-civic-ink text-base flex items-center gap-2">
                   <i class="fas fa-eye text-civic-emerald text-base" aria-hidden="true"></i>
                   Pratinjau Berkas

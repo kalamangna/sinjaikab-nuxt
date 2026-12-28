@@ -4,7 +4,7 @@
     class="scroll-mt-[calc(4rem+env(safe-area-inset-top))] md:scroll-mt-[calc(6.5rem+env(safe-area-inset-top))] py-12 md:py-16 bg-civic-surface-low print:border-b print:border-civic-line"
   >
     <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-6">
+      <div class="flex flex-col md:flex-row md:items-baseline justify-between gap-2 pb-3.5 mb-7 border-b-2 border-civic-emerald">
         <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
           Layanan Digital
         </h2>
@@ -27,15 +27,15 @@
         </div>
 
         <!-- Kartu Aspirasi SP4N LAPOR -->
-        <div class="lg:col-span-4 bg-civic-ink-soft text-civic-on-dark print:bg-white print:text-civic-ink print:border print:border-civic-line rounded-xl p-6 flex flex-col justify-between gap-6">
+        <div class="lg:col-span-4 bg-civic-ink-soft text-civic-on-dark print:bg-white print:text-civic-ink border border-civic-line print:border-civic-line rounded-xl p-6 flex flex-col justify-between gap-6">
           <div class="space-y-3">
             <div class="w-10 h-10 rounded-lg bg-white/10 print:bg-civic-surface flex items-center justify-center">
               <AppIcon name="bullhorn" class="text-lg text-civic-gold-accent print:text-civic-emerald" />
             </div>
-            <h3 class="font-display font-bold lining-nums text-2xl sm:text-[1.75rem] leading-tight tracking-[-0.015em]">
+            <h3 class="font-display font-bold lining-nums text-3xl leading-[1.08] tracking-[-0.015em]">
               SP4N LAPOR
             </h3>
-            <p class="text-sm text-civic-on-dark/85 print:text-civic-muted leading-relaxed">
+            <p class="text-sm text-civic-on-dark/90 print:text-civic-muted leading-relaxed">
               Pengaduan layanan publik Pemkab Sinjai.
             </p>
             <p class="hidden print:block text-xs font-mono text-civic-muted">
@@ -48,7 +48,7 @@
               href="https://lapor.go.id/"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 min-h-11 w-full sm:w-auto px-5 bg-civic-forest hover:bg-civic-emerald active:bg-civic-emerald text-white rounded-lg font-semibold text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-accent focus-visible:ring-offset-2 focus-visible:ring-offset-civic-ink-soft"
+              class="inline-flex items-center justify-center gap-2 min-h-11 w-full sm:w-auto px-5 bg-civic-gold-accent hover:bg-civic-gold-bright active:bg-civic-gold-bright text-civic-ink rounded-lg font-bold text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-gold-bright focus-visible:ring-offset-2 focus-visible:ring-offset-civic-ink-soft"
             >
               <span>Kirim Pengaduan<span class="sr-only"> (buka di tab baru)</span></span>
               <AppIcon name="arrow-up-right-from-square" class="text-xs" />
