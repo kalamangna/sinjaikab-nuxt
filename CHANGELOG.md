@@ -6,6 +6,10 @@ Format ini berpedoman pada [Keep a Changelog](https://keepachangelog.com/id/1.0.
 
 ## [Unreleased]
 
+### Ditambahkan
+- **Halaman Direktori Instansi & Wilayah (`/instansi`, `pages/instansi.vue`, `data/instansi.ts`)**: Menambahkan halaman direktori berisi snapshot 131 unit resmi dari `webmon.sinjaikab.go.id` (42 OPD, 9 Kecamatan, 13 Kelurahan, 67 Desa) per 28 Desember 2026 dengan 124 tautan `https://` unik dan 7 desa berstatus belum aktif ditampilkan sebagai label netral `Belum tersedia`. Menyediakan tab kategori berhitung jumlah unit (`Semua`, `OPD`, `Kecamatan`, `Kelurahan`, `Desa`), pencarian langsung dengan debounce `200ms`, filter kecamatan induk untuk kelurahan/desa, sinkronisasi query URL (`?tab=&kecamatan=&q=`) pasca-hidrasi, tabel desktop `table-fixed` + kartu hairline mobile/tablet tanpa pagination, tautan ke `WebMon Sinjai`, serta metadata SEO (`useSeoMeta`, canonical, dan JSON-LD `CollectionPage` + `ItemList`).
+- **Tautan Navigasi & Prerender `/instansi` (`components/ui/Navbar.vue`, `nuxt.config.ts`, `server/routes/sitemap.xml.ts`)**: Menambahkan tautan `Instansi` di navigasi desktop (`gap-4 xl:gap-7`, `text-[13px] xl:text-sm` agar lega di `1024px`) dan drawer mobile, mengaktifkan `prerender: true` untuk `/instansi`, serta mendaftarkan `/instansi` di sitemap XML (`weekly`, prioritas `0.8`).
+
 ### Diubah
 - **Warna Seleksi Teks Global (`app.vue`)**: Menambahkan `bodyAttrs` `selection:bg-civic-variant selection:text-civic-emerald` (`9.13:1`) agar seleksi teks mengikuti palet `Sinjai Digital Identity 2027`.
 

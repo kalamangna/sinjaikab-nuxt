@@ -36,6 +36,12 @@ export default defineCachedEventHandler(
         changefreq: "daily",
         priority: "0.9",
       },
+      {
+        loc: `${baseUrl}/instansi`,
+        lastmod: today,
+        changefreq: "weekly",
+        priority: "0.8",
+      },
     ];
 
     let items: any[] = [];

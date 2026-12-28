@@ -31,6 +31,7 @@ export default defineNuxtConfig({
 
   routeRules: {
     "/": { prerender: true },
+    "/instansi": { prerender: true },
     "/sitemap.xml": { swr: 900 },
     "/informasi/*": { swr: 3600 },
   },

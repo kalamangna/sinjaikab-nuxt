@@ -50,12 +50,12 @@
       </NuxtLink>
 
       <!-- Navigasi Desktop (mulai lg agar tablet 768px tetap lega) -->
-      <div class="hidden lg:flex items-center gap-6 xl:gap-8">
+      <div class="hidden lg:flex items-center gap-4 xl:gap-7">
         <NuxtLink
           to="/"
           @click.prevent="onNavClick('/')"
           :aria-current="isHomeActive ? 'page' : undefined"
-          class="relative py-2 text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          class="relative py-2 text-[13px] xl:text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
           :class="isHomeActive ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
         >
           Beranda
@@ -68,7 +68,7 @@
         <NuxtLink
           to="/informasi"
           :aria-current="isInfoPage ? 'page' : undefined"
-          class="relative py-2 text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          class="relative py-2 text-[13px] xl:text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
           :class="isInfoPage ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
         >
           Informasi Publik
@@ -79,10 +79,23 @@
           ></span>
         </NuxtLink>
         <NuxtLink
+          to="/instansi"
+          :aria-current="isInstansiPage ? 'page' : undefined"
+          class="relative py-2 text-[13px] xl:text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          :class="isInstansiPage ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
+        >
+          Instansi
+          <span
+            v-if="isInstansiPage"
+            aria-hidden="true"
+            class="absolute inset-x-0 -bottom-[1px] h-[3px] bg-civic-gold-accent"
+          ></span>
+        </NuxtLink>
+        <NuxtLink
           :to="isHome ? '#data-investasi' : '/#data-investasi'"
           @click.prevent="onNavClick('#data-investasi')"
           :aria-current="isSectionActive('data-investasi') ? 'location' : undefined"
-          class="relative py-2 text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          class="relative py-2 text-[13px] xl:text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
           :class="isSectionActive('data-investasi') ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
         >
           Data &amp; Investasi
@@ -96,7 +109,7 @@
           :to="isHome ? '#layanan' : '/#layanan'"
           @click.prevent="onNavClick('#layanan')"
           :aria-current="isSectionActive('layanan') ? 'location' : undefined"
-          class="relative py-2 text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
+          class="relative py-2 text-[13px] xl:text-sm font-semibold whitespace-nowrap transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-4"
           :class="isSectionActive('layanan') ? 'text-civic-emerald' : 'text-civic-ink/80 hover:text-civic-emerald'"
         >
           Layanan Digital
@@ -174,6 +187,15 @@
           Informasi Publik
         </NuxtLink>
         <NuxtLink
+          to="/instansi"
+          @click="mobileMenuOpen = false"
+          :aria-current="isInstansiPage ? 'page' : undefined"
+          class="min-h-11 px-3 rounded-lg flex items-center text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
+          :class="isInstansiPage ? 'bg-civic-variant text-civic-emerald font-semibold' : 'text-civic-ink hover:bg-civic-surface'"
+        >
+          Instansi
+        </NuxtLink>
+        <NuxtLink
           :to="isHome ? '#data-investasi' : '/#data-investasi'"
           @click.prevent="onNavClick('#data-investasi')"
           :aria-current="isSectionActive('data-investasi') ? 'location' : undefined"
@@ -230,6 +252,7 @@ const { handleNavClick } = useScrollTo();
 
 const isHome = computed(() => route.path === "/");
 const isInfoPage = computed(() => route.path.startsWith("/informasi"));
+const isInstansiPage = computed(() => route.path.startsWith("/instansi"));
 
 const isSectionActive = (id: string) => isHome.value && activeSection.value === id;
 const isHomeActive = computed(
