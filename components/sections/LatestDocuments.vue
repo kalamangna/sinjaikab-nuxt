@@ -6,7 +6,7 @@
   >
     <div class="container mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] xl:pl-[max(2rem,env(safe-area-inset-left))] xl:pr-[max(2rem,env(safe-area-inset-right))] max-w-7xl">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        <!-- Kiri: Berita & Pengumuman Resmi (RSS Humas Sinjai) -->
+        <!-- Kiri: Berita & Pengumuman Resmi (API Humas Sinjai) -->
         <div class="lg:col-span-7 flex flex-col gap-6">
           <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pb-3.5 border-b-2 border-civic-emerald">
             <h2 class="font-display font-bold text-3xl sm:text-4xl text-civic-ink tracking-[-0.015em]">
@@ -23,7 +23,7 @@
             </a>
           </div>
 
-          <!-- Data Live RSS Humas -->
+          <!-- Data Live API Humas -->
           <div v-if="featuredNews" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
             <a
               :href="featuredNews.link"
@@ -77,23 +77,41 @@
                 :href="item.link"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group flex-1 py-4 px-2 hover:bg-civic-surface-low active:bg-civic-surface transition-colors flex flex-col justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
+                class="group flex-1 py-4 px-2 hover:bg-civic-surface-low active:bg-civic-surface transition-colors flex items-center gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-civic-emerald"
               >
-                <time
-                  v-if="item.pubDate"
-                  :datetime="item.pubDate"
-                  class="font-mono text-[11px] font-medium text-civic-muted tabular-nums"
-                >
-                  {{ formatDate(item.pubDate) }}
-                </time>
-                <h3 class="font-sans font-semibold text-sm sm:text-[15px] text-civic-ink group-hover:text-civic-emerald leading-snug transition-colors line-clamp-3">
-                  {{ item.title }}<span class="sr-only"> (buka di tab baru)</span>
-                </h3>
+                <div class="min-w-0 flex-1 flex flex-col justify-center gap-1.5">
+                  <time
+                    v-if="item.pubDate"
+                    :datetime="item.pubDate"
+                    class="font-mono text-[11px] font-medium text-civic-muted tabular-nums"
+                  >
+                    {{ formatDate(item.pubDate) }}
+                  </time>
+                  <h3 class="font-sans font-semibold text-sm sm:text-[15px] text-civic-ink group-hover:text-civic-emerald leading-snug transition-colors line-clamp-3">
+                    {{ item.title }}<span class="sr-only"> (buka di tab baru)</span>
+                  </h3>
+                </div>
+                <div class="w-20 sm:w-24 aspect-[16/10] shrink-0 rounded-md overflow-hidden bg-civic-surface border border-civic-line">
+                  <img
+                    v-if="item.image"
+                    :src="item.image"
+                    alt=""
+                    width="96"
+                    height="60"
+                    class="w-full h-full object-cover block transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                  />
+                  <div v-else class="w-full h-full flex items-center justify-center text-civic-emerald/60">
+                    <AppIcon name="newspaper" class="text-sm" />
+                  </div>
+                </div>
               </a>
             </div>
           </div>
 
-          <!-- Fallback jika feed RSS Humas belum merespons -->
+          <!-- Fallback jika API Humas belum merespons -->
           <div v-else class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
             <article class="md:col-span-6 flex flex-col overflow-hidden rounded-xl bg-white border border-civic-line">
               <div class="aspect-[16/10] bg-civic-surface border-b border-civic-line flex flex-col items-center justify-center gap-2 px-4 text-center text-civic-muted">
