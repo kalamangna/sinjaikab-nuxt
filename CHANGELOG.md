@@ -17,6 +17,8 @@ Format ini berpedoman pada [Keep a Changelog](https://keepachangelog.com/id/1.0.
 - **Adopsi `UiPageToc` & Penyederhanaan Prosa (`pages/profil.vue`, `pages/kontak.vue`, `pages/kebijakan-privasi.vue`, `pages/aksesibilitas.vue`)**: Pasang `UiPageToc` di keempat halaman editorial dan rapikan kalimat ke bentuk aktif, ringkas, serta selaras antarhalaman (`OPD & Wilayah`, `Sejarah & pimpinan`, `Garis fokus terlihat saat berpindah dengan keyboard.`).
 
 ### Diperbaiki
+- **Respons `410 Gone` Arsip Lama `/v4` (`server/middleware/gone-v4.ts`)**: Balas status `410 Gone` dengan `X-Robots-Tag: noindex, nofollow` dan `Cache-Control: public, max-age=86400` pada seluruh rute `/v4` dan `/v4/**` (case-insensitive) tanpa merender HTML maupun skrip widget, agar Google lebih cepat menghapus URL WordPress lama dari indeks.
+- **Pemisahan Script Widget Aksesibilitas dari Halaman Error (`nuxt.config.ts`, `app.vue`)**: Pindahkan tag `a11y-sinjaikab` dari `app.head.script` ke `useHead.script` di `app.vue` sehingga halaman `404` (`error.vue`) tidak lagi memuat widget maupun mengirim event `Tayangan Widget`.
 - **Sanitasi JSON-LD Dinamis (`pages/informasi/index.vue`, `pages/informasi/[slug].vue`)**: Tambah `.replace(/</g, '\\u003c')` pada `collection-jsonld` dan `document-jsonld` agar string query maupun judul dokumen eksternal aman dari injeksi tag penutup `<script>`.
 - **Koordinat SEO Kantor Bupati (`app.vue`)**: Perbarui `geo.position`, `ICBM`, dan JSON-LD `GeoCoordinates` dari `-5.11854, 120.2129` ke koordinat WebGIS resmi Pemkab Sinjai `-5.120203, 120.235233` (selisih `2,48 km`).
 
