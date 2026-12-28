@@ -1,4 +1,23 @@
 const ALLOWED_PATH_PATTERN = /^informasi-pemkab(?:\/[a-zA-Z0-9_-]+)?$/;
+const ALLOWED_QUERY_KEYS = [
+  'kategori',
+  'jenis_dokumen',
+  'tahun',
+  'search',
+  'page',
+  'per_page',
+] as const;
+
+const pickAllowedQuery = (raw: Record<string, unknown>): Record<string, string> => {
+  const clean: Record<string, string> = {};
+  for (const key of ALLOWED_QUERY_KEYS) {
+    const val = raw[key];
+    if (val === undefined || val === null || val === '') continue;
+    const str = String(Array.isArray(val) ? val[0] : val).trim().slice(0, 120);
+    if (str) clean[key] = str;
+  }
+  return clean;
+};
 
 export default defineCachedEventHandler(
   async (event) => {
@@ -18,7 +37,7 @@ export default defineCachedEventHandler(
       });
     }
 
-    const query = getQuery(event);
+    const query = pickAllowedQuery(getQuery(event));
     const targetUrl = `https://ppidkab.sinjaikab.go.id/api/v1/${normalizedPath}`;
 
     try {
@@ -40,7 +59,11 @@ export default defineCachedEventHandler(
   {
     maxAge: 60 * 10,
     name: 'ppid-api-proxy',
-    getKey: (event) => event.node.req.url || event.path,
+    getKey: (event) => {
+      const slug = String(event.context.params?.slug || '').trim().replace(/^\/+|\/+$/g, '');
+      const cleanQuery = new URLSearchParams(pickAllowedQuery(getQuery(event))).toString();
+      return cleanQuery ? `${slug}?${cleanQuery}` : slug;
+    },
     swr: true,
   }
 );

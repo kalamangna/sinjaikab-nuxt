@@ -12,13 +12,34 @@ const ALLOWED_FEATURE_NAMES = new Set([
   'pauseAnimations',
 ]);
 
+const parseHeaderHost = (value?: string): string => {
+  if (!value) return '';
+  try {
+    return normalizeDomain(new URL(value).hostname);
+  } catch {
+    return '';
+  }
+};
+
 export default defineEventHandler(async (event) => {
-  // Enable CORS for all host websites embedding the widget
-  setResponseHeaders(event, {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
-  });
+  const originHeader = String(getHeader(event, 'origin') || '').trim();
+  const refererHeader = String(getHeader(event, 'referer') || '').trim();
+  const sourceHost = parseHeaderHost(originHeader) || parseHeaderHost(refererHeader);
+
+  // Refleksikan Origin hanya untuk domain resmi ekosistem Kabupaten Sinjai
+  setResponseHeader(event, 'Vary', 'Origin');
+  if (originHeader && isAllowedTelemetryDomain(parseHeaderHost(originHeader))) {
+    setResponseHeaders(event, {
+      'Access-Control-Allow-Origin': originHeader,
+      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+    });
+  }
+
+  if (sourceHost && !isAllowedTelemetryDomain(sourceHost)) {
+    setResponseStatus(event, 204);
+    return '';
+  }
 
   try {
     let body = await readBody(event);
@@ -67,6 +88,10 @@ export default defineEventHandler(async (event) => {
     const cleanDomain = normalizeDomain(body.domain);
     const cleanPath = String(body.path || '/').toLowerCase().trim();
     if (!isAllowedTelemetryDomain(cleanDomain) || cleanPath.includes('/admin/a11y-stats')) {
+      setResponseStatus(event, 204);
+      return '';
+    }
+    if (sourceHost && sourceHost !== cleanDomain) {
       setResponseStatus(event, 204);
       return '';
     }

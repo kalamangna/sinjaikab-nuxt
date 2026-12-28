@@ -167,4 +167,21 @@ useSeoMeta({
   twitterTitle: "Pernyataan Aksesibilitas - Pemerintah Kabupaten Sinjai",
   twitterDescription: pageDescription,
 });
+
+useHead({
+  script: [
+    {
+      key: "aksesibilitas-breadcrumb-jsonld",
+      type: "application/ld+json",
+      innerHTML: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Beranda", item: `${baseUrl}/` },
+          { "@type": "ListItem", position: 2, name: "Pernyataan Aksesibilitas", item: `${baseUrl}/aksesibilitas` },
+        ],
+      }).replace(/</g, "\\u003c"),
+    },
+  ],
+});
 </script>

@@ -30,10 +30,6 @@ html {
   html {
     scroll-behavior: auto;
   }
-
-  .fa-spin {
-    animation: none !important;
-  }
 }
 
 @media print {

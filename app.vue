@@ -17,7 +17,7 @@ const baseUrl = rawBaseUrl.endsWith("/") ? rawBaseUrl.slice(0, -1) : rawBaseUrl;
 const imageUrl = `${baseUrl}/og-sinjai.jpg`;
 
 const canonicalUrl = computed(() => {
-  const path = route.path === "/" ? "" : route.path;
+  const path = route.path === "/" ? "/" : route.path;
   return `${baseUrl}${path}`;
 });
 
@@ -101,10 +101,12 @@ useHead({
     },
   ],
   script: computed(() => {
-    // Dimuat di app.vue (bukan nuxt.config) agar halaman error/404 tidak memicu telemetri widget
+    // Dimuat di app.vue (bukan nuxt.config) agar halaman error/404 tidak memicu telemetri widget; pin commit SHA + SRI mencegah eksekusi perubahan tak terduga
     const a11yWidgetScript = {
       key: "a11y-widget",
-      src: "https://cdn.jsdelivr.net/gh/kalamangna/a11y-sinjaikab@main/dist/widget.min.js",
+      src: "https://cdn.jsdelivr.net/gh/kalamangna/a11y-sinjaikab@34e27e2fa7a8aee93c9bafe207ffcd534f8af24b/dist/widget.min.js",
+      integrity: "sha384-ACCkx6TTzTRNJDCzs5r2RUeaZQAthQjpbKYV54sparUqHHG7qaMpE4GUnu1UOFSf",
+      crossorigin: "anonymous",
       "data-position": "bottom-left",
       "data-lang": "id",
       "data-color": "#004129",

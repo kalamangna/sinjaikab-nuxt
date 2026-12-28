@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import '~/assets/css/fontawesome.css';
-
 const accessKey = ref('');
 const isAuthenticated = ref(false);
 const authError = ref('');
@@ -194,7 +192,7 @@ const sortedFeatureList = computed(() => {
             href="/"
             class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 [@media(pointer:fine)]:min-h-10 [@media(pointer:fine)]:min-w-10 px-2 sm:px-3 text-xs font-semibold text-civic-muted hover:text-civic-ink hover:bg-civic-surface rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
           >
-            <i class="fa-solid fa-arrow-left text-[10px]" aria-hidden="true"></i>
+            <AppIcon name="arrow-left" class="text-[10px]" />
             <span class="sr-only sm:not-sr-only">Beranda</span>
           </a>
 
@@ -207,7 +205,7 @@ const sortedFeatureList = computed(() => {
               class="inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 [@media(pointer:fine)]:min-h-10 [@media(pointer:fine)]:min-w-10 px-2 sm:px-3 text-xs font-semibold text-civic-ink bg-white hover:bg-civic-surface border border-civic-line rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
               title="Segarkan data"
             >
-              <i :class="['fa-solid fa-rotate-right text-[11px]', loading ? 'animate-spin motion-reduce:animate-none text-civic-emerald' : '']" aria-hidden="true"></i>
+              <AppIcon name="rotate-right" :class="['text-[11px]', loading ? 'animate-spin motion-reduce:animate-none text-civic-emerald' : '']" />
               <span class="sr-only sm:not-sr-only">Segarkan</span>
             </button>
             <button
@@ -257,7 +255,7 @@ const sortedFeatureList = computed(() => {
           >
             <span v-if="!loading">Lihat Statistik</span>
             <span v-else class="flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa-spinner animate-spin motion-reduce:animate-none" aria-hidden="true"></i> Memeriksa kunci...
+              <AppIcon name="spinner" class="animate-spin motion-reduce:animate-none" /> Memeriksa kunci...
             </span>
           </button>
         </form>
@@ -277,7 +275,7 @@ const sortedFeatureList = computed(() => {
             aria-label="Tutup pesan galat"
             class="shrink-0 min-h-8 min-w-8 inline-flex items-center justify-center rounded hover:bg-civic-crimson/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-crimson"
           >
-            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            <AppIcon name="xmark" />
           </button>
         </div>
 
@@ -384,7 +382,7 @@ const sortedFeatureList = computed(() => {
                         class="hover:text-civic-emerald inline-flex items-center gap-1.5 transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald"
                       >
                         <span>{{ dom.domain }}<span class="sr-only"> (buka di tab baru)</span></span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-civic-muted" aria-hidden="true"></i>
+                        <AppIcon name="arrow-up-right-from-square" class="text-[9px] text-civic-muted" />
                       </a>
                     </td>
                     <td class="px-4 py-3">

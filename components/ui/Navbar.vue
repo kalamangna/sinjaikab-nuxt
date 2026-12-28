@@ -189,7 +189,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, nextTick } from "vue";
+import { ref, computed, watch, nextTick, onBeforeUnmount } from "vue";
 
 const mobileMenuOpen = ref(false);
 const menuToggleRef = ref<HTMLButtonElement | null>(null);
@@ -220,10 +220,29 @@ const onNavClick = async (event: MouseEvent, target: string) => {
   handleNavClick(target);
 };
 
+const setBackgroundInert = (active: boolean) => {
+  if (!import.meta.client) return;
+  const main = document.getElementById("main-content");
+  const footer = document.querySelector("footer");
+  for (const el of [main, footer]) {
+    if (!el) continue;
+    if (active) el.setAttribute("inert", "");
+    else el.removeAttribute("inert");
+  }
+};
+
+watch(mobileMenuOpen, (isOpen) => {
+  setBackgroundInert(isOpen);
+});
+
 watch(
   () => route.fullPath,
   () => {
     mobileMenuOpen.value = false;
   }
 );
+
+onBeforeUnmount(() => {
+  setBackgroundInert(false);
+});
 </script>

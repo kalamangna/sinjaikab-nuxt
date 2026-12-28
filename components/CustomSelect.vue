@@ -11,7 +11,7 @@
         :aria-expanded="open ? 'true' : 'false'"
         :aria-controls="open ? listboxId : undefined"
         class="relative w-full min-w-0 h-11 flex items-center border rounded-lg pl-3.5 pr-10 text-left text-sm transition-colors duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1"
-        :class="disabled ? 'bg-civic-surface border-civic-line cursor-not-allowed opacity-70' : open ? 'bg-white border-civic-emerald cursor-pointer' : 'bg-white border-civic-line cursor-pointer hover:border-civic-outline focus:border-civic-emerald'">
+        :class="disabled ? 'bg-civic-surface border-civic-line cursor-not-allowed opacity-70' : open ? 'bg-white border-civic-emerald cursor-pointer' : 'bg-white border-civic-outline cursor-pointer hover:border-civic-emerald focus:border-civic-emerald'">
         
         <span class="flex items-center w-full min-w-0">
             <span class="block truncate w-full transition-colors duration-200" 
@@ -45,7 +45,7 @@
           <div v-if="displaySearch" class="p-2 bg-civic-paper border-b border-civic-line">
               <div class="relative">
                   <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <i class="fas fa-search text-civic-emerald text-xs" aria-hidden="true"></i>
+                      <AppIcon name="magnifying-glass" class="text-civic-emerald text-xs" />
                   </div>
                   <input ref="searchInputRef"
                       type="text" 
@@ -53,6 +53,11 @@
                       @click.stop 
                       @keydown.enter.prevent="selectActiveOption"
                       @keydown.escape.stop="closeAndFocusTrigger"
+                      role="combobox"
+                      aria-autocomplete="list"
+                      :aria-expanded="open ? 'true' : 'false'"
+                      :aria-controls="listboxId"
+                      :aria-activedescendant="activeOptionId"
                       aria-label="Cari opsi"
                       placeholder="Ketik kata kunci" 
                       class="w-full min-h-11 [@media(pointer:fine)]:min-h-9 pl-9 pr-3 text-base sm:text-sm border border-civic-outline rounded-md focus:outline-none focus:border-civic-emerald focus:ring-2 focus:ring-civic-emerald focus:ring-offset-1 focus:ring-offset-civic-paper transition-colors bg-white text-civic-ink placeholder:text-civic-muted">
@@ -63,7 +68,7 @@
               ref="listboxRef"
               role="listbox"
               :aria-label="ariaLabel || placeholder"
-              :aria-activedescendant="activeOptionId"
+              :aria-activedescendant="!displaySearch ? activeOptionId : undefined"
               @mouseleave="activeIndex = -1"
               class="max-h-[min(18rem,45dvh)] py-1 text-sm overflow-auto outline-none focus:outline-none [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-civic-line [&::-webkit-scrollbar-thumb]:rounded-full" tabindex="-1">
               <li v-for="(item, index) in filteredData" :key="item.value"
@@ -72,7 +77,7 @@
                   :aria-selected="String(modelValue) === String(item.value) ? 'true' : 'false'"
                   @click="select(item)" 
                   @mouseenter="activeIndex = index"
-                  class="mx-1 my-0.5 rounded-md cursor-pointer select-none relative py-2.5 pl-3 pr-9 transition-colors duration-150 outline-none"
+                  class="mx-1 my-0.5 rounded-md cursor-pointer select-none relative flex items-center min-h-11 [@media(pointer:fine)]:min-h-0 py-2.5 pl-3 pr-9 transition-colors duration-150 outline-none"
                   :class="[
                     String(modelValue) === String(item.value) ? 'font-semibold' : '',
                     index === activeIndex
@@ -94,7 +99,7 @@
               </li>
               
               <li v-if="filteredData.length === 0" class="px-4 py-6 text-sm text-civic-muted text-center flex flex-col items-center gap-2">
-                  <i class="fas fa-search-minus text-civic-muted text-lg" aria-hidden="true"></i>
+                  <AppIcon name="magnifying-glass-minus" class="text-civic-muted text-lg" />
                   <span>Opsi tidak ditemukan.</span>
               </li>
           </ul>
@@ -104,10 +109,10 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue';
+import { ref, computed, watch, nextTick, onMounted, onUnmounted, getCurrentInstance } from 'vue';
 
-let uid = 0;
-const listboxId = `custom-select-listbox-${++uid}`;
+const instance = getCurrentInstance();
+const listboxId = `custom-select-listbox-${instance?.uid ?? 'default'}`;
 
 const props = defineProps({
     modelValue: {
@@ -298,17 +303,20 @@ const handleMenuKeydown = (event) => {
     if (event.key === 'Escape') {
         event.preventDefault();
         closeAndFocusTrigger();
+    } else if (event.key === 'Tab') {
+        open.value = false;
+        activeIndex.value = -1;
     } else if (event.key === 'ArrowDown') {
         event.preventDefault();
         moveActiveIndex(1);
     } else if (event.key === 'ArrowUp') {
         event.preventDefault();
         moveActiveIndex(-1);
-    } else if (event.key === 'Home' && len > 0) {
+    } else if (event.key === 'Home' && len > 0 && event.target !== searchInputRef.value) {
         event.preventDefault();
         activeIndex.value = 0;
         scrollActiveOptionIntoView();
-    } else if (event.key === 'End' && len > 0) {
+    } else if (event.key === 'End' && len > 0 && event.target !== searchInputRef.value) {
         event.preventDefault();
         activeIndex.value = len - 1;
         scrollActiveOptionIntoView();

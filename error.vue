@@ -39,7 +39,7 @@ useHead({
   ],
   link: [
     { rel: 'icon', type: 'image/png', href: `${config.app.baseURL}sinjai.png` },
-    { rel: 'apple-touch-icon', href: `${config.app.baseURL}sinjai.png` },
+    { rel: 'apple-touch-icon', sizes: '180x180', href: `${config.app.baseURL}apple-touch-icon.png` },
   ],
 })
 

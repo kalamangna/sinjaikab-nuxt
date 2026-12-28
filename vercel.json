@@ -109,6 +109,15 @@
       ]
     },
     {
+      "source": "/(.*)\\.(ico|png|jpg|jpeg|svg|webp|woff|woff2|ttf|css|js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
       "source": "/_nuxt/(.*)",
       "headers": [
         {
@@ -118,7 +127,7 @@
       ]
     },
     {
-      "source": "/(.*)\\.(ico|png|jpg|jpeg|svg|webp|woff|woff2|ttf|css|js)",
+      "source": "/fonts/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

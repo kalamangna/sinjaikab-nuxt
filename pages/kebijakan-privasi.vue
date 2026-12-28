@@ -177,4 +177,21 @@ useSeoMeta({
   twitterTitle: "Kebijakan Privasi - Pemerintah Kabupaten Sinjai",
   twitterDescription: pageDescription,
 });
+
+useHead({
+  script: [
+    {
+      key: "kebijakan-privasi-breadcrumb-jsonld",
+      type: "application/ld+json",
+      innerHTML: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Beranda", item: `${baseUrl}/` },
+          { "@type": "ListItem", position: 2, name: "Kebijakan Privasi", item: `${baseUrl}/kebijakan-privasi` },
+        ],
+      }).replace(/</g, "\\u003c"),
+    },
+  ],
+});
 </script>

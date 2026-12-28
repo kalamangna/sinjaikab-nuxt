@@ -50,12 +50,12 @@
         
         <!-- KONDISI 1: ERROR / NOT FOUND -->
         <div v-if="isError" class="bg-white rounded-xl border border-civic-line p-8 md:p-14 text-center max-w-xl mx-auto">
-          <div class="w-14 h-14 bg-red-50 text-civic-crimson rounded-xl border border-red-200 flex items-center justify-center mx-auto mb-5 text-2xl">
-            <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+          <div class="w-14 h-14 bg-civic-crimson/5 text-civic-crimson rounded-xl border border-civic-crimson/25 flex items-center justify-center mx-auto mb-5 text-2xl">
+            <AppIcon name="triangle-exclamation" />
           </div>
           <p class="text-sm text-civic-muted mb-6">Dokumen ini tidak ada di arsip atau alamatnya sudah berubah.</p>
           <button @click="goBack" type="button" class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
-            <i class="fas fa-arrow-left mr-2 text-xs" aria-hidden="true"></i> Kembali ke Daftar Dokumen
+            <AppIcon name="arrow-left" class="mr-2 text-xs" /> Kembali ke Daftar Dokumen
           </button>
         </div>
 
@@ -67,7 +67,7 @@
             <div v-if="dokumen.deskripsi" class="order-1 lg:order-none bg-white rounded-xl border border-civic-line overflow-hidden">
               <div class="border-b-2 border-civic-emerald/80 bg-civic-surface px-5 sm:px-6 py-4">
                 <h2 class="font-sans text-base font-semibold text-civic-ink flex items-center gap-2">
-                  <i class="fas fa-info-circle text-civic-emerald text-base" aria-hidden="true"></i>
+                  <AppIcon name="circle-info" class="text-civic-emerald text-base" />
                   <span>Deskripsi</span>
                 </h2>
               </div>
@@ -84,7 +84,7 @@
             <div class="print:hidden order-2 lg:order-none bg-white rounded-xl border border-civic-line overflow-hidden">
               <div class="border-b-2 border-civic-emerald/80 bg-civic-surface px-5 sm:px-6 py-4 flex justify-between items-center flex-wrap gap-3">
                 <h2 class="font-sans text-base font-semibold text-civic-ink flex items-center gap-2">
-                  <i class="fas fa-eye text-civic-emerald text-base" aria-hidden="true"></i>
+                  <AppIcon name="eye" class="text-civic-emerald text-base" />
                   <span>Pratinjau Berkas</span>
                 </h2>
               </div>
@@ -92,12 +92,12 @@
                 <template v-if="dokumen.file_path">
                   <div v-if="isGoogleDriveFolder(dokumen.file_path) || isExternalWebpage(dokumen.file_path)" class="w-full h-full flex flex-col items-center justify-center bg-civic-surface p-6 sm:p-8 text-center">
                     <div class="w-14 h-14 rounded-xl bg-white border border-civic-line flex items-center justify-center text-civic-muted mb-4">
-                      <i class="fas fa-external-link-alt text-xl" aria-hidden="true"></i>
+                      <AppIcon name="arrow-up-right-from-square" class="text-xl" />
                     </div>
                     <h3 class="font-sans text-base font-semibold text-civic-ink mb-1">Tautan Eksternal</h3>
                     <p class="text-civic-muted text-sm max-w-sm mb-5">Tautan eksternal tidak mendukung pratinjau. Buka langsung di tab baru.</p>
                     <a :href="getDownloadUrl(dokumen)" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
-                      Buka Tautan<span class="sr-only"> (buka di tab baru)</span> <i class="fas fa-external-link-alt ml-2 text-xs" aria-hidden="true"></i>
+                      Buka Tautan<span class="sr-only"> (buka di tab baru)</span> <AppIcon name="arrow-up-right-from-square" class="ml-2 text-xs" />
                     </a>
                   </div>
                   <div v-else-if="isImage(dokumen.file_path)" class="w-full h-full flex items-center justify-center p-4 bg-civic-surface overflow-hidden">
@@ -107,7 +107,7 @@
                   <div v-else-if="isGoogleDriveFile(dokumen.file_path) && !showGoogleDrivePreview" class="w-full h-full flex flex-col items-center justify-center bg-civic-surface p-4 sm:p-8 text-center">
                     <div class="w-full max-w-lg border border-dashed border-civic-outline/60 bg-white rounded-xl p-5 sm:p-10 flex flex-col items-center">
                       <div class="w-14 h-14 rounded-xl bg-civic-variant border border-civic-line flex items-center justify-center text-civic-emerald mb-4">
-                        <i class="fas fa-file-pdf text-2xl" aria-hidden="true"></i>
+                        <AppIcon name="file-pdf" class="text-2xl" />
                       </div>
                       <h3 class="font-sans text-base font-semibold text-civic-ink mb-5">Berkas di Google Drive</h3>
                       <button 
@@ -115,7 +115,7 @@
                         type="button" 
                         class="min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg text-sm transition-colors inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
                       >
-                        <i class="fas fa-eye text-xs" aria-hidden="true"></i>
+                        <AppIcon name="eye" class="text-xs" />
                         <span>Lihat Pratinjau</span>
                       </button>
                     </div>
@@ -131,14 +131,14 @@
                     ></iframe>
                     <template #fallback>
                       <div class="w-full h-full flex items-center justify-center text-civic-muted flex-col">
-                        <i class="fas fa-circle-notch fa-spin text-3xl text-civic-emerald mb-3" aria-hidden="true"></i>
+                        <AppIcon name="circle-notch" class="animate-spin motion-reduce:animate-none text-3xl text-civic-emerald mb-3" />
                         <p class="text-sm font-medium text-civic-muted">Memuat pratinjau dokumen...</p>
                       </div>
                     </template>
                   </ClientOnly>
                 </template>
                 <div v-else class="w-full h-full flex items-center justify-center text-civic-muted flex-col gap-2">
-                  <i class="fas fa-ban text-3xl text-civic-muted" aria-hidden="true"></i>
+                  <AppIcon name="ban" class="text-3xl text-civic-muted" />
                   <p class="text-sm">Berkas belum tersedia.</p>
                 </div>
               </div>
@@ -151,12 +151,12 @@
                      rel="noopener noreferrer"
                      :download="(!isGoogleDriveFolder(dokumen.file_path) && !isExternalWebpage(dokumen.file_path)) ? (dokumen.judul || 'dokumen') : undefined"
                      class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white font-semibold rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
-                    <i :class="[(isGoogleDriveFolder(dokumen.file_path) || isExternalWebpage(dokumen.file_path)) ? 'fa-external-link-alt' : 'fa-cloud-download-alt', 'fas mr-2 text-xs']" aria-hidden="true"></i> 
+                    <AppIcon :name="(isGoogleDriveFolder(dokumen.file_path) || isExternalWebpage(dokumen.file_path)) ? 'arrow-up-right-from-square' : 'cloud-arrow-down'" class="mr-2 text-xs" />
                     {{ (isGoogleDriveFolder(dokumen.file_path) || isExternalWebpage(dokumen.file_path)) ? 'Buka Tautan' : 'Unduh Dokumen' }}<span class="sr-only"> (buka di tab baru)</span>
                   </a>
                 </template>
                 <span v-else class="inline-flex items-center justify-center min-h-11 px-5 bg-civic-surface text-civic-muted border border-civic-line font-semibold rounded-lg cursor-not-allowed text-sm">
-                  <i class="fas fa-ban mr-2 text-xs" aria-hidden="true"></i> Berkas Belum Tersedia
+                  <AppIcon name="ban" class="mr-2 text-xs" /> Berkas Belum Tersedia
                 </span>
 
                 <button type="button" @click="copyShareLink(dokumen)" 
@@ -166,7 +166,7 @@
                        ? 'bg-civic-variant border-civic-emerald text-civic-emerald' 
                        : 'bg-white hover:bg-civic-surface border-civic-line text-civic-ink'
                    ]">
-                  <i :class="[isCopied ? 'fas fa-check text-civic-emerald' : 'fas fa-share-alt', 'mr-2 text-xs']" aria-hidden="true"></i> 
+                  <AppIcon :name="isCopied ? 'check' : 'share-nodes'" :class="[isCopied ? 'text-civic-emerald' : '', 'mr-2 text-xs']" />
                   {{ isCopied ? 'Tautan Disalin' : 'Salin Tautan' }}
                 </button>
                 <span class="sr-only" role="status" aria-live="polite">{{ isCopied ? 'Tautan dokumen disalin' : '' }}</span>
@@ -231,14 +231,14 @@
                     <span class="text-sm font-semibold text-civic-ink group-hover:text-civic-emerald transition-colors line-clamp-2 leading-snug">
                       {{ item.judul }}
                     </span>
-                    <i class="fas fa-chevron-right text-xs text-civic-muted group-hover:text-civic-emerald shrink-0 transition-colors" aria-hidden="true"></i>
+                    <AppIcon name="chevron-right" class="text-xs text-civic-muted group-hover:text-civic-emerald shrink-0 transition-colors" />
                   </NuxtLink>
                 </li>
               </ul>
             </div>
 
             <button @click="goBack" type="button" class="print:hidden order-5 lg:order-none w-full min-h-11 flex items-center justify-center px-5 bg-white border border-civic-line text-civic-ink hover:border-civic-emerald hover:text-civic-emerald hover:bg-civic-paper font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
-              <i class="fas fa-arrow-left mr-2 text-xs" aria-hidden="true"></i> Kembali ke Daftar Dokumen
+              <AppIcon name="arrow-left" class="mr-2 text-xs" /> Kembali ke Daftar Dokumen
             </button>
           </div>
         </div>
@@ -249,13 +249,13 @@
             <div class="bg-white rounded-xl border border-civic-line overflow-hidden">
               <div class="border-b-2 border-civic-emerald/80 bg-civic-surface px-5 sm:px-6 py-4 flex justify-between items-center gap-3">
                 <span class="font-sans font-semibold text-civic-ink text-base flex items-center gap-2">
-                  <i class="fas fa-eye text-civic-emerald text-base" aria-hidden="true"></i>
+                  <AppIcon name="eye" class="text-civic-emerald text-base" />
                   Pratinjau Berkas
                 </span>
               </div>
               <div class="h-[65svh] min-h-[340px] max-h-[600px] lg:h-[720px] lg:max-h-none xl:h-[780px] 2xl:h-[840px] 3xl:h-[880px] w-full bg-civic-surface flex flex-col items-center justify-center p-8">
                 <div class="text-center" role="status" aria-live="polite">
-                  <i class="fas fa-circle-notch fa-spin text-3xl text-civic-emerald mb-3" aria-hidden="true"></i>
+                  <AppIcon name="circle-notch" class="animate-spin motion-reduce:animate-none text-3xl text-civic-emerald mb-3" />
                   <p class="text-civic-ink font-semibold text-sm">Memuat detail dokumen...</p>
                 </div>
               </div>
@@ -280,7 +280,7 @@
             </div>
 
             <button @click="goBack" type="button" class="w-full min-h-11 flex items-center justify-center px-5 bg-white border border-civic-line text-civic-ink hover:bg-civic-surface font-semibold rounded-lg transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2">
-              <i class="fas fa-arrow-left mr-2 text-xs" aria-hidden="true"></i> Kembali ke Daftar Dokumen
+              <AppIcon name="arrow-left" class="mr-2 text-xs" /> Kembali ke Daftar Dokumen
             </button>
           </div>
         </div>
@@ -291,7 +291,6 @@
 </template>
 
 <script setup>
-import '~/assets/css/fontawesome.css'
 import { ref, computed } from 'vue'
 
 const route = useRoute()
@@ -332,7 +331,7 @@ const { data: ssrMeta } = await useAsyncData(
 
 const { data: detailData, pending: isLoading, error: fetchError, refresh } = useAsyncData(
   'informasi-' + slug,
-  () => $fetch(getPpidApiUrl(`informasi-pemkab/${slug}`), { timeout: 10000 }),
+  () => $fetch(getPpidApiUrl(`informasi-pemkab/${encodeURIComponent(String(slug))}`), { timeout: 10000 }),
   {
     server: false,
     transform: (doc) => {
@@ -538,7 +537,8 @@ const getEmbedUrl = (path) => {
 
 const isImage = (path) => {
   if (!path) return false
-  const ext = path.split('.').pop().toLowerCase()
+  const cleanPath = String(path).split(/[?#]/)[0]
+  const ext = cleanPath.split('.').pop().toLowerCase()
   return ['png', 'jpg', 'jpeg', 'webp', 'svg', 'gif'].includes(ext)
 }
 
@@ -548,7 +548,7 @@ let copyTimeout = null
 const copyShareLink = (dok) => {
   if (!dok) return;
   const dokSlug = dok.slug || dok.id;
-  const url = `${baseUrl}/informasi/${dokSlug}`;
+  const url = `${baseUrl}/informasi/${encodeURIComponent(String(dokSlug))}`;
   
   const setCopied = () => {
     isCopied.value = true
@@ -649,6 +649,8 @@ useSeoMeta({
   ogDescription: pageDesc,
   ogType: 'article',
   ogUrl: pageUrl,
+  articlePublishedTime: computed(() => metaSource.value?.published_at || undefined),
+  articleModifiedTime: computed(() => metaSource.value?.updated_at || metaSource.value?.published_at || undefined),
   twitterCard: 'summary_large_image',
   twitterTitle: fullTitle,
   twitterDescription: pageDesc,

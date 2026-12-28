@@ -39,10 +39,10 @@
                  aria-live="polite"
                  :class="[
                    'mb-6 px-4 py-3.5 rounded-xl flex items-start border',
-                   notification.type === 'red' ? 'bg-red-50 border-red-200 text-civic-crimson' : 'bg-civic-variant border-civic-line text-civic-emerald'
+                   notification.type === 'red' ? 'bg-civic-crimson/5 border-civic-crimson/25 text-civic-crimson' : 'bg-civic-variant border-civic-line text-civic-emerald'
                  ]">
                 <div class="flex-shrink-0 mt-0.5">
-                    <i :class="notification.type === 'red' ? 'fas fa-exclamation-circle text-civic-crimson text-base' : 'fas fa-check-circle text-civic-emerald text-base'" aria-hidden="true"></i>
+                    <AppIcon :name="notification.type === 'red' ? 'circle-exclamation' : 'circle-check'" :class="notification.type === 'red' ? 'text-civic-crimson text-base' : 'text-civic-emerald text-base'" />
                 </div>
                 <div class="ml-3 flex-1">
                     <p class="text-sm font-semibold" :class="notification.type === 'red' ? 'text-civic-crimson' : 'text-civic-emerald'">
@@ -51,7 +51,7 @@
                     <p class="mt-0.5 text-sm text-civic-ink">{{ notification.message }}</p>
                 </div>
                 <button type="button" @click="notification.message = ''" aria-label="Tutup notifikasi" class="ml-auto -mr-2 -my-2 min-w-11 min-h-11 flex items-center justify-center text-civic-muted hover:text-civic-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald rounded">
-                    <i class="fas fa-times" aria-hidden="true"></i>
+                    <AppIcon name="xmark" class="text-sm" />
                 </button>
             </div>
 
@@ -110,7 +110,7 @@
                                 class="w-full h-11 pl-9 pr-11 border border-civic-outline rounded-lg focus:outline-none focus:border-civic-emerald focus:ring-2 focus:ring-civic-emerald focus:ring-offset-1 transition-colors text-base sm:text-sm bg-white text-civic-ink placeholder:text-civic-muted"
                             >
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-civic-muted">
-                                <i class="fas fa-search text-xs" aria-hidden="true"></i>
+                                <AppIcon name="magnifying-glass" class="text-xs" />
                             </div>
                             <button 
                                 v-if="filters.search" 
@@ -120,7 +120,7 @@
                                 title="Hapus teks pencarian"
                                 aria-label="Hapus teks pencarian"
                             >
-                                <i class="fas fa-times-circle text-sm" aria-hidden="true"></i>
+                                <AppIcon name="circle-xmark" class="text-sm" />
                             </button>
                         </div>
                     </div>
@@ -134,7 +134,7 @@
                             title="Reset Filter"
                             aria-label="Reset filter"
                         >
-                            <i class="fas fa-undo-alt text-xs" aria-hidden="true"></i>
+                            <AppIcon name="rotate-left" class="text-xs" />
                             <span class="lg:sr-only xl:not-sr-only">Reset</span>
                         </button>
                     </div>
@@ -154,7 +154,7 @@
             <div class="bg-white rounded-xl border border-civic-line overflow-hidden relative min-h-[380px]" style="z-index: 10;" :aria-busy="isLoading ? 'true' : 'false'">
                     <!-- Overlay Loading -->
                     <div v-if="isLoading && items.length > 0" role="status" aria-live="polite" class="absolute inset-0 z-50 flex flex-col items-center justify-center bg-white/80 rounded-xl">
-                        <i class="fas fa-circle-notch fa-spin text-3xl text-civic-emerald mb-2.5" aria-hidden="true"></i>
+                        <AppIcon name="circle-notch" class="animate-spin motion-reduce:animate-none text-3xl text-civic-emerald mb-2.5" />
                         <p class="text-civic-ink font-semibold text-sm">Memuat dokumen...</p>
                     </div>
 
@@ -197,7 +197,7 @@
                                         </td>
                                         <td class="print:hidden py-4 px-3 xl:px-4 text-center align-middle">
                                             <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="inline-flex items-center justify-center w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 bg-white hover:bg-civic-emerald text-civic-ink hover:text-white border border-civic-line hover:border-civic-emerald rounded-lg text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-1" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">
-                                                <i class="fas fa-eye" aria-hidden="true"></i>
+                                                <AppIcon name="eye" />
                                             </NuxtLink>
                                         </td>
                                     </tr>
@@ -224,7 +224,7 @@
                                         {{ formatDate(dokumen.published_at || dokumen.created_at) }}
                                     </span>
                                     <NuxtLink :to="`/informasi/${dokumen.slug || dokumen.id}`" class="print:hidden inline-flex items-center justify-center min-h-11 px-4 bg-civic-emerald hover:bg-civic-forest active:bg-civic-forest text-white rounded-lg text-xs font-semibold transition-colors gap-1.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2" title="Lihat Detail" :aria-label="`Lihat detail ${dokumen.judul}`">
-                                        <i class="fas fa-eye text-[11px]" aria-hidden="true"></i>
+                                        <AppIcon name="eye" class="text-[11px]" />
                                         <span>Lihat Detail</span>
                                     </NuxtLink>
                                 </div>
@@ -282,7 +282,7 @@
                     <div v-else class="py-20 px-4 text-center relative z-10">
                         <div class="flex flex-col items-center justify-center">
                             <div class="w-14 h-14 bg-civic-surface rounded-xl flex items-center justify-center mb-4 border border-civic-line">
-                                <i class="fas fa-folder-open text-2xl text-civic-muted" aria-hidden="true"></i>
+                                <AppIcon name="folder-open" class="text-2xl text-civic-muted" />
                             </div>
                             <h3 class="font-sans text-lg font-semibold text-civic-ink mb-1">
                                 {{ hasActiveFilters ? 'Dokumen Tidak Ditemukan' : 'Belum Ada Dokumen' }}
@@ -296,7 +296,7 @@
                                 @click="resetFilters(true)"
                                 class="mt-5 inline-flex items-center justify-center gap-2 min-h-11 px-5 bg-civic-emerald hover:bg-civic-forest text-white rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-emerald focus-visible:ring-offset-2"
                             >
-                                <i class="fas fa-undo-alt text-xs" aria-hidden="true"></i>
+                                <AppIcon name="rotate-left" class="text-xs" />
                                 <span>Reset Filter</span>
                             </button>
                         </div>
@@ -313,7 +313,7 @@
                                 title="Halaman Sebelumnya"
                                 aria-label="Halaman Sebelumnya"
                             >
-                                <i class="fas fa-chevron-left text-xs" aria-hidden="true"></i>
+                                <AppIcon name="chevron-left" class="text-xs" />
                             </button>
                             
                             <template v-for="page in visiblePages" :key="page">
@@ -350,7 +350,7 @@
                                 title="Halaman Selanjutnya"
                                 aria-label="Halaman Selanjutnya"
                             >
-                                <i class="fas fa-chevron-right text-xs" aria-hidden="true"></i>
+                                <AppIcon name="chevron-right" class="text-xs" />
                             </button>
                         </nav>
                     </div>
@@ -361,7 +361,6 @@
 </template>
 
 <script setup>
-import '~/assets/css/fontawesome.css'
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
 
 const route = useRoute()
@@ -629,6 +628,18 @@ const yearsLoadFailed = ref(false)
 const fetchAvailableYears = async () => {
   if (!import.meta.client || availableYears.value.length > 0) return
   try {
+    const cached = sessionStorage.getItem('ppid_available_years')
+    if (cached) {
+      const parsed = JSON.parse(cached)
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        availableYears.value = parsed
+        return
+      }
+    }
+  } catch {
+    // Abaikan jika sessionStorage tidak tersedia
+  }
+  try {
     const res = await $fetch(getPpidApiUrl('informasi-pemkab'), {
       params: { per_page: 100 },
       timeout: 8000,
@@ -640,7 +651,13 @@ const fetchAvailableYears = async () => {
       if (/^\d{4}$/.test(y)) yearSet.add(y)
     }
     if (yearSet.size > 0) {
-      availableYears.value = Array.from(yearSet).sort((a, b) => Number(b) - Number(a))
+      const sorted = Array.from(yearSet).sort((a, b) => Number(b) - Number(a))
+      availableYears.value = sorted
+      try {
+        sessionStorage.setItem('ppid_available_years', JSON.stringify(sorted))
+      } catch {
+        // Abaikan batas penyimpanan peramban
+      }
     } else {
       yearsLoadFailed.value = true
     }
