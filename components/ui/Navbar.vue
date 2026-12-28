@@ -106,16 +106,7 @@
           <AppIcon name="arrow-up-right-from-square" class="text-[10px] opacity-85" />
         </a>
 
-        <button
-          type="button"
-          @click="toggleTheme"
-          :aria-pressed="isDark ? 'true' : 'false'"
-          :aria-label="isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'"
-          :title="isDark ? 'Mode terang' : 'Mode gelap'"
-          class="hidden lg:inline-flex items-center justify-center w-11 h-11 [@media(pointer:fine)]:w-10 [@media(pointer:fine)]:h-10 rounded-lg border border-civic-outline/70 bg-civic-card hover:bg-civic-surface text-civic-ink transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent focus-visible:ring-offset-2 focus-visible:ring-offset-civic-card"
-        >
-          <AppIcon :name="isDark ? 'sun' : 'moon'" class="text-base" />
-        </button>
+        <UiThemeToggle class="hidden lg:inline-flex" />
 
         <button
           ref="menuToggleRef"
@@ -145,15 +136,7 @@
       class="lg:hidden relative z-10 bg-civic-surface-low border-t border-b border-civic-line max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] md:max-h-[calc(100dvh-6.5rem-env(safe-area-inset-top))] overflow-y-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:pl-[max(1.5rem,env(safe-area-inset-left))] md:pr-[max(1.5rem,env(safe-area-inset-right))] pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
     >
       <div class="flex flex-col gap-1">
-        <button
-          type="button"
-          @click="toggleTheme"
-          :aria-pressed="isDark ? 'true' : 'false'"
-          class="mb-2 min-h-11 px-3 rounded-lg flex items-center justify-between gap-2 text-sm font-medium border border-civic-outline/70 bg-civic-card hover:bg-civic-surface text-civic-ink transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent"
-        >
-          <span>{{ isDark ? 'Mode Terang' : 'Mode Gelap' }}</span>
-          <AppIcon :name="isDark ? 'sun' : 'moon'" class="text-base text-civic-accent shrink-0" />
-        </button>
+        <UiThemeToggle variant="row" class="mb-2" />
 
         <NuxtLink
           to="/"
@@ -217,7 +200,6 @@ const menuToggleRef = ref<HTMLButtonElement | null>(null);
 
 const route = useRoute();
 const { handleNavClick } = useScrollTo();
-const { isDark, toggleTheme } = useTheme();
 
 const isHome = computed(() => route.path === "/");
 const isProfilPage = computed(() => route.path.startsWith("/profil"));

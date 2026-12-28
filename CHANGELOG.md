@@ -7,6 +7,12 @@ Format ini berpedoman pada [Keep a Changelog](https://keepachangelog.com/id/1.0.
 ## [Unreleased]
 
 ### Ditambahkan
+- **Komponen Reusable `UiThemeToggle` (`components/ui/ThemeToggle.vue`, `components/ui/Navbar.vue`, `components/A11yStatsDashboard.vue`)**: Ekstrak tombol pengalih mode terang/gelap dari 3 lokasi duplikat ke komponen mandiri (`variant: 'icon' | 'row'`). Hapus konflik `aria-pressed` ganda agar pembaca layar mengumumkan aksi dinamis dengan jelas, kendalikan ikon (`moon`/`sun` berwarna `civic-gold-bright`) dan teks baris drawer lewat CSS (`dark:hidden` / `hidden dark:inline-flex`) agar tidak berkedip saat reload mode gelap, serta seragamkan border `civic-outline/70` dan `ring-offset`.
+
+### Diperbaiki
+- **Ilustrasi Vektor & Pembatas Seksi Light/Dark (`components/ui/HeritageVector.vue`, `components/ui/SectionDivider.vue`)**: Ganti seluruh fill transparan `dark:fill-civic-muted/75` dan `/80` menjadi solid `dark:fill-civic-outline` (`#84948A`) pada dinding/bastion/gerbang Balangnipa, rumah panggung, perahu, dan dermaga Pulau Sembilan, serta umpak Karampuang agar bukit/langit tidak bocor menembus bangunan. Pergelap lapisan air Tongke-Tongke dan laut Pulau Sembilan di mode gelap dan sinkronkan `SectionDivider.vue` (`from-emerald` `37.69%`/`24.62%`, `to-services` `50.47%`/`34.58%`) agar tepi SVG menyatu tanpa garis sambungan. Pertajam cornice Balangnipa, marka jalan, kanopi Tongke-Tongke, tepi atap gelap, jeruji jendela, tiang, dan riak air.
+
+### Ditambahkan
 - **Mode Gelap *Forest Charcoal* (`assets/css/theme.css`, `composables/useTheme.ts`, `tailwind.config.ts`, `nuxt.config.ts`, `components/AppIcon.vue`, `components/ui/Navbar.vue`, `components/A11yStatsDashboard.vue`, `app.vue`, `error.vue`)**: Tambah 26 CSS variable (`:root` + `html.dark`) untuk seluruh palet `civic-*` dengan pemisahan peran latar solid (`civic-emerald`, `civic-forest`, `civic-band`, `civic-band-deep`, `civic-crimson`) dan teks/ikon (`civic-accent`, `civic-accent-hover`, `civic-gold`, `civic-danger`, `civic-on-gold`, `civic-logo-bg`). Pasang tombol pengalih manual `Mode Gelap`/`Mode Terang` (ikon `sun`/`moon` di `AppIcon.vue`) di `Navbar` kanan pada `lg+` dan baris atas `#mobile-nav-panel` pada `<lg`, plus tombol tema di header `/admin/a11y-stats`. Gunakan `THEME_INIT_SCRIPT` tunggal sebelum render pertama untuk mencegah kedipan putih, sinkronkan lintas tab lewat event `storage`, reset palet ke terang saat cetak (`@media print`), dan catat pilihan lokal di `/kebijakan-privasi` serta pemisahan fitur kontras widget di `/aksesibilitas`.
 
 ### Diubah

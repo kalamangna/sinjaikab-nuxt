@@ -32,8 +32,8 @@ withDefaults(
     class="print:hidden pointer-events-none select-none overflow-hidden leading-none bg-civic-surface border-b border-civic-line"
   >
     <div class="relative w-full flex justify-end">
-      <div class="absolute inset-x-0 bottom-0 h-[37.69%] bg-civic-variant" />
-      <div class="absolute inset-x-0 bottom-0 h-[24.62%] bg-civic-forest/15" />
+      <div class="absolute inset-x-0 bottom-0 h-[37.69%] bg-civic-variant dark:bg-civic-surface-low" />
+      <div class="absolute inset-x-0 bottom-0 h-[24.62%] bg-civic-forest/15 dark:bg-civic-ink-soft/40" />
       <UiHeritageVector
         name="pulau-sembilan"
         theme="light"
@@ -49,8 +49,8 @@ withDefaults(
     class="print:hidden pointer-events-none select-none overflow-hidden leading-none pt-3 sm:pt-4 bg-civic-paper border-b border-civic-line -mt-px"
   >
     <div class="relative w-full flex justify-start">
-      <div class="absolute inset-x-0 bottom-0 h-[50.47%] bg-civic-variant" />
-      <div class="absolute inset-x-0 bottom-0 h-[34.58%] bg-civic-forest/15" />
+      <div class="absolute inset-x-0 bottom-0 h-[50.47%] bg-civic-variant dark:bg-civic-surface-low" />
+      <div class="absolute inset-x-0 bottom-0 h-[34.58%] bg-civic-forest/15 dark:bg-civic-ink-soft/40" />
       <UiHeritageVector
         name="tongke-tongke"
         cropped

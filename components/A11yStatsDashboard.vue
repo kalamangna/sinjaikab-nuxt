@@ -1,5 +1,4 @@
 <script setup lang="ts">
-const { isDark, toggleTheme } = useTheme();
 const accessKey = ref('');
 const isAuthenticated = ref(false);
 const authError = ref('');
@@ -189,16 +188,7 @@ const sortedFeatureList = computed(() => {
         </div>
 
         <div class="flex items-center gap-1 sm:gap-2 shrink-0">
-          <button
-            type="button"
-            @click="toggleTheme"
-            :aria-pressed="isDark ? 'true' : 'false'"
-            :aria-label="isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'"
-            :title="isDark ? 'Mode terang' : 'Mode gelap'"
-            class="inline-flex items-center justify-center min-h-11 min-w-11 [@media(pointer:fine)]:min-h-10 [@media(pointer:fine)]:min-w-10 rounded-lg border border-civic-line bg-civic-card hover:bg-civic-surface text-civic-ink transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-civic-accent"
-          >
-            <AppIcon :name="isDark ? 'sun' : 'moon'" class="text-sm" />
-          </button>
+          <UiThemeToggle />
 
           <a
             href="/"
